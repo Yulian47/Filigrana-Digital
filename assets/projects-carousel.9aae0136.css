@@ -2,7 +2,7 @@
    Base styles = no-JS fallback (horizontal scroll-snap list, everything visible).
    .pcx.is-3d   = enhanced 3D book-shelf mode, enabled by projects-carousel.js. */
 
-.pcx{--w:clamp(230px,30vw,380px);--sp:calc(var(--w) * .2);--stage:calc(var(--w) * 4 / 3 + 48px);position:relative;margin-top:clamp(8px,2vw,24px);overflow-x:clip}
+.pcx{--w:clamp(230px,30vw,380px);--t:calc(var(--w) * .17);--sp:var(--t);--h:calc(var(--w) * 4 / 3);--stage:calc(var(--w) * 4 / 3 + 90px);position:relative;margin-top:clamp(8px,2vw,24px);overflow-x:clip}
 .pcx-track{list-style:none;margin:0;padding:0 0 12px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .pcx-slide{flex:0 0 min(84%,380px);scroll-snap-align:center;display:flex;flex-direction:column;gap:22px}
 
@@ -31,6 +31,8 @@
 .pcx-slide[data-tone=amber]{--tone:#F2AA42}
 .pcx-slide[data-tone=teal]{--tone:#62CCD7}
 .pcx-slide[data-tone=paper]{--tone:#F5FAFC}
+
+.pcx-edge,.pcx-back,.pcx-floor{display:none}
 
 /* --- Caption under the cards --- */
 .pcx-info{display:flex;flex-direction:column;align-items:flex-start}
@@ -88,6 +90,29 @@
 :root[data-theme=light] .pcx-arrow{background:#fff;border-color:#cddde5}
 :root[data-theme=light] .pcx.is-3d .is-on .pcx-face{box-shadow:0 36px 70px -30px #0e222d8c}
 :root[data-theme=light] .pcx-face{box-shadow:0 24px 50px -26px #0e222d73}
+
+/* ---------- Volume: every card is a real 3D box ---------- */
+.pcx.is-3d .pcx-slide>article{perspective:1300px;perspective-origin:50% calc(var(--stage) * -.12)}
+.pcx.is-3d .pcx-face{transform:translateZ(calc(var(--t) / 2));border-radius:3px;box-shadow:none!important}
+.pcx.is-3d .pcx-face:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(calc(110deg + var(--gl,0deg)),#ffffff38 0%,#ffffff0d 28%,transparent 46%,#00000026 100%);
+  box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 1px 0 #ffffff40}
+.pcx.is-3d .pcx-face:after,.pcx.is-3d .pcx-spine:after,.pcx.is-3d .pcx-edge:after,.pcx.is-3d .pcx-back:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#000;opacity:var(--sh,0);transition:opacity .75s cubic-bezier(.22,.8,.2,1)}
+.pcx.is-3d .pcx-track.drag .pcx-card *:after{transition:none}
+.pcx.is-3d .pcx-face{--sh:var(--shF)}
+.pcx.is-3d .pcx-spine{width:var(--t);left:calc(50% - var(--t) / 2);right:auto;border-radius:2px;
+  background:linear-gradient(90deg,#00000038,transparent 18%,transparent 82%,#00000038),var(--tone,#62CCD7)}
+.pcx.is-3d .pcx-spine.l{--sh:var(--shL);transform-origin:center;transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.pcx.is-3d .pcx-spine.r{--sh:var(--shR);transform-origin:center;transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.pcx.is-3d .pcx-edge{display:block;position:absolute;left:0;right:0;height:var(--t);top:calc(50% - var(--t) / 2);backface-visibility:hidden;
+  background:repeating-linear-gradient(0deg,#e9e2d3 0 2px,#cfc6b4 2px 3px),#e9e2d3;box-shadow:inset 0 0 0 1px #0000001f}
+.pcx.is-3d .pcx-edge.t{--sh:var(--shT);transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.pcx.is-3d .pcx-edge.b{--sh:.55;transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
+.pcx.is-3d .pcx-edge:before{content:"";position:absolute;inset:0 -1px;border-left:3px solid var(--tone,#62CCD7);border-right:3px solid var(--tone,#62CCD7)}
+.pcx.is-3d .pcx-back{display:block;position:absolute;inset:0;border-radius:3px;background:#0E222D;backface-visibility:hidden;transform:rotateY(180deg) translateZ(calc(var(--t) / 2))}
+.pcx.is-3d .pcx-floor{display:block;position:absolute;left:-30%;width:160%;height:calc(var(--w) * 1.1);top:calc(100% - var(--w) * .55);pointer-events:none;
+  transform:rotateX(90deg) translateZ(-1px);background:radial-gradient(closest-side,#000000b3,#00000059 45%,transparent);filter:blur(6px);opacity:var(--fl,.9);transition:opacity .75s ease}
+:root[data-theme=light] .pcx.is-3d .pcx-floor{background:radial-gradient(closest-side,#0e222d80,#0e222d33 45%,transparent)}
 
 @media (max-width:640px){
   .pcx{--w:min(62vw,300px)}

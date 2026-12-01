@@ -34,16 +34,33 @@
       return h ? h.textContent.trim() : '';
     }
 
+    // Light comes from the upper left, in front of the shelf
+    var LX = -0.55, LZ = 0.83;
+    function shade(dot) { return Math.max(0, Math.min(0.5, 0.5 - 0.5 * Math.max(dot, 0))).toFixed(3); }
+    var tilt = { x: 0, y: 0 };
+
     function place(pos) {
       w = slides[0].querySelector('.pcx-card').offsetWidth || w;
+      // On narrow screens pull the side books in so their spines stay on screen
+      var narrow = root.offsetWidth < w * 1.9, k1 = narrow ? 0.5 : 0.64, k2 = narrow ? 0.2 : 0.3;
       slides.forEach(function (s, k) {
         var d = k - pos, ad = Math.abs(d), sg = d < 0 ? -1 : 1, t = Math.min(ad, 1), far = Math.max(ad - 1, 0);
-        var x = sg * (t * 0.6 * w + far * 0.27 * w);
-        var z = -(t * 0.3 * w + far * 0.06 * w);
-        var ry = -sg * t * 68;
+        var x = sg * (t * k1 * w + far * k2 * w);
+        var z = -(t * 0.32 * w + far * 0.08 * w);
+        var near = 1 - t;
+        // Resting pose for the front card: turned a little so its thickness shows
+        var ry = -sg * t * 66 + near * (-18 + tilt.x * 14);
+        var rx = near * (tilt.y * -8);
         var card = s.querySelector('.pcx-card');
-        card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+        card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
         card.style.opacity = ad > 3.2 ? '0' : '1';
+        var r = ry * Math.PI / 180, sn = Math.sin(r), cs = Math.cos(r);
+        card.style.setProperty('--shF', shade(LX * sn + LZ * cs));
+        card.style.setProperty('--shL', shade(-LX * cs + LZ * sn));
+        card.style.setProperty('--shR', shade(LX * cs - LZ * sn));
+        card.style.setProperty('--shT', (0.05 + t * 0.12).toFixed(3));
+        card.style.setProperty('--gl', (ry * 0.6).toFixed(1) + 'deg');
+        card.style.setProperty('--fl', (0.95 - t * 0.35 - far * 0.15).toFixed(2));
         s.style.zIndex = String(100 - Math.round(ad * 10));
       });
     }
@@ -127,6 +144,18 @@
         if (k !== cur) go(k);
       });
     });
+
+    // Front card leans toward the mouse
+    if (!reduce) {
+      track.addEventListener('pointermove', function (e) {
+        if (down || e.pointerType !== 'mouse') return;
+        var c = slides[cur].querySelector('.pcx-card').getBoundingClientRect();
+        tilt.x = Math.max(-1, Math.min(1, (e.clientX - (c.left + c.width / 2)) / c.width));
+        tilt.y = Math.max(-1, Math.min(1, (e.clientY - (c.top + c.height / 2)) / c.height));
+        place(cur);
+      });
+      track.addEventListener('pointerleave', function () { tilt.x = 0; tilt.y = 0; if (!down) place(cur); });
+    }
 
     // Prevent native image dragging from hijacking the swipe
     track.addEventListener('dragstart', function (e) { e.preventDefault(); });
