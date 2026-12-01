@@ -1,0 +1,102 @@
+/* Filigrana Digital — 3D project carousel ("pcx").
+   Base styles = no-JS fallback (horizontal scroll-snap list, everything visible).
+   .pcx.is-3d   = enhanced 3D book-shelf mode, enabled by projects-carousel.js. */
+
+.pcx{--w:clamp(230px,30vw,380px);--sp:calc(var(--w) * .2);--stage:calc(var(--w) * 4 / 3 + 48px);position:relative;margin-top:clamp(8px,2vw,24px);overflow-x:clip}
+.pcx-track{list-style:none;margin:0;padding:0 0 12px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.pcx-slide{flex:0 0 min(84%,380px);scroll-snap-align:center;display:flex;flex-direction:column;gap:22px}
+
+/* --- Card (book) --- */
+.pcx-card{position:relative;width:var(--w);max-width:100%;aspect-ratio:3 / 4;transform-style:preserve-3d;margin:0}
+.pcx-face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:6px;background:var(--accent-ink);backface-visibility:hidden;box-shadow:0 30px 60px -28px #000000b3}
+.pcx-art{position:relative;flex:1;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--accent) 14%,#0b1820)}
+.pcx-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.pcx-art svg{display:block;width:100%;height:100%}
+.pcx-art .pj-svg{opacity:.9}
+.pcx-art .pj-svg .b{fill:var(--accent)}
+.pcx-art .pj-svg .a{fill:var(--spark)}
+.pcx-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,#0e222d66);pointer-events:none}
+.pcx-bar{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#0E222D;color:#F5FAFC;min-height:72px}
+.pcx-num{font-size:clamp(34px,3.6vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--tone,#62CCD7);font-variant-numeric:tabular-nums}
+.pcx-name{flex:1;min-width:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pcx-mark{width:30px;height:26px;flex:none;--mark:#62CCD7}
+
+/* Spines: the book's thickness, only seen when a card is turned aside */
+.pcx-spine{position:absolute;top:0;bottom:0;width:var(--sp);display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;background:var(--tone,#62CCD7);color:#0E222D;backface-visibility:hidden;overflow:hidden}
+.pcx-spine.l{left:0;transform-origin:left center;transform:rotateY(-90deg)}
+.pcx-spine.r{right:0;transform-origin:right center;transform:rotateY(90deg)}
+.pcx-spine b{font-size:calc(var(--sp) * .42);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.pcx-spine span{writing-mode:vertical-rl;font-size:calc(var(--sp) * .2);font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:62%}
+.pcx-spine svg{width:calc(var(--sp) * .46);height:calc(var(--sp) * .4);--mark:#0E222D}
+.pcx-slide[data-tone=amber]{--tone:#F2AA42}
+.pcx-slide[data-tone=teal]{--tone:#62CCD7}
+.pcx-slide[data-tone=paper]{--tone:#F5FAFC}
+
+/* --- Caption under the cards --- */
+.pcx-info{display:flex;flex-direction:column;align-items:flex-start}
+.pcx-info .label{margin:0 0 10px}
+.pcx-info h2{margin:0;font-weight:400;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.035em;line-height:1.05}
+.pcx-info .pj-d{margin:14px 0 0;max-width:560px}
+.pcx-info .pj-tags{margin:18px 0 10px}
+.pcx-info .pj-cta{margin-top:4px}
+
+/* --- Controls --- */
+.pcx-ctrl,.pcx-time{display:none}
+.pcx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ================= Enhanced 3D mode ================= */
+.pcx.is-3d .pcx-track{display:grid;overflow:visible;padding:0;scroll-snap-type:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pcx.is-3d .pcx-slide{grid-area:1 / 1;display:block;width:100%;pointer-events:none}
+.pcx.is-3d .pcx-slide>article{display:grid;grid-template-rows:var(--stage) auto;height:100%;perspective:1500px;perspective-origin:50% calc(var(--stage) / 2);transform-style:preserve-3d}
+.pcx.is-3d .pcx-card{grid-row:1;align-self:center;justify-self:center;pointer-events:auto;cursor:pointer;transition:transform .75s cubic-bezier(.22,.8,.2,1),opacity .5s ease;will-change:transform}
+.pcx.is-3d .pcx-slide.is-on .pcx-card{cursor:grab}
+.pcx.is-3d .pcx-track.drag .pcx-card{transition:none;cursor:grabbing}
+.pcx.is-3d .pcx-spine{display:flex}
+.pcx.is-3d .pcx-face{transition:box-shadow .6s ease}
+.pcx.is-3d .is-on .pcx-face{box-shadow:0 40px 80px -30px #000000c0,0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+.pcx.is-3d .pcx-slide:not(.is-on) .pcx-art:before{content:"";position:absolute;inset:0;z-index:1;background:#04090d;opacity:.35}
+.pcx.is-3d .pcx-info{grid-row:2;align-items:center;text-align:center;padding:26px clamp(64px,10vw,120px) 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .45s ease,visibility 0s linear .35s}
+.pcx.is-3d .pcx-info .pj-d{margin-inline:auto}
+.pcx.is-3d .pcx-info .pj-tags{justify-content:center}
+.pcx.is-3d .pcx-info .pj-cta{align-self:center}
+.pcx.is-3d .is-on .pcx-info{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.12s,.12s,0s}
+
+.pcx.is-3d .pcx-ctrl{display:block;z-index:200;position:absolute;left:0;right:0;top:calc(var(--stage) + 44px);height:0;pointer-events:none}
+.pcx-arrow{position:absolute;top:0;width:52px;height:52px;border-radius:50%;border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--fg);display:grid;place-items:center;cursor:pointer;pointer-events:auto;transition:transform .2s ease,background-color .2s,border-color .2s,color .2s,opacity .2s}
+.pcx-arrow svg{width:22px;height:22px}
+.pcx-arrow.prev{left:0}
+.pcx-arrow.next{right:0}
+.pcx-arrow:hover:not(:disabled){background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.pcx-arrow:active:not(:disabled){transform:scale(.94)}
+.pcx-arrow:disabled{opacity:.3;cursor:default}
+.pcx-arrow:focus-visible,.pcx-range:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* Timeline */
+.pcx.is-3d .pcx-time{display:block;position:relative;margin:clamp(28px,4vw,44px) auto 0;max-width:720px;padding:0 10px}
+.pcx-range{--p:0%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;position:relative;z-index:1}
+.pcx-range::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--spark) var(--p),color-mix(in srgb,var(--fg) 28%,transparent) var(--p))}
+.pcx-range::-moz-range-track{height:2px;background:color-mix(in srgb,var(--fg) 28%,transparent)}
+.pcx-range::-moz-range-progress{height:2px;background:var(--spark)}
+.pcx-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--spark);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--spark);transition:transform .2s}
+.pcx-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--spark);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--spark)}
+.pcx-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.pcx-ticks{list-style:none;margin:0;padding:0 21px;position:relative;height:30px;pointer-events:none}
+.pcx-ticks li{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+.pcx-ticks li:before{content:"";width:1.5px;height:9px;margin-top:-22px;margin-bottom:10px;background:color-mix(in srgb,var(--fg) 40%,transparent)}
+.pcx-ticks li.on{color:var(--spark)}
+
+:root[data-theme=light] .pcx-arrow{background:#fff;border-color:#cddde5}
+:root[data-theme=light] .pcx.is-3d .is-on .pcx-face{box-shadow:0 36px 70px -30px #0e222d8c}
+:root[data-theme=light] .pcx-face{box-shadow:0 24px 50px -26px #0e222d73}
+
+@media (max-width:640px){
+  .pcx{--w:min(62vw,300px)}
+  .pcx.is-3d .pcx-info{padding:22px 4px 0}
+  .pcx.is-3d .pcx-ctrl{top:auto;bottom:72px}
+  .pcx.is-3d .pcx-time{margin-top:22px;padding:0 66px}
+  .pcx-arrow{width:48px;height:48px}
+  .pcx-ticks{padding:0 15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pcx.is-3d .pcx-card,.pcx.is-3d .pcx-info,.pcx-arrow{transition:none!important}
+}
