@@ -687,3 +687,20 @@ _sec_replace(LEGAL['en']['terms'], 'Version and change history', ("Version and c
 LEGAL['no']['terms'][-1] = (LEGAL['no']['terms'][-1][0], [LEGAL['no']['terms'][-1][1][0].replace("Gjeldende versjon er 2026-12-02.", "Gjeldende versjon er " + TERMS_VER + ".")] + LEGAL['no']['terms'][-1][1][1:])
 LEGAL['en']['terms'][-1] = (LEGAL['en']['terms'][-1][0], [LEGAL['en']['terms'][-1][1][0].replace("The current version is 2026-12-02.", "The current version is " + TERMS_VER + ".")] + LEGAL['en']['terms'][-1][1][1:])
 OVR['pkT'] = ("Pick a website package. Fixed prices.", "Velg nettsidepakke. Faste priser.")
+
+# ═════════ Pakker-siden: variant A ═════════
+OVR.update({
+ 'pvLead': ("All prices exclude VAT. Half is paid at signing and the rest at launch. No hidden costs.", "Alle priser er eksklusive mva. Halvparten betales ved signering og resten ved lansering. Ingen skjulte kostnader."),
+ 'pvAll1': ("Everything in Start", "Alt i Start"), 'pvAll2': ("Everything in Growth", "Alt i Vekst"),
+ 'pvOth': ("Other needs", "Andre behov"),
+ 'pvO1p': ("from 14 900 NOK", "fra 14 900 kr"), 'pvO1d': ("A fresh look for your current website, up to 5 pages, with redirects and an SEO check.", "Ny drakt for dagens nettside, opptil 5 sider, med omdirigeringer og SEO-sjekk."),
+ 'pvO2p': ("from 24 900 NOK", "fra 24 900 kr"), 'pvO2d': ("Up to 10 pages, texts rewritten for you and an SEO plan.", "Opptil 10 sider, tekster skrevet om og SEO-plan."),
+ 'pvO3p': ("from 34 900 NOK", "fra 34 900 kr"), 'pvO3d': ("Shopify with up to 30 products, Vipps and Klarna.", "Shopify med opptil 30 produkter, Vipps og Klarna."),
+ 'pvAccS': ("Support plans after launch (Secure, Active, Pro)", "Driftspakker etter lansering (Trygg, Aktiv, Proff)"),
+ 'pvAccX': ("Add-ons and prices", "Tillegg og priser"), 'pvAccN': ("What is not included?", "Hva er ikke inkludert?"), 'pvAccF': ("Common questions", "Vanlige spørsmål"),
+ 'pvS1': ("Hosting, security and backups. 30 min a month.", "Hosting, sikkerhet og sikkerhetskopier. 30 min i måneden."),
+ 'pvS2': ("Time for improvements and a monthly report. 2 hours.", "Tid til forbedringer og månedsrapport. 2 timer."),
+ 'pvS3': ("Priority help and a quarterly SEO check. 5 hours.", "Prioritert hjelp og kvartalsvis SEO-sjekk. 5 timer."),
+ 'pvMo': ("/mo", "/mnd"),
+ 'pvCtaH': ("Not sure what you need?", "Usikker på hva du trenger?"), 'pvCtaP': ("Send a short request and we suggest a package and a fixed price.", "Send en kort forespørsel, så foreslår vi pakke og fast pris."), 'pvCtaB': ("Send a request", "Send en forespørsel"),
+})

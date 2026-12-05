@@ -41,7 +41,7 @@
         var dis = el.hasAttribute('data-sup') && rentSel;
         el.classList.toggle('on', on && !dis); el.classList.toggle('dis', dis);
         el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', on && !dis ? 'true' : 'false'); if (dis) el.setAttribute('aria-disabled', 'true'); else el.removeAttribute('aria-disabled');
-        lab(el).textContent = dis ? TS.inclRent : (on ? '✓ ' + TS.selOn : el.dataset.l);
+        if (!el.hasAttribute('data-keep')) lab(el).textContent = dis ? TS.inclRent : (on ? '✓ ' + TS.selOn : el.dataset.l);
       });
       var parts = [];
       if (sel.pkg) parts.push(PK[sel.pkg].n);
