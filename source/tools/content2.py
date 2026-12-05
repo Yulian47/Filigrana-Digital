@@ -704,3 +704,11 @@ OVR.update({
  'pvMo': ("/mo", "/mnd"),
  'pvCtaH': ("Not sure what you need?", "Usikker på hva du trenger?"), 'pvCtaP': ("Send a short request and we suggest a package and a fixed price.", "Send en kort forespørsel, så foreslår vi pakke og fast pris."), 'pvCtaB': ("Send a request", "Send en forespørsel"),
 })
+
+# ═════════ Kontakt: variant B ═════════
+OVR.update({
+ 'ckH': ("How it works", "Slik går det"),
+ 'ckS1': ("You send the request", "Du sender forespørselen"), 'ckS1p': ("A short description, so we know what you need.", "Kort beskrivelse, så vet vi hva du trenger."),
+ 'ckS2': ("You get a brief by email", "Du får en brief på e-post"), 'ckS2p': ("A short online brief about your business.", "En kort brief på nett om bedriften din."),
+ 'ckS3': ("You get an offer at a fixed price", "Du får tilbud med fast pris"), 'ckS3p': ("You accept online, and we start.", "Du aksepterer på nett, og vi starter."),
+})

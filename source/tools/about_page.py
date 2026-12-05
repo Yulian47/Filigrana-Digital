@@ -117,3 +117,31 @@ def about_page():
       <p><a class="btn" href="#contact">{a['ctB']}</a></p></div>
       <dl class="ab-det">{det}</dl></div></div></section>'''
     return out
+
+def about_page_c():
+    out = {}
+    for l, a in ABOUT.items():
+        P = PERSON; e = lambda x: H.escape(x, quote=False)
+        chips = ''.join('<li>%s</li>' % e(c) for c in a['chips'])
+        btns = '<a class="btn" href="#contact">%s</a><a class="ghost" href="#pricing"><span>%s</span> <span aria-hidden="true">→</span></a>' % (e(a['cta1']), e(a['cta2']))
+        soc = ''.join('<li><a href="%s" target="_blank" rel="noopener me">%s</a></li>' % (u, n) for n, u in (('LinkedIn', P['linkedin']), ('Facebook', P['facebook']), ('Instagram', P['instagram'])) if u)
+        av = ('<img class="oz-photo" src="../assets/img/%s" alt="%s" width="96" height="96">' % (P['photo'], P['name'])) if P['photo'] else '<span class="oz-mono" aria-hidden="true">%s</span>' % P['name'][:1]
+        bio = ''.join('<p>%s</p>' % e(t) for t in a['peBio'])
+        det = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), ('<a href="mailto:%s">%s</a>' % (x, x)) if '@' in x else (('<a href="tel:+4746369563">%s</a>' % x) if x.startswith('+47') else e(x))) for k, x in a['det'])
+        person = '<div class="oA-person oz-card c5"><div class="top">%s<div><h2>%s</h2><p class="role">%s</p></div></div>%s<ul class="oz-soc">%s</ul></div>' % (av, P['name'], e(a['peRole']), bio, soc)
+        stats = ''.join('<div class="oz-card oC-stat c3 oC-stats"><b>%s%s</b><span>%s</span></div>' % (v, (' <small style="font-size:18px">%s</small>' % u) if u else '', e(t)) for v, u, t in a['stats'])
+        steps = ''.join('<li><div><b>%s</b><span>%s</span></div></li>' % (e(t), e(p)) for t, p in a['fl'])
+        pr = ''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(p)) for _, t, p in a['pr'][:3])
+        va = ''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(p)) for t, p in a['va'])
+        te = ''.join('<li>%s</li>' % e(t) for t in a['te'])
+        rv = ''
+        if REVIEWS:
+            rv = '<div class="oz-card c12"><h3 style="font-size:24px">%s</h3>%s</div>' % (e(a['reT']), ''.join('<figure class="ab-rv"><blockquote><p>%s</p></blockquote><figcaption>%s<b>%s</b>, %s</figcaption></figure>' % (e(r[l]), ('<span class="ab-star">★ %s/5</span> ' % r['rating']) if r.get('rating') else '', e(r['name']), e(r['role'][l])) for r in REVIEWS))
+        contact = '<div class="oz-card acc c12"><p class="label">%s</p><h3 style="font-size:28px;font-weight:400;letter-spacing:-.01em;margin:0 0 8px">%s</h3><p>%s</p><div class="oz-btns" style="margin:14px 0 18px"><a class="btn" href="#contact">%s</a></div><dl class="oz-dl">%s</dl></div>' % (e(a['ctL']), e(a['ctT']), e(a['ctP']), e(a['ctB']), det)
+        out[l] = ('<section class="s page-first" id="about" data-form="drift"><div class="wrap"><p class="label">%s</p><h1 class="display" style="font-size:clamp(34px,4.4vw,60px)">%s<span class="ab-hl">%s</span>%s</h1><div class="oC">'
+                  '<div class="oz-card acc c7"><p class="lead" style="margin:0 0 6px">%s</p><ul class="oz-chips">%s</ul><div class="oz-btns">%s</div></div>%s%s'
+                  '<div class="oz-card c8"><h3 style="font-size:24px">%s</h3><ol>%s</ol></div><div class="oz-card c4"><h3 style="font-size:24px">%s</h3><ul class="v">%s</ul></div>'
+                  '<div class="oz-card c4"><h3 style="font-size:24px">%s</h3><ul class="v">%s</ul></div><div class="oz-card c4"><h3 style="font-size:24px">%s</h3><ul class="t">%s</ul></div>'
+                  '<div class="oz-card c4"><h3 style="font-size:24px">%s</h3><p>%s</p></div>%s%s</div></div></section>') % (
+                  e(a['label']), e(a['h1a']), e(a['h1b']), e(a['h1c']), e(a['lead']), chips, btns, person, stats, e(a['flT']), steps, e(a['prT']), pr, e(a['vaT']), va, e(a['teT']), te, e(a['arT']), e(a['arP']), rv, contact)
+    return out

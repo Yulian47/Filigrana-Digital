@@ -454,6 +454,8 @@ css += open('/home/user/scratch/tools/about.css').read()
 css += open('/home/user/scratch/tools/consent.css').read()
 css += open('/home/user/scratch/tools/pk_extra.css').read()
 css += open('/home/user/scratch/tools/pj_extra.css').read()
+css += open('/home/user/scratch/tools/about_c.css').read()
+css += open('/home/user/scratch/tools/contact_b.css').read()
 css = "@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:200 700;src:url(@@FONT@@) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n" + css
 _fb0 = open('/home/user/scratch/fsub/inter-sub.woff2', 'rb').read()
 _fn0 = hashed_early = 'inter-latin.' + hashlib.sha1(_fb0).hexdigest()[:8] + '.woff2'
@@ -981,7 +983,7 @@ def legal_page(pg):
     return h
 LEGAL_HTML = {pg: legal_page(pg) for pg in ('privacy', 'terms', 'cookies')}
 exec(open('/home/user/scratch/tools/about_page.py', encoding='utf-8').read())
-LEGAL_HTML['about'] = about_page()
+LEGAL_HTML['about'] = about_page_c()
 exec(open('/home/user/scratch/tools/pj_extra.py', encoding='utf-8').read())
 LEGAL_HTML['case'] = case_page()
 LEGAL_HTML['blog'] = {l_: blog_index_html(l_) for l_ in ('no', 'en')}
@@ -989,6 +991,14 @@ LEGAL_HTML['projects'] = {l_: projects_page(l_) for l_ in ('no', 'en')}
 exec(open('/home/user/scratch/tools/pk_page.py', encoding='utf-8').read())
 LEGAL_HTML['packages'] = {l_: packages_page(l_) for l_ in ('no', 'en')}
 for _k in ('a1', 'a2', 'a3'): LEGAL_HTML[_k] = {l_: art_html(_k, l_) for l_ in ('no', 'en')}
+_ck_fac = ('<dl class="ck-dl"><div><dt data-i18n="sdMail">%s</dt><dd><a href="mailto:post@filigranadigital.no">post@filigranadigital.no</a></dd></div><div><dt data-i18n="sdTel">%s</dt><dd><a href="tel:+4746369563">+47 46 36 95 63</a></dd></div>'
+           '<div><dt data-i18n="sdRep">%s</dt><dd data-i18n="sdRepV">%s</dd></div><div><dt data-i18n="sdPlace">%s</dt><dd>Bryne, Rogaland</dd></div><div><dt data-i18n="sdOrg">%s</dt><dd>938 905 347</dd></div></dl>') % tuple(D['en'][k] for k in ('sdMail', 'sdTel', 'sdRep', 'sdRepV', 'sdPlace', 'sdOrg'))
+_ck_st = '<ol class="ck-steps">' + ''.join('<li><b data-i18n="ckS%d">%s</b><span data-i18n="ckS%dp">%s</span></li>' % (i, D['en']['ckS%d' % i], i, D['en']['ckS%dp' % i]) for i in (1, 2, 3)) + '</ol>'
+_ck_faq = ''.join('<details class="pfq"><summary data-i18n="cq%d">%s</summary><p data-i18n="ca%d">%s</p></details>' % (i, D['en']['cq%d' % i], i, D['en']['ca%d' % i]) for i in (1, 2, 3))
+contact = ('<section class="s page-first" id="contact" data-form="drift"><div class="wrap"><div class="kB"><div class="kB-l"><div><p class="ck-h" data-i18n="nCont">Contact</p><h1 data-i18n="ctT">%s</h1></div><p data-i18n="ctLead">%s</p>%s'
+           '<div><p class="ck-h" data-i18n="ckH">%s</p>%s</div></div><div class="kB-r">%s</div></div>'
+           '<div class="ck-faq" id="form-faq"><h2 data-i18n="cfT">%s</h2><div class="pfq-list">%s</div></div></div></section>') % (
+           D['en']['ctT'], D['en']['ctLead'], _ck_fac, D['en']['ckH'], _ck_st, _form, D['en']['cfT'], _ck_faq)
 BODY = {'home': [hero, services, manifesto, approach, faq, cta], 'projects': [projects], 'packages': [pricing], 'contact': [contact]}
 for pg in ('privacy', 'terms', 'cookies', 'about', 'case', 'blog', 'a1', 'a2', 'a3', 'projects', 'packages'): BODY[pg] = [None]
 
