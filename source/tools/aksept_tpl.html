@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aksept | Filigrana Digital</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>@@THEME@@</script>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div class="w">
+<header><a href="no/" id="home" aria-label="Filigrana Digital"><img src="assets/favicon.svg" alt="" width="40" height="40"><b>Filigrana <span style="color:var(--accent)">Digital</span></b></a>
+<nav class="lg" aria-label="Language" translate="no"><a href="?l=no" id="l-no">NO</a> <a href="?l=en" id="l-en">EN</a></nav></header>
+<main id="main">
+<div id="form-wrap">
+<p class="eyebrow" id="eb"></p><h1 id="t"></h1><p class="lead" id="lead"></p><span class="ref" id="refb" hidden></span>
+<div class="sum" id="sum" hidden></div>
+<form id="af" novalidate>
+<fieldset><legend id="g1"></legend>
+ <div class="g2"><label class="f"><span id="l-comp"></span><input type="text" id="company" autocomplete="organization" required></label>
+ <label class="f"><span id="l-org"></span><input type="text" id="org" inputmode="numeric" placeholder="123 456 789" required></label></div>
+ <div class="g2"><label class="f"><span id="l-name"></span><input type="text" id="name" autocomplete="name" required></label>
+ <label class="f"><span id="l-role"></span><input type="text" id="role" autocomplete="organization-title" required></label></div>
+ <label class="f"><span id="l-email"></span><input type="email" id="email" autocomplete="email" required></label>
+</fieldset>
+<fieldset><legend id="g2"></legend>
+ <div class="terms" id="terms" tabindex="0" aria-label="Terms"></div>
+ <p class="hint" id="tv"></p>
+ <p class="hint"><a id="pdf" href="#" target="_blank" rel="noopener"></a></p>
+ <label class="cons big"><input type="checkbox" id="c1"><span id="c1t"></span></label>
+ <label class="cons big"><input type="checkbox" id="c2"><span id="c2t"></span></label>
+ <label class="cons big"><input type="checkbox" id="c3"><span id="c3t"></span></label>
+</fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="e-all" role="alert"></p>
+<div class="actions"><button class="go" type="submit" id="send"></button><a class="alt" href="mailto:post@filigranadigital.no" id="alt"></a></div>
+</form></div>
+<div class="ok" id="ok" role="status"><div class="ic" aria-hidden="true">✓</div><h2 id="ok-t"></h2><p id="ok-p"></p><p><a id="ok-h" href="no/"></a></p></div>
+</main>
+<footer>© 2026 Filigrana Digital · 4344 Bryne · <a href="mailto:post@filigranadigital.no" style="color:inherit">post@filigranadigital.no</a></footer>
+</div>
+<div id="tx-no" hidden>@@TERMS_NO@@</div><div id="tx-en" hidden>@@TERMS_EN@@</div>
+<script>
+(function(){var G='@@GTM@@';try{var c=JSON.parse(localStorage.getItem('fg-consent'));if(!(c&&c.a))return}catch(e){return}var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});g('consent','update',{analytics_storage:'granted'});w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id='+G;document.head.appendChild(s)})();
+(function(){
+var VER='@@VER@@';
+var Q=new URLSearchParams(location.search),L=Q.get('l');
+if(L!=='no'&&L!=='en'){try{L=localStorage.getItem('fg-lang')}catch(e){}}
+if(L!=='no'&&L!=='en'){var n=(navigator.language||'').toLowerCase();L=/^(nb|no|nn)/.test(n)?'no':'en'}
+var REF=(Q.get('ref')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12).toUpperCase(),PKG=(Q.get('pkg')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+var T={no:{t:'Godta vilkår og tilbud',lead:'Her bekrefter du avtalen med Filigrana Digital. Les vilkårene, fyll ut firmaopplysningene og godta. Du og vi får en kopi på e-post.',ref:'Referanse',
+g1:'1. Firmaopplysninger',comp:'Firmanavn *',org:'Organisasjonsnummer *',name:'Ditt navn *',role:'Stilling / rolle *',email:'E-post *',
+g2:'2. Vilkår',tv:'Vilkår, versjon %V. Rull for å lese alt.',pk:'Valgt pakke',
+c1:'Jeg har lest og godtar vilkårene for Filigrana Digital (versjon %V) og tilbudet jeg har mottatt.',c2:'Jeg handler på vegne av en næringsdrivende virksomhet og har fullmakt til å inngå avtalen.',c3:'Jeg godtar at arbeidet starter når første delbetaling (50 %) er innbetalt, og at denne godkjenningen er bindende som en elektronisk signatur.',
+send:'Godta og send',sending:'Sender …',req:'Fyll ut alle felt merket * og kryss av for alle tre bekreftelsene.',eorg:'Organisasjonsnummeret må ha nøyaktig 9 siffer, f.eks. 938 905 347.',erate:'Vent noen sekunder og prøv igjen.',eemail:'Sjekk at e-postadressen er riktig.',err:'Noe gikk galt. Prøv igjen, eller send oss en e-post.',
+okt:'Takk! Avtalen er godtatt',okp:'Vi har sendt en bekreftelse med kopi av vilkårene til din e-post. Du får faktura for første delbetaling, og vi starter så snart den er betalt.',okh:'Til forsiden',sub:'AKSEPT: '},
+en:{t:'Accept terms and offer',lead:'Here you confirm the agreement with Filigrana Digital. Read the terms, fill in the company details and accept. You and we both get a copy by email.',ref:'Reference',
+g1:'1. Company details',comp:'Company name *',org:'Organisation number *',name:'Your name *',role:'Position / role *',email:'Email *',
+g2:'2. Terms',tv:'Terms, version %V. Scroll to read everything.',pk:'Selected package',
+c1:'I have read and accept the terms of Filigrana Digital (version %V) and the offer I have received.',c2:'I act on behalf of a business and have authority to enter into this agreement.',c3:'I accept that work starts when the first payment (50%) has been received, and that this acceptance is binding as an electronic signature.',
+send:'Accept and send',sending:'Sending …',req:'Fill in all fields marked * and tick all three confirmations.',eorg:'The organisation number must have exactly 9 digits, e.g. 938 905 347.',erate:'Please wait a few seconds and try again.',eemail:'Please check that the email address is correct.',err:'Something went wrong. Please try again or email us.',
+okt:'Thank you! The agreement is accepted',okp:'We have sent a confirmation with a copy of the terms to your email. You will receive an invoice for the first payment and we start as soon as it is paid.',okh:'Back to home',sub:'ACCEPTANCE: '}};
+var PKGN={start:'Start',growth:'Vekst',complete:'Komplett',shop:'Nettbutikk',redesign:'Redesign Mini',redesignplus:'Redesign Pluss',rstarter:'Starter (leie)',rbusiness:'Business (leie)',rpremium:'Premium (leie)'};var PID=PKG;if(PKG&&PKGN[PKG])PKG=PKGN[PKG];var t=T[L],$=function(i){return document.getElementById(i)};
+document.documentElement.lang=L==='no'?'nb':'en';
+$('home').href=L+'/';$('ok-h').href=L+'/';
+var qs=(REF?'&ref='+REF:'')+(PKG?'&pkg='+PKG:'');$('l-no').href='?l=no'+qs;$('l-en').href='?l=en'+qs;$('l-'+L).setAttribute('aria-current','true');
+function tx(i,v){$(i).textContent=v}
+tx('eb',L==='no'?(location.pathname.indexOf('aksept')>-1?'Avtale':'Brief'):(location.pathname.indexOf('aksept')>-1?'Agreement':'Brief'));tx('alt',L==='no'?'Spørsmål? post@filigranadigital.no':'Questions? post@filigranadigital.no');tx('t',t.t);tx('lead',t.lead);tx('g1',t.g1);tx('g2',t.g2);tx('l-comp',t.comp);tx('l-org',t.org);tx('l-name',t.name);tx('l-role',t.role);tx('l-email',t.email);
+tx('tv',t.tv.replace('%V',VER));['c1','c2','c3'].forEach(function(k){tx(k+'t',t[k].replace('%V',VER))});tx('send',t.send);tx('ok-t',t.okt);tx('ok-p',t.okp);tx('ok-h',t.okh);
+$('terms').innerHTML=$('tx-'+L).innerHTML;
+if(REF){$('refb').hidden=false;$('refb').textContent=t.ref+': '+REF}
+var PD={start:{p:14900},growth:{p:24900},complete:{p:34900},shop:{p:34900,fr:1},redesign:{p:14900,fr:1},redesignplus:{p:24900,fr:1},rstarter:{m:499,s:1},rbusiness:{m:990},rpremium:{m:1790}},
+ U={no:{ttl:'Ditt valg',once:'Engangspris, eks. mva.',from:'fra ',s1:'Ved signering (50 %)',s2:'Ved lansering (50 %)',s2n:'sammen med første måned hosting',mo:'per måned, eks. mva.',rn:'Ingen opprettelsesavgift · minimum 12 måneder · faktureres månedlig fra lansering',rs:'Minimum 24 måneder, eller 12 måneder med oppstartsgebyr 1 990 kr (eks. mva.) · faktureres månedlig fra lansering',cur:' kr',pdf:'Last ned vilkårene som PDF (versjon %V)'},
+    en:{ttl:'Your selection',once:'One-time price, excl. VAT',from:'from ',s1:'At signing (50%)',s2:'At launch (50%)',s2n:'together with the first month of hosting',mo:'per month, excl. VAT',rn:'No creation fee · minimum 12 months · billed monthly from launch',rs:'Minimum 24 months, or 12 months with a launch fee of 1 990 NOK (excl. VAT) · billed monthly from launch',cur:' NOK',pdf:'Download the terms as PDF (version %V)'}}[L];
+function fm(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+U.cur}
+$('pdf').href='assets/'+(L==='no'?'vilkar-':'terms-')+VER+'.pdf';tx('pdf',U.pdf.replace('%V',VER));
+if(PKG){var d=PD[PID],h='<h3>'+U.ttl+'</h3><div class="pk-h"><b></b>';
+ if(d&&d.p){h+='<span>'+(d.fr?U.from:'')+fm(d.p)+'</span></div><p class="pk-s">'+U.once+'</p><dl class="pk-p"><div><dt>'+U.s1+'</dt><dd>'+(d.fr?U.from:'')+fm(d.p/2)+'</dd></div><div><dt>'+U.s2+'<small>'+U.s2n+'</small></dt><dd>'+(d.fr?U.from:'')+fm(d.p/2)+'</dd></div></dl>'}
+ else if(d&&d.m){h+='<span>'+fm(d.m)+'</span></div><p class="pk-s">'+U.mo+'</p><p class="pk-s">'+(d.s?U.rs:U.rn)+'</p>'}
+ else h+='</div>';
+ $('sum').hidden=false;$('sum').className='sum pk-card';$('sum').innerHTML=h;$('sum').querySelector('b').textContent=PKG}
+function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.resolve('n/a');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return [].slice.call(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')},function(){return 'n/a'})}
+var f=$('af'),btn=$('send');
+f.addEventListener('submit',function(e){e.preventDefault();if($('hp').value)return;$('e-all').textContent='';
+ var v=function(i){return $(i).value.trim()};
+ if(v('org')&&!/^\d{9}$/.test(v('org').replace(/\s+/g,''))){$('e-all').textContent=t.eorg;return}
+ if(!v('company')||!/^\d{9}$/.test(v('org').replace(/\s+/g,''))||!v('name')||!v('role')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))||!$('c1').checked||!$('c2').checked||!$('c3').checked){$('e-all').textContent=t.req;return}
+ btn.disabled=true;btn.textContent=t.sending;
+ var terms=$('terms').innerText||$('terms').textContent;
+ sha(terms).then(function(h){
+  var lines=[t.sub.replace(/:\s*$/,''),'',(REF?t.ref+': '+REF:''),(PKG?t.pk+': '+PKG:''),'',
+   t.comp.replace(' *','')+': '+v('company'),t.org.replace(' *','')+': '+v('org'),t.name.replace(' *','')+': '+v('name'),t.role.replace(' *','')+': '+v('role'),t.email.replace(' *','')+': '+v('email'),'',
+   '[x] '+t[ 'c1'].replace('%V',VER),'[x] '+t.c2,'[x] '+t.c3,'','Terms version: '+VER,'Terms SHA-256: '+h,'Page language: '+L,'','=== '+t.g2+' ('+VER+') ===','',terms];
+  return fetch('send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'accept',ref:REF,lang:L,subject:t.sub+v('company')+(REF?' ['+REF+']':''),body:lines.join('\n'),name:v('name'),email:v('email'),website:'',meta:{company:v('company'),org:v('org'),role:v('role'),version:VER,hash:h,pkg:PKG}})})})
+ .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok||!j||!j.ok){var e=new Error('srv');e.code=j&&j.err;throw e}return j})}).then(function(j){(window.dataLayer=window.dataLayer||[]).push({event:'terms_accept',package:PID||'(none)',terms_version:VER,language:L});$('form-wrap').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)})
+ .catch(function(e){$('e-all').textContent=(e&&e.code==='org'?t.eorg:e&&e.code==='rate'?t.erate:e&&e.code==='email'?t.eemail:t.err)}).then(function(){btn.disabled=false;btn.textContent=t.send});
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aksept | Filigrana Digital</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  /* Світла тема від сходу до заходу сонця в Норвегії (Осло ≈ 59.9°N, 10.75°E); запасний варіант 09–17 */
+  function sun(d) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate(), base = Date.UTC(y, m, dd), n = Math.floor((base - Date.UTC(y, 0, 0)) / 864e5),
+        g = 2 * Math.PI / 365 * (n - 1), lat = 59.91 * Math.PI / 180, lon = 10.75,
+        eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)),
+        dc = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g),
+        c = Math.cos(90.833 * Math.PI / 180) / (Math.cos(lat) * Math.cos(dc)) - Math.tan(lat) * Math.tan(dc);
+    if (!(c > -1 && c < 1)) return null;
+    var ha = Math.acos(c) * 180 / Math.PI;
+    return [base + (720 - 4 * (lon + ha) - eq) * 6e4, base + (720 - 4 * (lon - ha) - eq) * 6e4];
+  }
+  function auto(d) { d = d || new Date(); var s = sun(d); if (!s) { var h = d.getHours(); return h >= 9 && h < 17 ? 'light' : 'dark'; } var t = d.getTime(); return t >= s[0] && t < s[1] ? 'light' : 'dark'; }
+  function next(d) {
+    d = d || new Date(); var t = d.getTime(), s = sun(d);
+    if (!s) { var x = new Date(d); x.setMinutes(0, 0, 0); var h = d.getHours(); if (h < 9) x.setHours(9); else if (h < 17) x.setHours(17); else { x.setDate(x.getDate() + 1); x.setHours(9); } return x.getTime(); }
+    if (t < s[0]) return s[0]; if (t < s[1]) return s[1];
+    var s2 = sun(new Date(t + 864e5)); return s2 ? s2[0] : t + 36e5;
+  }
+  window.fgTheme = { auto: auto, next: next };
+  var r = document.documentElement, now = new Date(), t = auto(now);
+  try { var o = JSON.parse(localStorage.getItem('fg-theme-override') || 'null'); if (o && (o.t === 'light' || o.t === 'dark') && o.until > now.getTime()) t = o.t; } catch (e) {}
+  r.setAttribute('data-theme', t);
+})();
+</script>
+<style>@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:200 700;src:url(assets/inter-latin.bc174177.woff2) format('woff2')}
+:root{--bg:#04090d;--fg:#F5FAFC;--soft:#c3d2d9;--muted:#93a8b3;--accent:#62CCD7;--amber:#F2AA42;--label:#F2AA42;--card:linear-gradient(165deg,#15252c 0%,#0b161c 55%,#0a1217 100%);--cbd:rgba(98,204,215,.42);--glow:0 30px 80px -30px rgba(98,204,215,.28);--line:rgba(195,210,217,.16);--field:#0c161c;--fbd:#34454f;--err:#ff8a80;--chip:rgba(98,204,215,.14);--page:radial-gradient(900px 480px at 85% -8%,rgba(98,204,215,.10),transparent 60%),radial-gradient(700px 420px at -5% 105%,rgba(242,170,66,.07),transparent 60%)}
+:root[data-theme="light"]{--bg:#F5FAFC;--fg:#0E222D;--soft:#34505e;--muted:#566f7c;--accent:#187C8C;--label:#8f5205;--card:linear-gradient(165deg,#ffffff 0%,#f1f8fb 100%);--cbd:rgba(24,124,140,.5);--glow:0 24px 60px -30px rgba(14,34,45,.35);--line:rgba(14,34,45,.14);--field:#ffffff;--fbd:#aebfca;--err:#b3261e;--chip:rgba(24,124,140,.1);--page:radial-gradient(900px 480px at 85% -8%,rgba(24,124,140,.08),transparent 60%),radial-gradient(700px 420px at -5% 105%,rgba(242,170,66,.10),transparent 60%)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
+body{margin:0;background-color:var(--bg);background-image:var(--page);background-attachment:fixed;color:var(--fg);font:300 17px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh}
+.w{max-width:880px;margin:0 auto;padding:26px 16px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
+header a#home{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-size:20px;letter-spacing:-.01em}header img{height:40px;width:auto;display:block}header b{font-weight:600}
+.lg{display:inline-flex;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.lg a{display:inline-block;min-width:46px;text-align:center;padding:9px 14px;border-radius:99px;color:var(--soft);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.04em}
+.lg a[aria-current=true]{background:var(--accent);color:#04202a}
+.eyebrow{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin:0 0 10px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.04;margin:0 0 14px;font-weight:400;letter-spacing:-.025em}
+.lead{color:var(--muted);margin:0 0 10px;max-width:60ch;font-size:18px}
+.ref{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:99px;background:var(--chip);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+fieldset{border:1px solid var(--cbd);background:var(--card);border-radius:28px;padding:30px 32px 14px;margin:26px 0 0;min-width:0;box-shadow:var(--glow)}
+legend{float:left;width:100%;padding:0;margin:0 0 22px;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+legend+*{clear:both}
+.hint{color:var(--muted);font-size:16px;margin:-6px 0 20px}
+.f{display:block;margin:0 0 24px}
+.f>span{display:block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.f small{display:block;color:var(--muted);font-size:14px;margin-top:8px;line-height:1.5;font-weight:300}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:16px;border:1px solid var(--fbd);background:var(--field);color:var(--fg);font:300 17px/1.4 'Inter',system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:42px}
+textarea{min-height:112px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--fbd))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px var(--field) inset;-webkit-text-fill-color:var(--fg)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.chk{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.chk label{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--fbd);border-radius:99px;background:var(--field);cursor:pointer;font-size:15px;color:var(--soft);transition:border-color .2s,background .2s}
+.chk label:hover{border-color:var(--accent)}
+.chk label:has(input:checked){border-color:var(--accent);background:var(--chip);color:var(--fg)}
+.chk input,.cons input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cons{display:flex;gap:14px;align-items:flex-start;margin:26px 0 8px;font-size:15px;color:var(--muted)}.cons input{margin-top:3px;flex:none}
+.cons a{color:var(--accent)}
+.cons.big{background:color-mix(in srgb,var(--fg) 4%,transparent);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px;font-size:16px}.cons.big span{color:var(--soft)}
+.err{color:var(--err);font-size:15px;margin:10px 0 0;min-height:1.2em}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+button.go{min-height:56px;padding:0 34px;border:0;border-radius:99px;background:var(--amber);color:#0e222d;font:700 14px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s,filter .2s}
+button.go:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.go:disabled{opacity:.6;cursor:wait}
+.alt{color:var(--fg);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.sum{border:1px solid var(--cbd);border-radius:18px;padding:14px 18px;margin:22px 0 0;font-size:15px;background:var(--card);color:var(--soft)}.sum b{color:var(--accent);font-weight:600}
+.terms{max-height:340px;overflow:auto;border:1px solid var(--fbd);border-radius:16px;background:var(--field);padding:6px 20px 14px;margin:0 0 14px;font-size:15px}.terms h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);margin:20px 0 6px;font-weight:600}.terms p{margin:0 0 8px;color:var(--soft)}
+.ok{display:none;text-align:center;padding:80px 16px;border:1px solid var(--cbd);border-radius:28px;background:var(--card);box-shadow:var(--glow);margin-top:20px}.ok h2{font-size:clamp(28px,5vw,40px);margin:14px 0;font-weight:400}.ok p{color:var(--muted)}
+.ok .ic{width:68px;height:68px;border-radius:50%;background:var(--accent);color:#04202a;display:grid;place-items:center;margin:0 auto;font-size:34px}
+.ok a{color:var(--accent)}
+footer{margin-top:44px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:620px){.g2{grid-template-columns:1fr}fieldset{padding:24px 18px 8px;border-radius:24px}body{font-size:16px}.lead{font-size:16px}}
+.prog{position:sticky;top:0;z-index:5;margin:20px -16px 0;padding:12px 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog-t{font-size:14px;color:var(--muted);letter-spacing:.02em}.prog-t b{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.prog-bar{height:4px;border-radius:4px;background:color-mix(in srgb,var(--fg) 12%,transparent);margin-top:8px;overflow:hidden}.prog-bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--accent),var(--amber));border-radius:4px;transition:width .35s ease}
+.draft{margin:14px 0 0;font-size:14px;color:var(--muted)}.draft[hidden]{display:none}.draft button{background:none;border:0;padding:0 0 0 6px;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+.nx{margin:26px auto 8px;max-width:520px;padding:22px 24px;border-radius:22px;border:1px solid var(--cbd);background:color-mix(in srgb,var(--accent) 8%,transparent);text-align:center}.nx h3{margin:0 0 8px;font-size:22px;font-weight:500}.nx p{margin:0 0 16px}.nx .go{display:inline-block;text-decoration:none;color:#04202a}
+.pk-card h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.pk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.pk-h b{font-size:28px;font-weight:400;letter-spacing:-.02em;color:var(--fg)}.pk-h span{font-size:20px;font-weight:600;color:var(--accent)}
+.pk-s{margin:4px 0 0;color:var(--muted);font-size:14px}
+.pk-p{margin:14px 0 0;display:grid;gap:8px}.pk-p div{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}.pk-p dt{color:var(--soft)}.pk-p dt small{display:block;color:var(--muted);font-size:13px}.pk-p dd{margin:0;font-weight:600;color:var(--fg);white-space:nowrap}
+.ref[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a href="no/" id="home" aria-label="Filigrana Digital"><img src="assets/favicon.svg" alt="" width="40" height="40"><b>Filigrana <span style="color:var(--accent)">Digital</span></b></a>
+<nav class="lg" aria-label="Language" translate="no"><a href="?l=no" id="l-no">NO</a> <a href="?l=en" id="l-en">EN</a></nav></header>
+<main id="main">
+<div id="form-wrap">
+<p class="eyebrow" id="eb"></p><h1 id="t"></h1><p class="lead" id="lead"></p><span class="ref" id="refb" hidden></span>
+<div class="sum" id="sum" hidden></div>
+<form id="af" novalidate>
+<fieldset><legend id="g1"></legend>
+ <div class="g2"><label class="f"><span id="l-comp"></span><input type="text" id="company" autocomplete="organization" required></label>
+ <label class="f"><span id="l-org"></span><input type="text" id="org" inputmode="numeric" placeholder="123 456 789" required></label></div>
+ <div class="g2"><label class="f"><span id="l-name"></span><input type="text" id="name" autocomplete="name" required></label>
+ <label class="f"><span id="l-role"></span><input type="text" id="role" autocomplete="organization-title" required></label></div>
+ <label class="f"><span id="l-email"></span><input type="email" id="email" autocomplete="email" required></label>
+</fieldset>
+<fieldset><legend id="g2"></legend>
+ <div class="terms" id="terms" tabindex="0" aria-label="Terms"></div>
+ <p class="hint" id="tv"></p>
+ <p class="hint"><a id="pdf" href="#" target="_blank" rel="noopener"></a></p>
+ <label class="cons big"><input type="checkbox" id="c1"><span id="c1t"></span></label>
+ <label class="cons big"><input type="checkbox" id="c2"><span id="c2t"></span></label>
+ <label class="cons big"><input type="checkbox" id="c3"><span id="c3t"></span></label>
+</fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="e-all" role="alert"></p>
+<div class="actions"><button class="go" type="submit" id="send"></button><a class="alt" href="mailto:post@filigranadigital.no" id="alt"></a></div>
+</form></div>
+<div class="ok" id="ok" role="status"><div class="ic" aria-hidden="true">✓</div><h2 id="ok-t"></h2><p id="ok-p"></p><p><a id="ok-h" href="no/"></a></p></div>
+</main>
+<footer>© 2026 Filigrana Digital · 4344 Bryne · <a href="mailto:post@filigranadigital.no" style="color:inherit">post@filigranadigital.no</a></footer>
+</div>
+<div id="tx-no" hidden><h2>Avtalepart</h2><p>Disse vilkårene gjelder mellom kunden og Filigrana Digital (org.nr. 938 905 347). Tjenestene retter seg mot næringsdrivende.</p><h2>Tjenesten</h2><p>Filigrana Digital leverer nettsider, visuell profil, annonser og relaterte tjenester til fastpris. Omfanget av hver leveranse fremgår av den valgte pakken på denne nettsiden og av det konkrete tilbudet kunden aksepterer.</p><h2>Pris og betaling</h2><p>Alle priser oppgis i norske kroner og er eksklusive mva. Med mindre annet fremgår av tilbudet, faktureres 50 % av avtalt fastpris ved signering og resterende 50 % ved lansering, sammen med første måned hosting. Betalingsfrist er 14 dager. Beløpet betalt ved signering refunderes i sin helhet hvis avtalen avbestilles før arbeidet er startet; når arbeidet er startet refunderes det ikke. Arbeidet starter når vi har mottatt kundens brief på nett og første delbetaling. Annonsebudsjett betales direkte til annonseplattformen og er ikke inkludert i våre priser.</p><h2>Leveranse</h2><p>Normal leveringstid er 2–4 uker fra vi har mottatt kundens brief på nett, forutsatt at kunden gir tilbakemelding innen tre virkedager ved hvert godkjenningspunkt (SEO-plan, design og ferdig nettside) og leverer avtalt materiale. Forsinket tilbakemelding eller materiale forskyver leveransen tilsvarende.</p><h2>Revisjoner</h2><p>Pakkene inneholder det antallet revisjoner som fremgår av pakkebeskrivelsen. Ytterligere endringer faktureres per time etter avtale med kunden.</p><h2>Eierskap</h2><p>Når prosjektet er betalt i sin helhet, eier kunden den ferdige nettsiden: kode, design, innhold og domene. Domenet registreres i kundens navn. Filigrana Digital beholder retten til å gjenbruke generelle maler, komponenter og verktøy i andre prosjekter, og til å vise arbeidet som referanse med mindre annet er avtalt. Tredjepartskomponenter og lisenser (for eksempel fonter og arkivbilder) følger sine egne vilkår.</p><h2>Leie av nettside</h2><p>Ved leie (Starter, Business og Premium) gjelder i tillegg <a href="assets/leieavtale-2026-12-02.2.pdf" target="_blank" rel="noopener">leieavtalen (mal med vedlegg A–F, PDF)</a>. Ved motstrid går leieavtalen foran disse vilkårene. Opprettelsen er gratis, og omfanget (antall sider, funksjoner og inkluderte minutter per måned) fremgår av planen og vedlegg A.</p><p>Binding og oppsigelse. Bindingstiden er 12 måneder fra lansering for Business og Premium. For Starter er bindingstiden 24 måneder, eller 12 måneder mot et oppstartsgebyr på 1 990 kr (eks. mva.). Deretter løper avtalen måned for måned; kunden kan si opp med én måneds varsel, og vi med tre måneders varsel. I bindingstiden kan kunden i stedet bruke retten til utkjøp.</p><p>Servicenivå (SLA). Vi sikter mot minst 99,5 % tilgjengelighet per måned. Støtte ytes per e-post på virkedager kl. 09–16. Kritiske feil besvares innen 4 arbeidstimer. Ved lavere tilgjengelighet gis tjenestekreditt på 10, 25 eller 50 % av månedsavgiften.</p><p>Manglende betaling. Vi sender påminnelse når en faktura er 3 dager forfalt. Er beløpet ubetalt 14 dager etter forfall, kan vi varsle stenging, som tidligst skjer 7 dager etter varselet. Ved vesentlig mislighold kan avtalen heves etter ytterligere varsel. Kundens domene og innhold berøres ikke av en stenging.</p><p>Utkjøp. Kunden kan når som helst etter lansering kjøpe ut nettsiden med 30 dagers varsel. Utkjøpssummen er referanseprisen for tilsvarende kjøpspakke minus 50 % av betalt leie, men aldri under 30 % av referanseprisen.</p><p>Domene. Domenet registreres og forblir registrert i kundens navn. Vi har ingen eiendoms- eller tilbakeholdsrett i domenet og utleverer overføringskode senest fem virkedager etter anmodning, også ved tvist om betaling.</p><p>Personopplysninger. Når vi drifter en nettside for en leiekunde, er kunden behandlingsansvarlig og vi databehandler. Vi inngår da en <a href="assets/databehandleravtale-2026-12-02.2.pdf" target="_blank" rel="noopener">databehandleravtale (mal, PDF)</a> senest ved lansering.</p><h2>Driftspakker</h2><p>Driftspakker (Trygg, Aktiv og Proff) er valgfrie månedlige abonnement for nettsider kjøpt hos oss. Nettsider kjøpt som pakke har gratis støtte de første 30 dagene etter lansering. Driftspakkene inkluderer hosting, vedlikehold og den månedlige tiden som fremgår av pakken. De faktureres fra lansering, har ingen bindingstid og kan sies opp når som helst med virkning fra utgangen av inneværende måned. Prisene fremgår av siden med pakker. Leieplanene inkluderer hosting og støtte.</p><h2>Mangler</h2><p>Mangler ved den leverte nettsiden som meldes innen 30 dager etter lansering, rettes uten kostnad. Dette gjelder ikke endringer forårsaket av kunden eller tredjeparter etter leveranse.</p><h2>Gratis støtte de første 30 dagene</h2><p>Nettsider kjøpt som pakke har gratis støtte i 30 dager fra lansering. Støtten gjelder retting av feil i det vi har levert.</p><p>Dette dekkes: feil og mangler i leveransen, for eksempel en side, lenke, skjemafunksjon eller visning på mobil, nettbrett eller nettleser som ikke fungerer som avtalt, og feil i publiseringssystemet vi har satt opp.</p><p>Dette dekkes ikke: nye funksjoner, nye sider eller andre endringer i omfanget; nytt eller endret innhold, som tekster, bilder, priser og oversettelser; redesign; feil som skyldes endringer kunden eller tredjepart har gjort, eller tredjepartstjenester utenfor vår kontroll (for eksempel domeneregistrar, plugins og betalingsløsninger); og resultater i søkemotorer.</p><p>Feil meldes skriftlig til post@filigranadigital.no, og vi svarer innen én virkedag. Etter de 30 dagene kan kunden velge en driftspakke eller bestille arbeid til 950 kr per time (eks. mva.).</p><h2>Ansvarsbegrensning</h2><p>Filigrana Digital er ikke ansvarlig for indirekte tap eller følgeskader. Samlet erstatningsansvar er begrenset til det kunden har betalt for det aktuelle oppdraget.</p><h2>Taushetsplikt og personopplysninger</h2><p>Partene holder opplysninger om den andre partens virksomhet fortrolige. Personopplysninger behandles som beskrevet i personvernerklæringen vår.</p><h2>Lovvalg og tvister</h2><p>Avtalen reguleres av norsk rett. Tvister søkes først løst i minnelighet, og bringes ellers inn for de alminnelige domstolene i Norge.</p><h2>Versjon og endringshistorikk</h2><p>Gjeldende versjon er 2026-12-02.2. Når kunden godtar tilbudet, lagrer vi hvilken versjon som ble godtatt og en kontrollsum (SHA-256) av teksten, slik at det senere kan dokumenteres nøyaktig hvilke vilkår som gjaldt. Versjonen som gjaldt ved signering, gjelder for den avtalen. Tidligere versjoner kan lastes ned som PDF nedenfor.</p><p>2026-12-02.2 (gjeldende): oppdaterte leievilkår: Starter binder 24 måneder, eller 12 måneder mot oppstartsgebyr på 1 990 kr; justerte priser og referansepriser for utkjøp. {{tv:2026-12-02.2|Last ned PDF}}</p><p>2026-12-02: nytt avsnitt om leie, 30 dagers gratis støtte, databehandleravtale og versjonering. <a href="assets/vilkar-2026-12-02.pdf" target="_blank" rel="noopener">Last ned PDF</a></p><p>2026-11-18: første versjon. <a href="assets/vilkar-2026-11-18.pdf" target="_blank" rel="noopener">Last ned PDF</a></p></div><div id="tx-en" hidden><h2>Parties</h2><p>These terms apply between the customer and Filigrana Digital (org. no. 938 905 347). The services are aimed at businesses.</p><h2>The service</h2><p>Filigrana Digital delivers websites, visual identity, ads and related services at a fixed price. The scope of each delivery is described by the chosen package on this website and in the specific offer the customer accepts.</p><h2>Price and payment</h2><p>All prices are stated in NOK and exclude VAT. Unless the offer says otherwise, 50% of the agreed fixed price is invoiced at signing and the remaining 50% at launch, together with the first month of hosting. Invoices are due in 14 days. The amount paid at signing is refunded in full if the agreement is cancelled before work has started; once work has started it is not refundable. Work starts when we have received the customer's online brief and the first payment. Ad budgets are paid directly to the advertising platform and are not included in our prices.</p><h2>Delivery</h2><p>Normal delivery time is 2–4 weeks from the day we receive the customer's online brief, provided the customer gives feedback within three working days at each approval point (SEO plan, design and finished site) and delivers the materials agreed. Delayed feedback or materials move the delivery date accordingly.</p><h2>Revisions</h2><p>The packages include the number of revisions stated in the package description. Additional changes are billed by the hour after agreement with the customer.</p><h2>Ownership</h2><p>When the project has been paid in full, the customer owns the finished website: code, design, content and domain. The domain is registered in the customer's name. Filigrana Digital keeps the right to reuse general templates, components and tools in other projects, and to show the work as a reference unless otherwise agreed. Third-party components and licences (for example fonts and stock images) are subject to their own terms.</p><h2>Renting a website</h2><p>Rental plans (Starter, Business and Premium) are also governed by the <a href="assets/leieavtale-2026-12-02.2.pdf" target="_blank" rel="noopener">rental agreement (template with appendices A–F, PDF, in Norwegian)</a>. If they conflict, the rental agreement prevails over these terms. Creation is free of charge, and the scope (number of pages, features and included minutes per month) is stated in the plan and appendix A.</p><p>Binding period and termination. The minimum period is 12 months from launch for Business and Premium. For Starter it is 24 months, or 12 months against a launch fee of 1 990 NOK (excl. VAT). After that the agreement continues month by month; the customer can terminate with one month's notice, and we with three months' notice. During the minimum period the customer can instead use the right to buy out the website.</p><p>Service level (SLA). We aim for at least 99.5% availability per month. Support is given by email on business days 09:00–16:00. Critical faults are answered within 4 working hours. If availability is lower, a service credit of 10, 25 or 50% of the monthly fee applies.</p><p>Non-payment. We send a reminder when an invoice is 3 days overdue. If the amount is unpaid 14 days after the due date we may give notice of suspension, which takes effect no earlier than 7 days after the notice. In case of material breach the agreement may be terminated after further notice. A suspension does not affect the customer's domain and content.</p><p>Buy-out. After launch the customer can at any time buy out the website with 30 days' notice. The buy-out price is the reference price for the corresponding purchase package minus 50% of the rent paid, but never below 30% of the reference price.</p><p>Domain. The domain is registered and remains registered in the customer's name. We have no ownership or retention right in the domain and hand over the transfer code within five business days of a request, also in a payment dispute.</p><p>Personal data. When we operate a website for a rental customer, the customer is the data controller and we are the data processor. We then enter into a <a href="assets/databehandleravtale-2026-12-02.2.pdf" target="_blank" rel="noopener">data processing agreement (template, PDF, in Norwegian)</a> no later than at launch.</p><h2>Support plans</h2><p>Support plans (Secure, Active and Pro) are optional monthly subscriptions for websites bought from us. Websites bought as a package include free support for the first 30 days after launch. The support plans include hosting, maintenance and the monthly time stated in the plan. They are billed from launch, have no binding period and can be cancelled at any time with effect from the end of the current month. The prices are stated on the packages page. Rental plans include hosting and support.</p><h2>Defects</h2><p>Defects in the delivered website that are reported within 30 days after launch are corrected free of charge. This does not apply to changes caused by the customer or third parties after delivery.</p><h2>Free support for the first 30 days</h2><p>Websites bought as a package include free support for 30 days from launch. The support covers fixing errors in what we have delivered.</p><p>Covered: errors and defects in the delivery, for example a page, link, form function or display on phone, tablet or browser that does not work as agreed, and errors in the CMS we have set up.</p><p>Not covered: new features, new pages or other changes to the scope; new or changed content, such as texts, images, prices and translations; redesign; errors caused by changes made by the customer or a third party, or by third-party services outside our control (for example domain registrar, plugins and payment solutions); and search engine results.</p><p>Report errors in writing to post@filigranadigital.no and we reply within one business day. After the 30 days the customer can choose a support plan or order work at 950 NOK an hour (excl. VAT).</p><h2>Limitation of liability</h2><p>Filigrana Digital is not liable for indirect loss or consequential damage. Our total liability is limited to the amount the customer has paid for the relevant assignment.</p><h2>Confidentiality and data</h2><p>Both parties keep confidential information about the other party's business secret. Personal data is processed as described in our privacy policy.</p><h2>Governing law and disputes</h2><p>The agreement is governed by Norwegian law. Disputes shall first be sought resolved amicably, and otherwise brought before the ordinary courts in Norway.</p><h2>Version and change history</h2><p>The current version is 2026-12-02.2. When the customer accepts the offer we store which version was accepted and a checksum (SHA-256) of the text, so it can later be documented exactly which terms applied. The version in force at signing applies to that agreement. Earlier versions can be downloaded as PDF below.</p><p>2026-12-02.2 (current): updated rental terms: Starter commits 24 months, or 12 months against a launch fee of 1 990 NOK; adjusted prices and buy-out reference prices. {{tv:2026-12-02.2|Download PDF}}</p><p>2026-12-02: new section on rental, 30 days of free support, data processing agreement and versioning. <a href="assets/terms-2026-12-02.pdf" target="_blank" rel="noopener">Download PDF</a></p><p>2026-11-18: first version. <a href="assets/terms-2026-11-18.pdf" target="_blank" rel="noopener">Download PDF</a></p></div>
+<script>
+(function(){var G='GTM-5XWSK3KG';try{var c=JSON.parse(localStorage.getItem('fg-consent'));if(!(c&&c.a))return}catch(e){return}var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});g('consent','update',{analytics_storage:'granted'});w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id='+G;document.head.appendChild(s)})();
+(function(){
+var VER='2026-12-02.2';
+var Q=new URLSearchParams(location.search),L=Q.get('l');
+if(L!=='no'&&L!=='en'){try{L=localStorage.getItem('fg-lang')}catch(e){}}
+if(L!=='no'&&L!=='en'){var n=(navigator.language||'').toLowerCase();L=/^(nb|no|nn)/.test(n)?'no':'en'}
+var REF=(Q.get('ref')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12).toUpperCase(),PKG=(Q.get('pkg')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+var T={no:{t:'Godta vilkår og tilbud',lead:'Her bekrefter du avtalen med Filigrana Digital. Les vilkårene, fyll ut firmaopplysningene og godta. Du og vi får en kopi på e-post.',ref:'Referanse',
+g1:'1. Firmaopplysninger',comp:'Firmanavn *',org:'Organisasjonsnummer *',name:'Ditt navn *',role:'Stilling / rolle *',email:'E-post *',
+g2:'2. Vilkår',tv:'Vilkår, versjon %V. Rull for å lese alt.',pk:'Valgt pakke',
+c1:'Jeg har lest og godtar vilkårene for Filigrana Digital (versjon %V) og tilbudet jeg har mottatt.',c2:'Jeg handler på vegne av en næringsdrivende virksomhet og har fullmakt til å inngå avtalen.',c3:'Jeg godtar at arbeidet starter når første delbetaling (50 %) er innbetalt, og at denne godkjenningen er bindende som en elektronisk signatur.',
+send:'Godta og send',sending:'Sender …',req:'Fyll ut alle felt merket * og kryss av for alle tre bekreftelsene.',eorg:'Organisasjonsnummeret må ha nøyaktig 9 siffer, f.eks. 938 905 347.',erate:'Vent noen sekunder og prøv igjen.',eemail:'Sjekk at e-postadressen er riktig.',err:'Noe gikk galt. Prøv igjen, eller send oss en e-post.',
+okt:'Takk! Avtalen er godtatt',okp:'Vi har sendt en bekreftelse med kopi av vilkårene til din e-post. Du får faktura for første delbetaling, og vi starter så snart den er betalt.',okh:'Til forsiden',sub:'AKSEPT: '},
+en:{t:'Accept terms and offer',lead:'Here you confirm the agreement with Filigrana Digital. Read the terms, fill in the company details and accept. You and we both get a copy by email.',ref:'Reference',
+g1:'1. Company details',comp:'Company name *',org:'Organisation number *',name:'Your name *',role:'Position / role *',email:'Email *',
+g2:'2. Terms',tv:'Terms, version %V. Scroll to read everything.',pk:'Selected package',
+c1:'I have read and accept the terms of Filigrana Digital (version %V) and the offer I have received.',c2:'I act on behalf of a business and have authority to enter into this agreement.',c3:'I accept that work starts when the first payment (50%) has been received, and that this acceptance is binding as an electronic signature.',
+send:'Accept and send',sending:'Sending …',req:'Fill in all fields marked * and tick all three confirmations.',eorg:'The organisation number must have exactly 9 digits, e.g. 938 905 347.',erate:'Please wait a few seconds and try again.',eemail:'Please check that the email address is correct.',err:'Something went wrong. Please try again or email us.',
+okt:'Thank you! The agreement is accepted',okp:'We have sent a confirmation with a copy of the terms to your email. You will receive an invoice for the first payment and we start as soon as it is paid.',okh:'Back to home',sub:'ACCEPTANCE: '}};
+var PKGN={start:'Start',growth:'Vekst',complete:'Komplett',shop:'Nettbutikk',redesign:'Redesign Mini',redesignplus:'Redesign Pluss',rstarter:'Starter (leie)',rbusiness:'Business (leie)',rpremium:'Premium (leie)'};var PID=PKG;if(PKG&&PKGN[PKG])PKG=PKGN[PKG];var t=T[L],$=function(i){return document.getElementById(i)};
+document.documentElement.lang=L==='no'?'nb':'en';
+$('home').href=L+'/';$('ok-h').href=L+'/';
+var qs=(REF?'&ref='+REF:'')+(PKG?'&pkg='+PKG:'');$('l-no').href='?l=no'+qs;$('l-en').href='?l=en'+qs;$('l-'+L).setAttribute('aria-current','true');
+function tx(i,v){$(i).textContent=v}
+tx('eb',L==='no'?(location.pathname.indexOf('aksept')>-1?'Avtale':'Brief'):(location.pathname.indexOf('aksept')>-1?'Agreement':'Brief'));tx('alt',L==='no'?'Spørsmål? post@filigranadigital.no':'Questions? post@filigranadigital.no');tx('t',t.t);tx('lead',t.lead);tx('g1',t.g1);tx('g2',t.g2);tx('l-comp',t.comp);tx('l-org',t.org);tx('l-name',t.name);tx('l-role',t.role);tx('l-email',t.email);
+tx('tv',t.tv.replace('%V',VER));['c1','c2','c3'].forEach(function(k){tx(k+'t',t[k].replace('%V',VER))});tx('send',t.send);tx('ok-t',t.okt);tx('ok-p',t.okp);tx('ok-h',t.okh);
+$('terms').innerHTML=$('tx-'+L).innerHTML;
+if(REF){$('refb').hidden=false;$('refb').textContent=t.ref+': '+REF}
+var PD={start:{p:14900},growth:{p:24900},complete:{p:34900},shop:{p:34900,fr:1},redesign:{p:14900,fr:1},redesignplus:{p:24900,fr:1},rstarter:{m:499,s:1},rbusiness:{m:990},rpremium:{m:1790}},
+ U={no:{ttl:'Ditt valg',once:'Engangspris, eks. mva.',from:'fra ',s1:'Ved signering (50 %)',s2:'Ved lansering (50 %)',s2n:'sammen med første måned hosting',mo:'per måned, eks. mva.',rn:'Ingen opprettelsesavgift · minimum 12 måneder · faktureres månedlig fra lansering',rs:'Minimum 24 måneder, eller 12 måneder med oppstartsgebyr 1 990 kr (eks. mva.) · faktureres månedlig fra lansering',cur:' kr',pdf:'Last ned vilkårene som PDF (versjon %V)'},
+    en:{ttl:'Your selection',once:'One-time price, excl. VAT',from:'from ',s1:'At signing (50%)',s2:'At launch (50%)',s2n:'together with the first month of hosting',mo:'per month, excl. VAT',rn:'No creation fee · minimum 12 months · billed monthly from launch',rs:'Minimum 24 months, or 12 months with a launch fee of 1 990 NOK (excl. VAT) · billed monthly from launch',cur:' NOK',pdf:'Download the terms as PDF (version %V)'}}[L];
+function fm(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+U.cur}
+$('pdf').href='assets/'+(L==='no'?'vilkar-':'terms-')+VER+'.pdf';tx('pdf',U.pdf.replace('%V',VER));
+if(PKG){var d=PD[PID],h='<h3>'+U.ttl+'</h3><div class="pk-h"><b></b>';
+ if(d&&d.p){h+='<span>'+(d.fr?U.from:'')+fm(d.p)+'</span></div><p class="pk-s">'+U.once+'</p><dl class="pk-p"><div><dt>'+U.s1+'</dt><dd>'+(d.fr?U.from:'')+fm(d.p/2)+'</dd></div><div><dt>'+U.s2+'<small>'+U.s2n+'</small></dt><dd>'+(d.fr?U.from:'')+fm(d.p/2)+'</dd></div></dl>'}
+ else if(d&&d.m){h+='<span>'+fm(d.m)+'</span></div><p class="pk-s">'+U.mo+'</p><p class="pk-s">'+(d.s?U.rs:U.rn)+'</p>'}
+ else h+='</div>';
+ $('sum').hidden=false;$('sum').className='sum pk-card';$('sum').innerHTML=h;$('sum').querySelector('b').textContent=PKG}
+function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.resolve('n/a');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return [].slice.call(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')},function(){return 'n/a'})}
+var f=$('af'),btn=$('send');
+f.addEventListener('submit',function(e){e.preventDefault();if($('hp').value)return;$('e-all').textContent='';
+ var v=function(i){return $(i).value.trim()};
+ if(v('org')&&!/^\d{9}$/.test(v('org').replace(/\s+/g,''))){$('e-all').textContent=t.eorg;return}
+ if(!v('company')||!/^\d{9}$/.test(v('org').replace(/\s+/g,''))||!v('name')||!v('role')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))||!$('c1').checked||!$('c2').checked||!$('c3').checked){$('e-all').textContent=t.req;return}
+ btn.disabled=true;btn.textContent=t.sending;
+ var terms=$('terms').innerText||$('terms').textContent;
+ sha(terms).then(function(h){
+  var lines=[t.sub.replace(/:\s*$/,''),'',(REF?t.ref+': '+REF:''),(PKG?t.pk+': '+PKG:''),'',
+   t.comp.replace(' *','')+': '+v('company'),t.org.replace(' *','')+': '+v('org'),t.name.replace(' *','')+': '+v('name'),t.role.replace(' *','')+': '+v('role'),t.email.replace(' *','')+': '+v('email'),'',
+   '[x] '+t[ 'c1'].replace('%V',VER),'[x] '+t.c2,'[x] '+t.c3,'','Terms version: '+VER,'Terms SHA-256: '+h,'Page language: '+L,'','=== '+t.g2+' ('+VER+') ===','',terms];
+  return fetch('send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'accept',ref:REF,lang:L,subject:t.sub+v('company')+(REF?' ['+REF+']':''),body:lines.join('\n'),name:v('name'),email:v('email'),website:'',meta:{company:v('company'),org:v('org'),role:v('role'),version:VER,hash:h,pkg:PKG}})})})
+ .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok||!j||!j.ok){var e=new Error('srv');e.code=j&&j.err;throw e}return j})}).then(function(j){(window.dataLayer=window.dataLayer||[]).push({event:'terms_accept',package:PID||'(none)',terms_version:VER,language:L});$('form-wrap').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)})
+ .catch(function(e){$('e-all').textContent=(e&&e.code==='org'?t.eorg:e&&e.code==='rate'?t.erate:e&&e.code==='email'?t.eemail:t.err)}).then(function(){btn.disabled=false;btn.textContent=t.send});
+});
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /send.php
+Disallow: /accept-log/
+Disallow: /fg-data/
 
 Sitemap: https://www.filigranadigital.no/sitemap.xml

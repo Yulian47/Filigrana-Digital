@@ -1,0 +1,54 @@
+# Filigrana Digital — Apache-konfigurasjon (Simply.com). Last opp i rotmappen sammen med resten av siten.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# 1) Tving HTTPS og www (kanonisk domene)
+# (.well-known må aldri omdirigeres: Let's Encrypt-validering på Simply.com)
+RewriteRule ^\.well-known/ - [L]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.filigranadigital\.no$ [NC]
+RewriteRule ^ https://www.filigranadigital.no%{REQUEST_URI} [R=301,L]
+# 2) Forsiden: velg språk etter nettleseren. Norsk er standard (også når språk ikke er oppgitt).
+RewriteCond %{HTTP:Accept-Language} !^$
+RewriteCond %{HTTP:Accept-Language} !^(nb|no|nn) [NC]
+RewriteRule ^$ /en/ [R=302,L]
+RewriteRule ^$ /no/ [R=302,L]
+</IfModule>
+
+# Skjul interne filer
+<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|.*\.jsonl)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+# brief og aksept skal ikke indekseres
+<FilesMatch "^(brief|aksept|send)\.(html|php)$">
+  Header set X-Robots-Tag "noindex, nofollow"
+</FilesMatch>
+# Filer med hash i navnet kan caches i ett år
+<FilesMatch "\.[0-9a-f]{8}\.(css|js|woff2)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+  Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(html|xml|txt)$">
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>

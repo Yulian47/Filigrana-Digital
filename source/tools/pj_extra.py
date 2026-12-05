@@ -1,0 +1,66 @@
+# Дані та розмітка сторінки «Prosjekter»: міні-кейс, цитата, до/після, фільтр, кейс-сторінка.
+# Реальні цифри/цитати/скріншоти «до/після» додавайте в PROJECTS: порожнє поле = блок не показується.
+PROJECTS = [dict(
+    id='studio', cat='new', case='case',
+    mc={'no': [('Utfordring', 'Mange behandlinger, og kundene skulle raskt se hva som tilbys, hva det koster og hvordan de bestiller, særlig på mobil.'),
+               ('Løsning', 'Tydelig struktur med behandlinger og priser, spesialister, blogg og vanlige spørsmål, og bestilling av time direkte fra siden.'),
+               ('Leveranse', 'En rask, tospråklig nettside (NO/EN) som er satt opp for å bli funnet i søk.')],
+        'en': [('Challenge', 'Many treatments, and customers needed to see quickly what is offered, what it costs and how to book, especially on mobile.'),
+               ('Solution', 'A clear structure with treatments and prices, specialists, blog and FAQ, and booking requests straight from the site.'),
+               ('Delivered', 'A fast, bilingual website (NO/EN) set up to be found in search.')]},
+    results=[],            # f.eks. [{'v': '1,3 s', 'no': 'lastetid (LCP) på mobil', 'en': 'mobile load time (LCP)'}]
+    quote=None,            # f.eks. {'no': '…', 'en': '…', 'name': 'Navn', 'role': {'no': 'Daglig leder, Filigrana Studio', 'en': 'Manager, Filigrana Studio'}}
+    before_after=None,     # f.eks. {'before': 'img/foer.webp', 'after': 'img/etter.webp', 'alt_no': '…', 'alt_en': '…'}
+)]
+PJX = {
+ 'no': {'filt': 'Filtrer prosjekter', 'all': 'Alle', 'redesign': 'Redesign', 'new': 'Ny nettside', 'shop': 'Nettbutikk', 'case': 'Les hele caset', 'ba': ('Før', 'Etter'),
+        'ctaH': 'Neste prosjekt kan være ditt.', 'ctaP': 'Fyll ut en kort brief på nett, så får du forslag og fast pris.', 'ctaB': 'Start et prosjekt', 'q': 'Sitat fra kunde'},
+ 'en': {'filt': 'Filter projects', 'all': 'All', 'redesign': 'Redesign', 'new': 'New website', 'shop': 'Online store', 'case': 'Read the full case', 'ba': ('Before', 'After'),
+        'ctaH': 'Your project could be next.', 'ctaP': 'Fill in a short online brief and get a proposal with a fixed price.', 'ctaB': 'Start a project', 'q': 'Customer quote'}}
+def pj_mc(p, l, fileCase):
+    t = PJX[l]; o = ''
+    o += '<dl class="pj-mc">' + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, b) for a, b in p['mc'][l]) + '</dl>'
+    if p['results']: o += '<ul class="pj-res">' + ''.join('<li><b>%s</b><span>%s</span></li>' % (r['v'], r[l]) for r in p['results']) + '</ul>'
+    if p['before_after']:
+        b = p['before_after']; o += '<div class="pj-ba"><figure><img src="../assets/%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure><figure><img src="../assets/%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure></div>' % (b['before'], b['alt_' + l], t['ba'][0], b['after'], b['alt_' + l], t['ba'][1])
+    if p['quote']:
+        q = p['quote']; o += '<figure class="pj-q"><blockquote><p>%s</p></blockquote><figcaption><b>%s</b>, %s</figcaption></figure>' % (q[l], q['name'], q['role'][l])
+    if p['case']: o += '<a class="btn pj-case" href="%s">%s</a>' % (fileCase, t['case'])
+    return o
+def pj_filter(l, n):
+    if n < 4: return ''
+    t = PJX[l]
+    return '<div class="pj-filter" role="group" aria-label="%s">%s</div>' % (t['filt'], ''.join('<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', t[k]) for k in ('all', 'redesign', 'new', 'shop')))
+def pj_cta(l):
+    t = PJX[l]; return '<div class="pj-cta-box reveal"><h2 class="h2">%s</h2><p class="lead">%s</p><a class="btn" href="#contact">%s</a></div>' % (t['ctaH'], t['ctaP'], t['ctaB'])
+
+# ── Сторінка кейсу (300–400 слів) ──
+CASE = {
+ 'no': dict(title='Nettside for skjønnhetsstudio i Stavanger', label='Case', crumb='Case: Filigrana Studio',
+   intro='Filigrana Studio er et skjønnhetsstudio i Stavanger med manikyr, pedikyr, elektrolyse, vipper, bryn og permanent make-up. Vi bygde nettsiden filigrana.no fra bunnen av, på norsk og engelsk.',
+   secs=[('Utfordringen', ['Et studio med mange behandlinger trenger en nettside der kunden raskt ser hva som tilbys, hva det koster og hvordan man bestiller. Mange besøkende kommer fra mobil, så informasjonen måtte være lett å finne på en liten skjerm. Samtidig skulle siden gi studioet en rolig og elegant profil som passer behandlingene.']),
+         ('Slik løste vi det', ['Vi startet med en brief på nett, uten møter, og laget en enkel struktur: forside, behandlinger med priser, spesialister, blogg og vanlige spørsmål. Hver behandling har sin egen beskrivelse og pris, slik at kunden slipper å spørre.',
+                                'Designet ble først tegnet som skisser og godkjent før vi bygde siden. Bestilling skjer som en forespørsel om time direkte fra siden. Siden er responsiv og testet på mobil, nettbrett og PC, og alt innhold finnes på både norsk og engelsk.']),
+         ('Leveransen', ['Studioet har en rask, ryddig nettside der behandlinger, priser og spesialister står samlet, og der kunden kan be om time uten å ringe. Teknisk er siden satt opp for å bli funnet: ren struktur, egne sider for tjenester og blogg, og to språk. Bloggen gir studioet en fast plass for nytt innhold som søkemotorer kan indeksere.']),
+         ('Det er viktig i en slik nettside', ['For en salong eller et studio teller tre ting mest: kunden må se prisene uten å lete, bestillingen må være enkel på mobil, og siden må laste raskt. Gode bilder og et rolig design gjør at behandlingene fremstår slik de er. Til slutt må Google forstå hva siden handler om, så hver behandling bør ha en egen overskrift og en egen tekst.']),
+         ('Vil du ha en tilsvarende nettside?', ['Prosessen er den samme for alle: du fyller ut en kort brief på nett, vi sender forslag og fast pris, og siden går live 2–4 uker etter at vi har mottatt briefen.'])],
+   cta1='Se pakker og priser', cta2='Start et prosjekt', visit='Besøk filigrana.no', back='← Alle prosjekter'),
+ 'en': dict(title='Website for a beauty studio in Stavanger', label='Case', crumb='Case: Filigrana Studio',
+   intro='Filigrana Studio is a beauty studio in Stavanger offering manicure, pedicure, electrolysis, lashes, brows and permanent make-up. We built the website filigrana.no from scratch, in Norwegian and English.',
+   secs=[('The challenge', ['A studio with many treatments needs a website where customers quickly see what is offered, what it costs and how to book. Many visitors come from mobile, so the information had to be easy to find on a small screen. The site also had to give the studio a calm, elegant profile that suits the treatments.']),
+         ('How we solved it', ['We started with an online brief, with no meetings, and created a simple structure: home page, treatments with prices, specialists, blog and FAQ. Every treatment has its own description and price, so customers do not need to ask.',
+                               'The design was first drawn as sketches and approved before we built the site. Booking is a request for an appointment straight from the page. The site is responsive and tested on phone, tablet and computer, and all content exists in both Norwegian and English.']),
+         ('What we delivered', ['The studio has a fast, tidy website where treatments, prices and specialists are in one place, and where customers can request an appointment without calling. Technically the site is set up to be found: clean structure, separate pages for services and blog, and two languages. The blog gives the studio a steady place for new content that search engines can index.']),
+         ('What matters on a site like this', ['For a salon or studio three things matter most: customers must see prices without searching, booking must be easy on mobile, and the site must load fast. Good photos and a calm design let the treatments look the way they are. Finally, Google needs to understand what the page is about, so each treatment should have its own heading and its own text.']),
+         ('Want a similar website?', ['The process is the same for everyone: you fill in a short online brief, we send a proposal with a fixed price, and the site goes live 2–4 weeks after we receive the brief.'])],
+   cta1='See packages and prices', cta2='Start a project', visit='Visit filigrana.no', back='← All projects')}
+def case_page():
+    h = {}
+    for l in ('no', 'en'):
+        c = CASE[l]
+        sec = ''.join('<h2>%s</h2>%s' % (a, ''.join('<p>%s</p>' % x for x in ps)) for a, ps in c['secs'])
+        h[l] = ('<section class="s page-first legal case-page" id="legal" data-form="drift"><div class="wrap legal-wrap"><p class="label"><a href="#projects">%s</a></p><h1 class="h2">%s</h1><p class="lead">%s</p>'
+                '<figure class="case-fig"><img src="../assets/img/filigrana-studio-desktop.webp" alt="%s" width="1440" height="900" decoding="async"></figure>%s'
+                '<p><a class="btn" href="#pricing">%s</a> <a class="ghost" href="#contact"><span>%s</span> <span aria-hidden="true">→</span></a> <a class="ghost" href="https://filigrana.no" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a></p></div></section>') % (
+                c['back'], c['title'], c['intro'], c['title'], sec, c['cta1'], c['cta2'], c['visit'])
+    return h

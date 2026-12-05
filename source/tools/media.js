@@ -1,0 +1,11 @@
+const { chromium } = require(process.argv[2]);
+(async()=>{const b=await chromium.launch();const fs=require('fs');
+const svg=fs.readFileSync('/home/user/filigrana/site2/assets/favicon.svg','utf8');
+const mk=(w,h,body)=>`<html><body style="margin:0;width:${w}px;height:${h}px;background:#04090d;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;color:#F5FAFC">${body}</body></html>`;
+let p=await b.newPage({viewport:{width:1200,height:630}});
+await p.setContent(mk(1200,630,`<div style="display:flex;align-items:center;gap:56px;padding:0 90px"><div style="width:300px">${svg}</div><div><div style="font-size:76px;line-height:1.05;letter-spacing:-2px">Filigrana Digital</div><div style="font-size:34px;color:#F2AA42;margin-top:18px">IT studio · Nettsider · Apper · AI</div></div></div>`));
+await p.screenshot({path:'/home/user/filigrana/site2/assets/og-image.jpg',type:'jpeg',quality:84});
+p=await b.newPage({viewport:{width:512,height:512}});await p.setContent(mk(512,512,`<div style="width:340px">${svg}</div>`));await p.screenshot({path:'/home/user/filigrana/site2/assets/logo.png'});
+p=await b.newPage({viewport:{width:180,height:180}});await p.setContent(mk(180,180,`<div style="width:110px">${svg}</div>`));await p.screenshot({path:'/home/user/filigrana/site2/assets/apple-touch-icon.png'});
+p=await b.newPage({viewport:{width:160,height:160}});await p.setContent(`<html><body style="margin:0;width:160px;height:160px;background:transparent;display:grid;place-items:center"><div style="width:150px">${svg}</div></body></html>`);await p.screenshot({path:'/home/user/filigrana/site2/assets/email-logo.png',omitBackground:true});
+await b.close();})();

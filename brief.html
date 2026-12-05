@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief | Filigrana Digital</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  /* Світла тема від сходу до заходу сонця в Норвегії (Осло ≈ 59.9°N, 10.75°E); запасний варіант 09–17 */
+  function sun(d) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate(), base = Date.UTC(y, m, dd), n = Math.floor((base - Date.UTC(y, 0, 0)) / 864e5),
+        g = 2 * Math.PI / 365 * (n - 1), lat = 59.91 * Math.PI / 180, lon = 10.75,
+        eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)),
+        dc = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g),
+        c = Math.cos(90.833 * Math.PI / 180) / (Math.cos(lat) * Math.cos(dc)) - Math.tan(lat) * Math.tan(dc);
+    if (!(c > -1 && c < 1)) return null;
+    var ha = Math.acos(c) * 180 / Math.PI;
+    return [base + (720 - 4 * (lon + ha) - eq) * 6e4, base + (720 - 4 * (lon - ha) - eq) * 6e4];
+  }
+  function auto(d) { d = d || new Date(); var s = sun(d); if (!s) { var h = d.getHours(); return h >= 9 && h < 17 ? 'light' : 'dark'; } var t = d.getTime(); return t >= s[0] && t < s[1] ? 'light' : 'dark'; }
+  function next(d) {
+    d = d || new Date(); var t = d.getTime(), s = sun(d);
+    if (!s) { var x = new Date(d); x.setMinutes(0, 0, 0); var h = d.getHours(); if (h < 9) x.setHours(9); else if (h < 17) x.setHours(17); else { x.setDate(x.getDate() + 1); x.setHours(9); } return x.getTime(); }
+    if (t < s[0]) return s[0]; if (t < s[1]) return s[1];
+    var s2 = sun(new Date(t + 864e5)); return s2 ? s2[0] : t + 36e5;
+  }
+  window.fgTheme = { auto: auto, next: next };
+  var r = document.documentElement, now = new Date(), t = auto(now);
+  try { var o = JSON.parse(localStorage.getItem('fg-theme-override') || 'null'); if (o && (o.t === 'light' || o.t === 'dark') && o.until > now.getTime()) t = o.t; } catch (e) {}
+  r.setAttribute('data-theme', t);
+})();
+</script>
+<style>@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:200 700;src:url(assets/inter-latin.bc174177.woff2) format('woff2')}
+:root{--bg:#04090d;--fg:#F5FAFC;--soft:#c3d2d9;--muted:#93a8b3;--accent:#62CCD7;--amber:#F2AA42;--label:#F2AA42;--card:linear-gradient(165deg,#15252c 0%,#0b161c 55%,#0a1217 100%);--cbd:rgba(98,204,215,.42);--glow:0 30px 80px -30px rgba(98,204,215,.28);--line:rgba(195,210,217,.16);--field:#0c161c;--fbd:#34454f;--err:#ff8a80;--chip:rgba(98,204,215,.14);--page:radial-gradient(900px 480px at 85% -8%,rgba(98,204,215,.10),transparent 60%),radial-gradient(700px 420px at -5% 105%,rgba(242,170,66,.07),transparent 60%)}
+:root[data-theme="light"]{--bg:#F5FAFC;--fg:#0E222D;--soft:#34505e;--muted:#566f7c;--accent:#187C8C;--label:#8f5205;--card:linear-gradient(165deg,#ffffff 0%,#f1f8fb 100%);--cbd:rgba(24,124,140,.5);--glow:0 24px 60px -30px rgba(14,34,45,.35);--line:rgba(14,34,45,.14);--field:#ffffff;--fbd:#aebfca;--err:#b3261e;--chip:rgba(24,124,140,.1);--page:radial-gradient(900px 480px at 85% -8%,rgba(24,124,140,.08),transparent 60%),radial-gradient(700px 420px at -5% 105%,rgba(242,170,66,.10),transparent 60%)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
+body{margin:0;background-color:var(--bg);background-image:var(--page);background-attachment:fixed;color:var(--fg);font:300 17px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh}
+.w{max-width:880px;margin:0 auto;padding:26px 16px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
+header a#home{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-size:20px;letter-spacing:-.01em}header img{height:40px;width:auto;display:block}header b{font-weight:600}
+.lg{display:inline-flex;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.lg a{display:inline-block;min-width:46px;text-align:center;padding:9px 14px;border-radius:99px;color:var(--soft);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.04em}
+.lg a[aria-current=true]{background:var(--accent);color:#04202a}
+.eyebrow{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin:0 0 10px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.04;margin:0 0 14px;font-weight:400;letter-spacing:-.025em}
+.lead{color:var(--muted);margin:0 0 10px;max-width:60ch;font-size:18px}
+.ref{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:99px;background:var(--chip);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+fieldset{border:1px solid var(--cbd);background:var(--card);border-radius:28px;padding:30px 32px 14px;margin:26px 0 0;min-width:0;box-shadow:var(--glow)}
+legend{float:left;width:100%;padding:0;margin:0 0 22px;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+legend+*{clear:both}
+.hint{color:var(--muted);font-size:16px;margin:-6px 0 20px}
+.f{display:block;margin:0 0 24px}
+.f>span{display:block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.f small{display:block;color:var(--muted);font-size:14px;margin-top:8px;line-height:1.5;font-weight:300}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:16px;border:1px solid var(--fbd);background:var(--field);color:var(--fg);font:300 17px/1.4 'Inter',system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:42px}
+textarea{min-height:112px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--fbd))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px var(--field) inset;-webkit-text-fill-color:var(--fg)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.chk{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.chk label{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--fbd);border-radius:99px;background:var(--field);cursor:pointer;font-size:15px;color:var(--soft);transition:border-color .2s,background .2s}
+.chk label:hover{border-color:var(--accent)}
+.chk label:has(input:checked){border-color:var(--accent);background:var(--chip);color:var(--fg)}
+.chk input,.cons input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cons{display:flex;gap:14px;align-items:flex-start;margin:26px 0 8px;font-size:15px;color:var(--muted)}.cons input{margin-top:3px;flex:none}
+.cons a{color:var(--accent)}
+.cons.big{background:color-mix(in srgb,var(--fg) 4%,transparent);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px;font-size:16px}.cons.big span{color:var(--soft)}
+.err{color:var(--err);font-size:15px;margin:10px 0 0;min-height:1.2em}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+button.go{min-height:56px;padding:0 34px;border:0;border-radius:99px;background:var(--amber);color:#0e222d;font:700 14px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s,filter .2s}
+button.go:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.go:disabled{opacity:.6;cursor:wait}
+.alt{color:var(--fg);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.sum{border:1px solid var(--cbd);border-radius:18px;padding:14px 18px;margin:22px 0 0;font-size:15px;background:var(--card);color:var(--soft)}.sum b{color:var(--accent);font-weight:600}
+.terms{max-height:340px;overflow:auto;border:1px solid var(--fbd);border-radius:16px;background:var(--field);padding:6px 20px 14px;margin:0 0 14px;font-size:15px}.terms h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);margin:20px 0 6px;font-weight:600}.terms p{margin:0 0 8px;color:var(--soft)}
+.ok{display:none;text-align:center;padding:80px 16px;border:1px solid var(--cbd);border-radius:28px;background:var(--card);box-shadow:var(--glow);margin-top:20px}.ok h2{font-size:clamp(28px,5vw,40px);margin:14px 0;font-weight:400}.ok p{color:var(--muted)}
+.ok .ic{width:68px;height:68px;border-radius:50%;background:var(--accent);color:#04202a;display:grid;place-items:center;margin:0 auto;font-size:34px}
+.ok a{color:var(--accent)}
+footer{margin-top:44px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:620px){.g2{grid-template-columns:1fr}fieldset{padding:24px 18px 8px;border-radius:24px}body{font-size:16px}.lead{font-size:16px}}
+.prog{position:sticky;top:0;z-index:5;margin:20px -16px 0;padding:12px 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog-t{font-size:14px;color:var(--muted);letter-spacing:.02em}.prog-t b{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.prog-bar{height:4px;border-radius:4px;background:color-mix(in srgb,var(--fg) 12%,transparent);margin-top:8px;overflow:hidden}.prog-bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--accent),var(--amber));border-radius:4px;transition:width .35s ease}
+.draft{margin:14px 0 0;font-size:14px;color:var(--muted)}.draft[hidden]{display:none}.draft button{background:none;border:0;padding:0 0 0 6px;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+.nx{margin:26px auto 8px;max-width:520px;padding:22px 24px;border-radius:22px;border:1px solid var(--cbd);background:color-mix(in srgb,var(--accent) 8%,transparent);text-align:center}.nx h3{margin:0 0 8px;font-size:22px;font-weight:500}.nx p{margin:0 0 16px}.nx .go{display:inline-block;text-decoration:none;color:#04202a}
+.pk-card h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.pk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.pk-h b{font-size:28px;font-weight:400;letter-spacing:-.02em;color:var(--fg)}.pk-h span{font-size:20px;font-weight:600;color:var(--accent)}
+.pk-s{margin:4px 0 0;color:var(--muted);font-size:14px}
+.pk-p{margin:14px 0 0;display:grid;gap:8px}.pk-p div{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}.pk-p dt{color:var(--soft)}.pk-p dt small{display:block;color:var(--muted);font-size:13px}.pk-p dd{margin:0;font-weight:600;color:var(--fg);white-space:nowrap}
+.ref[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a href="no/" id="home" aria-label="Filigrana Digital"><img src="assets/favicon.svg" alt="" width="40" height="40"><b>Filigrana <span style="color:var(--accent)">Digital</span></b></a>
+<nav class="lg" aria-label="Language" translate="no"><a href="?l=no" id="l-no">NO</a> <a href="?l=en" id="l-en">EN</a></nav></header>
+<main id="main">
+<div id="form-wrap">
+<p class="eyebrow" id="eb"></p><h1 id="t"></h1><p class="lead" id="lead"></p><span class="ref" id="refb" hidden></span>
+<div class="prog" id="prog" aria-live="polite"><div class="prog-t"><b id="prog-n"></b><span id="prog-l"></span></div><div class="prog-bar" aria-hidden="true"><i id="prog-i"></i></div></div>
+<p class="draft" id="draft" hidden><span id="draft-t"></span> <button type="button" id="draft-x"></button></p>
+<form id="bf" novalidate>
+<fieldset><legend id="g1"></legend>
+ <div class="g2"><label class="f"><span id="l-comp"></span><input type="text" name="company" id="company" autocomplete="organization" required></label>
+ <label class="f"><span id="l-name"></span><input type="text" name="name" id="name" autocomplete="name" required></label></div>
+ <div class="g2"><label class="f"><span id="l-email"></span><input type="email" name="email" id="email" autocomplete="email" required></label>
+ <label class="f"><span id="l-phone"></span><input type="tel" name="phone" id="phone" autocomplete="tel"></label></div>
+ <div class="g2"><label class="f"><span id="l-site"></span><input type="text" name="site" id="site" inputmode="url" placeholder="https://"></label>
+ <label class="f"><span id="l-domain"></span><select name="domain" id="domain"></select></label></div>
+</fieldset>
+<fieldset><legend id="g2"></legend>
+ <label class="f"><span id="l-what"></span><textarea name="what" id="what" required></textarea></label>
+ <label class="f"><span id="l-usp"></span><textarea name="usp" id="usp"></textarea><small id="s-usp"></small></label>
+ <label class="f"><span id="l-aud"></span><textarea name="aud" id="aud"></textarea></label>
+ <label class="f"><span id="l-geo"></span><input type="text" name="geo" id="geo"><small id="s-geo"></small></label>
+ <label class="f"><span id="l-comps"></span><textarea name="comps" id="comps"></textarea><small id="s-comps"></small></label>
+</fieldset>
+<fieldset><legend id="g3"></legend>
+ <label class="f"><span id="l-goal"></span><select name="goal" id="goal"></select></label>
+ <div class="f"><span id="l-pages"></span><div class="chk" id="pages"></div></div>
+ <label class="f"><span id="l-langs"></span><select name="langs" id="langs"></select></label>
+ <label class="f"><span id="l-ref"></span><textarea name="refs" id="refs"></textarea><small id="s-ref"></small></label>
+ <label class="f"><span id="l-style"></span><textarea name="style" id="style"></textarea><small id="s-style"></small></label>
+</fieldset>
+<fieldset><legend id="g4"></legend>
+ <p class="hint" id="h4"></p>
+ <label class="f"><span id="l-kw"></span><textarea name="kw" id="kw"></textarea><small id="s-kw"></small></label>
+ <label class="f"><span id="l-svc"></span><textarea name="svc" id="svc"></textarea><small id="s-svc"></small></label>
+ <label class="f"><span id="l-loc"></span><input type="text" name="loc" id="loc"><small id="s-loc"></small></label>
+ <div class="g2"><label class="f"><span id="l-gbp"></span><select name="gbp" id="gbp"></select></label>
+ <label class="f"><span id="l-gsc"></span><select name="gsc" id="gsc"></select></label></div>
+ <label class="f"><span id="l-soc"></span><textarea name="soc" id="soc"></textarea><small id="s-soc"></small></label>
+ <label class="f"><span id="l-rev"></span><select name="rev" id="rev"></select></label>
+ <label class="f"><span id="l-cont"></span><select name="cont" id="cont"></select></label>
+ <label class="f"><span id="l-qa"></span><textarea name="qa" id="qa"></textarea><small id="s-qa"></small></label>
+</fieldset>
+<fieldset><legend id="g5"></legend>
+ <div class="g2"><label class="f"><span id="l-dead"></span><input type="text" name="dead" id="dead"></label>
+ <label class="f"><span id="l-assets"></span><input type="text" name="assets" id="assets" inputmode="url" placeholder="https://"><small id="s-assets"></small></label></div>
+ <label class="f"><span id="l-more"></span><textarea name="more" id="more"></textarea></label>
+</fieldset>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+<label class="cons"><input type="checkbox" id="cons"><span><span id="c-t"></span> <a id="c-a" href="no/personvern.html"></a></span></label>
+<p class="err" id="e-all" role="alert"></p>
+<div class="actions"><button class="go" type="submit" id="send"></button><a class="alt" href="mailto:post@filigranadigital.no" id="alt"></a></div>
+</form></div>
+<div class="ok" id="ok" role="status"><div class="ic" aria-hidden="true">✓</div><h2 id="ok-t"></h2><p id="ok-p"></p><div class="nx"><h3 id="nx-t"></h3><p id="nx-p"></p><a class="go" id="nx-a" href="aksept.html"></a></div><p><a id="ok-h" href="no/"></a></p></div>
+</main>
+<footer>© 2026 Filigrana Digital · 4344 Bryne · <a href="mailto:post@filigranadigital.no" style="color:inherit">post@filigranadigital.no</a></footer>
+</div>
+<script>
+(function(){var G='GTM-5XWSK3KG';try{var c=JSON.parse(localStorage.getItem('fg-consent'));if(!(c&&c.a))return}catch(e){return}var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});g('consent','update',{analytics_storage:'granted'});w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id='+G;document.head.appendChild(s)})();
+(function(){
+var Q=new URLSearchParams(location.search),L=Q.get('l');
+if(L!=='no'&&L!=='en'){try{L=localStorage.getItem('fg-lang')}catch(e){}}
+if(L!=='no'&&L!=='en'){var n=(navigator.language||'').toLowerCase();L=/^(nb|no|nn)/.test(n)?'no':'en'}
+var REF=(Q.get('ref')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12).toUpperCase(),PKG=(Q.get('pkg')||'').slice(0,80);
+var T={
+no:{t:'Fortell oss om virksomheten din',lead:'Dette hjelper oss å lage en nettside som gir deg flere kunder – og som finnes på Google. Det tar ca. 10 minutter. Hopp over det du ikke vet; vi hjelper deg.',ref:'Referanse',
+g1:'1. Om deg og virksomheten',comp:'Virksomhetens navn *',name:'Kontaktperson *',email:'E-post *',phone:'Telefon',site:'Dagens nettside (hvis du har en)',domain:'Domene og hosting',
+dom:['Velg …','Jeg har ikke domene','Jeg har domene (skriv det i «Mer info» nedenfor)','Jeg vet ikke'],
+g2:'2. Om tilbudet ditt',what:'Hva gjør virksomheten din? *',usp:'Hva gjør dere bedre enn andre?',su:'Pris, kvalitet, erfaring, lokal tilstedeværelse, spesialområde …',aud:'Hvem er kundene dine?',geo:'Hvor holder dere til og hvilket område dekker dere?',sg:'F.eks. Bryne, Jæren, Stavanger, hele Norge.',comps:'Tre konkurrenter eller nettsider du ser opp til',sc:'Lim inn adresser (URL). Vi bruker dem til konkurranseanalyse.',
+g3:'3. Mål og innhold',goal:'Hva er viktigst at nettsiden gjør?',gl:['Velg …','Få telefon- og e-posthenvendelser','Få bestillinger / timebestilling','Selge produkter på nett','Vise frem arbeid / portefølje','Gi informasjon og skape tillit'],
+pages:'Hvilke sider trenger du?',pl:['Forside','Om oss','Tjenester','Priser','Kontakt','Blogg / nyheter','Ofte stilte spørsmål','Galleri / prosjekter','Nettbutikk','Booking'],
+langs:'Språk på nettsiden',ll:['Kun norsk','Norsk og engelsk','Norsk, engelsk og ukrainsk','Annet (skriv under)'],
+refs:'Nettsider du liker (og hva du liker)',sr:'Lim inn adresser og skriv kort hvorfor.',style:'Logo, farger og stil',ss:'Har du logo og profilfarger? Beskriv stilen: moderne, lun, eksklusiv, leken …',
+g4:'4. SEO – slik blir du funnet på Google',h4:'Dette er det viktigste for synlighet. Svar så godt du kan – selv korte stikkord hjelper.',
+kw:'Hva ville kundene dine søkt etter på Google?',sk:'Skriv 5–10 søkefraser, én per linje. F.eks. «frisør Bryne», «elektriker Jæren».',
+svc:'Hovedtjenester / produkter du vil bli funnet på',ss4:'Rangert etter viktighet: nr. 1 er det som gir mest inntekt.',loc:'Byer og steder du vil bli funnet i',sl:'Lokal SEO: kommune, by og nærområder.',
+gbp:'Google Bedriftsprofil (Google Maps)',gl2:['Velg …','Ja, jeg har en','Nei, ikke ennå','Vet ikke'],gsc:'Google Analytics / Search Console',gsl:['Velg …','Ja, jeg har tilgang','Nei','Vet ikke'],
+soc:'Sosiale medier og oppføringer',ssoc:'Lenker til Facebook, Instagram, LinkedIn, Finn.no, Gulesider, Proff …',rev:'Kundeomtaler',rl:['Velg …','Ja, jeg har omtaler vi kan bruke','Ja, på Google/Facebook','Nei, ikke ennå'],
+cont:'Tekst og bilder',cl:['Velg …','Jeg leverer tekst og bilder','Dere skriver teksten, jeg leverer bilder','Dere skriver tekst og finner bilder','Vet ikke ennå'],
+qa:'Vanlige spørsmål fra kunder',sq:'Skriv 3–5 spørsmål du får ofte. Perfekt til FAQ-seksjonen og til Google.',
+g5:'5. Praktisk',dead:'Ønsket lanseringsdato',assets:'Lenke til filer (logo, bilder)',sa:'Google Drive, Dropbox eller WeTransfer.',more:'Noe mer vi bør vite?',
+cons:'Jeg godtar at Filigrana Digital lagrer opplysningene mine for å lage tilbud og nettside.',cp:'Personvernerklæring',send:'Send brief',sending:'Sender …',
+req:'Fyll ut feltene som er merket med * og godta personvern.',err:'Noe gikk galt. Prøv igjen, eller send oss en e-post.',okt:'Takk! Vi har mottatt briefen',okp:'Vi går gjennom svarene dine og tar kontakt innen én virkedag. Du får også en bekreftelse på e-post.',okh:'Til forsiden',sub:'Brief fra '},
+en:{t:'Tell us about your business',lead:'This helps us build a website that brings you more customers – and that can be found on Google. It takes about 10 minutes. Skip what you don’t know; we’ll help.',ref:'Reference',
+g1:'1. About you and your business',comp:'Business name *',name:'Contact person *',email:'Email *',phone:'Phone',site:'Current website (if any)',domain:'Domain and hosting',
+dom:['Select …','I don’t have a domain','I have a domain (add it under “More info” below)','I don’t know'],
+g2:'2. About your offer',what:'What does your business do? *',usp:'What makes you better than others?',su:'Price, quality, experience, local presence, specialty …',aud:'Who are your customers?',geo:'Where are you based and what area do you serve?',sg:'E.g. Bryne, Jæren, Stavanger, all of Norway.',comps:'Three competitors or websites you admire',sc:'Paste addresses (URLs). We use them for competitor analysis.',
+g3:'3. Goals and content',goal:'What matters most that the website does?',gl:['Select …','Bring phone and email enquiries','Bring bookings / appointments','Sell products online','Show work / portfolio','Provide information and build trust'],
+pages:'Which pages do you need?',pl:['Home','About us','Services','Prices','Contact','Blog / news','FAQ','Gallery / projects','Web shop','Booking'],
+langs:'Website languages',ll:['Norwegian only','Norwegian and English','Norwegian, English and Ukrainian','Other (write below)'],
+refs:'Websites you like (and what you like)',sr:'Paste addresses and briefly say why.',style:'Logo, colours and style',ss:'Do you have a logo and brand colours? Describe the style: modern, warm, exclusive, playful …',
+g4:'4. SEO – how you get found on Google',h4:'This matters most for visibility. Answer as best you can – even short keywords help.',
+kw:'What would your customers search for on Google?',sk:'Write 5–10 search phrases, one per line. E.g. “hairdresser Bryne”, “electrician Jæren”.',
+svc:'Main services / products you want to be found for',ss4:'Ranked by importance: no. 1 is what brings the most income.',loc:'Cities and places you want to be found in',sl:'Local SEO: municipality, city and nearby areas.',
+gbp:'Google Business Profile (Google Maps)',gl2:['Select …','Yes, I have one','No, not yet','Don’t know'],gsc:'Google Analytics / Search Console',gsl:['Select …','Yes, I have access','No','Don’t know'],
+soc:'Social media and listings',ssoc:'Links to Facebook, Instagram, LinkedIn, Finn.no, Gulesider, Proff …',rev:'Customer reviews',rl:['Select …','Yes, I have testimonials we can use','Yes, on Google/Facebook','No, not yet'],
+cont:'Text and images',cl:['Select …','I provide text and images','You write the text, I provide images','You write text and find images','Don’t know yet'],
+qa:'Common customer questions',sq:'Write 3–5 questions you get often. Perfect for the FAQ section and for Google.',
+g5:'5. Practical',dead:'Preferred launch date',assets:'Link to files (logo, images)',sa:'Google Drive, Dropbox or WeTransfer.',more:'Anything else we should know?',
+cons:'I agree that Filigrana Digital may store my details to prepare a quote and website.',cp:'Privacy policy',send:'Send brief',sending:'Sending …',
+req:'Fill in the fields marked * and accept the privacy terms.',err:'Something went wrong. Please try again or email us.',okt:'Thank you! We have received your brief',okp:'We will review your answers and get back to you within one business day. You will also get a confirmation by email.',okh:'Back to home',sub:'Brief from '}};
+var t=T[L],$=function(i){return document.getElementById(i)};
+document.documentElement.lang=L==='no'?'nb':'en';document.title=(L==='no'?'Brief':'Brief')+' | Filigrana Digital';
+var home=L==='no'?'no/':'en/';$('home').href=home;$('ok-h').href=home;$('c-a').href=(L==='no'?'no/personvern.html':'en/privacy.html');
+$('l-no').href='?l=no'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');$('l-en').href='?l=en'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
+$('l-'+L).setAttribute('aria-current','true');
+function tx(id,v){var e=$(id);if(e)e.textContent=v}
+tx('eb',L==='no'?(location.pathname.indexOf('aksept')>-1?'Avtale':'Brief'):(location.pathname.indexOf('aksept')>-1?'Agreement':'Brief'));tx('alt',L==='no'?'Spørsmål? post@filigranadigital.no':'Questions? post@filigranadigital.no');tx('t',t.t);tx('lead',t.lead);tx('g1',t.g1);tx('g2',t.g2);tx('g3',t.g3);tx('g4',t.g4);tx('g5',t.g5);tx('h4',t.h4);
+var lab={comp:'comp',name:'name',email:'email',phone:'phone',site:'site',domain:'domain',what:'what',usp:'usp',aud:'aud',geo:'geo',comps:'comps',goal:'goal',pages:'pages',langs:'langs',ref:'refs',style:'style',kw:'kw',svc:'svc',loc:'loc',gbp:'gbp',gsc:'gsc',soc:'soc',rev:'rev',cont:'cont',qa:'qa',dead:'dead',assets:'assets',more:'more'};
+for(var k in lab)tx('l-'+k,t[lab[k]]);
+tx('s-usp',t.su);tx('s-geo',t.sg);tx('s-comps',t.sc);tx('s-ref',t.sr);tx('s-style',t.ss);tx('s-kw',t.sk);tx('s-svc',t.ss4);tx('s-loc',t.sl);tx('s-soc',t.ssoc);tx('s-qa',t.sq);tx('s-assets',t.sa);
+tx('c-t',t.cons);tx('c-a',t.cp);tx('send',t.send);tx('ok-t',t.okt);tx('ok-p',t.okp);tx('ok-h',t.okh);
+function opts(id,a){var s=$(id);a.forEach(function(x,i){var o=document.createElement('option');o.value=i?x:'';o.textContent=x;s.appendChild(o)})}
+opts('domain',t.dom);opts('goal',t.gl);opts('langs',[L==='no'?'Velg …':'Select …'].concat(t.ll));opts('gbp',t.gl2);opts('gsc',t.gsl);opts('rev',t.rl);opts('cont',t.cl);
+t.pl.forEach(function(p,i){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=p;l.appendChild(c);l.appendChild(document.createTextNode(p));$('pages').appendChild(l)});
+if(REF){$('refb').hidden=false;$('refb').textContent=t.ref+': '+REF}
+var f=$('bf'),btn=$('send');
+var X={no:{step:'Steg %n av 5',saved:'Utkastet lagres automatisk i denne nettleseren.',rest:'Vi gjenopprettet utkastet ditt fra forrige besøk.',clr:'Slett utkast',nxT:'Neste steg: godta vilkår',nxP:'Les vilkårene og godta tilbudet. Vi starter så snart første delbetaling er betalt.',nxB:'Godta vilkår og tilbud'},
+ en:{step:'Step %n of 5',saved:'Your draft is saved automatically in this browser.',rest:'We restored your draft from your last visit.',clr:'Delete draft',nxT:'Next step: accept the terms',nxP:'Read the terms and accept the offer. We start as soon as the first payment is made.',nxB:'Accept terms and offer'}}[L];
+var DIDS=['company','name','email','phone','site','domain','what','usp','aud','geo','comps','goal','langs','refs','style','kw','svc','loc','gbp','gsc','soc','rev','cont','qa','dead','assets','more'],DK='fg-brief-draft'+(REF?':'+REF:''),dt=0;
+var dDone=0;function dSave(){if(dDone)return;try{var o={v:{},p:[].slice.call(document.querySelectorAll('#pages input:checked')).map(function(x){return x.value})},any=o.p.length>0;DIDS.forEach(function(i){var v=$(i).value;if(v&&v.trim()){o.v[i]=v;any=true}});if(any)localStorage.setItem(DK,JSON.stringify(o));else localStorage.removeItem(DK);$('draft').hidden=!any;if(any&&!$('draft').dataset.r)tx('draft-t',X.saved)}catch(e){}}
+function dQueue(){clearTimeout(dt);dt=setTimeout(dSave,400)}
+try{var dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.v){DIDS.forEach(function(i){if(dr.v[i]!=null)$(i).value=dr.v[i]});(dr.p||[]).forEach(function(v){[].slice.call(document.querySelectorAll('#pages input')).forEach(function(c){if(c.value===v)c.checked=true})});$('draft').hidden=false;$('draft').dataset.r='1';tx('draft-t',X.rest)}}catch(e){}
+tx('draft-x',X.clr);$('draft-x').addEventListener('click',function(){try{localStorage.removeItem(DK)}catch(e){}f.reset();$('draft').hidden=true;delete $('draft').dataset.r;prog()});
+f.addEventListener('input',dQueue);f.addEventListener('change',dQueue);
+var FS=[].slice.call(f.querySelectorAll('fieldset')),pt=0;
+function prog(){var n=1,y=window.innerHeight*.45;FS.forEach(function(s,i){if(s.getBoundingClientRect().top<y)n=i+1});tx('prog-n',X.step.replace('%n',n));tx('prog-l',' · '+FS[n-1].querySelector('legend').textContent.replace(/^\d+\.\s*/,''));$('prog-i').style.width=(n/FS.length*100)+'%'}
+window.addEventListener('scroll',function(){if(!pt){pt=1;requestAnimationFrame(function(){pt=0;prog()})}},{passive:true});window.addEventListener('resize',prog);prog();
+tx('nx-t',X.nxT);tx('nx-p',X.nxP);tx('nx-a',X.nxB);$('nx-a').href='aksept.html?l='+L+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
+f.addEventListener('submit',function(e){
+ e.preventDefault();if($('hp').value)return;$('e-all').textContent='';
+ if(!$('company').value.trim()||!$('name').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())||!$('what').value.trim()||!$('cons').checked){$('e-all').textContent=t.req;return}
+ var ids=['company','name','email','phone','site','domain','what','usp','aud','geo','comps','goal','langs','refs','style','kw','svc','loc','gbp','gsc','soc','rev','cont','qa','dead','assets','more'];
+ var lb={company:t.comp,name:t.name,email:t.email,phone:t.phone,site:t.site,domain:t.domain,what:t.what,usp:t.usp,aud:t.aud,geo:t.geo,comps:t.comps,goal:t.goal,langs:t.langs,refs:t.refs,style:t.style,kw:t.kw,svc:t.svc,loc:t.loc,gbp:t.gbp,gsc:t.gsc,soc:t.soc,rev:t.rev,cont:t.cont,qa:t.qa,dead:t.dead,assets:t.assets,more:t.more};
+ var pg=[].slice.call(document.querySelectorAll('#pages input:checked')).map(function(x){return x.value}).join(', ');
+ var lines=[];if(REF)lines.push(t.ref+': '+REF);if(PKG)lines.push('Package: '+PKG);lines.push('');
+ ids.forEach(function(id){var v=$(id).value.trim();if(v){lines.push(lb[id].replace(/\s*\*$/,'')+':');lines.push(v);lines.push('')}if(id==='goal'&&pg){lines.push(t.pages+':');lines.push(pg);lines.push('')}});
+ btn.disabled=true;btn.textContent=t.sending;
+ fetch('send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'brief',ref:REF,package:PKG,lang:L,subject:t.sub+$('company').value.trim()+(REF?' ['+REF+']':''),body:lines.join('\n'),name:$('name').value.trim(),email:$('email').value.trim(),website:''})})
+ .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;dDone=1;(window.dataLayer=window.dataLayer||[]).push({event:'brief_submit',package:PKG||'(none)',language:L});clearTimeout(dt);try{localStorage.removeItem(DK)}catch(e){}$('form-wrap').style.display='none';$('ok').style.display='block';window.scrollTo(0,0)})
+ .catch(function(){$('e-all').textContent=t.err}).then(function(){btn.disabled=false;btn.textContent=t.send});
+});
+})();
+</script>
+</body>
+</html>
