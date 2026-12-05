@@ -24,10 +24,11 @@ def packages_page(l):
     acc = lambda ttl, inner, idd='': '<details%s><summary>%s</summary><div class="in">%s</div></details>' % ((' id="%s"' % idd) if idd else '', e(ttl), inner)
     tabs = ('<div class="pk-mode pv-seg" role="tablist" aria-label="%s"><button type="button" role="tab" id="md-buy" aria-selected="true" aria-controls="mode-buy" data-mode="buy">%s</button>'
             '<button type="button" role="tab" id="md-rent" aria-selected="false" aria-controls="mode-rent" data-mode="rent" tabindex="-1">%s</button></div>') % (e(d['mdAria']), e(d['mdBuy']), e(d['mdRent']))
-    return ('<section class="s page-first pv-wrap" id="pricing" data-form="drift"><div class="wrap"><p class="label">%s</p><h1 class="h2">%s</h1><p class="lead wide">%s</p>%s'
+    usp = '<ul class="pv-usp">' + ''.join('<li>%s</li>' % e(d['pvU%d' % n]) for n in (1, 2, 3, 4)) + '</ul>'
+    return ('<section class="s page-first pv-wrap" id="pricing" data-form="drift"><div class="wrap"><div class="pv-hero"><div><p class="label">%s</p><h1 class="h2">%s</h1><p class="lead wide">%s</p>%s</div>' + usp.replace('%', '%%') + '</div>'
             '<div id="mode-buy" role="tabpanel" aria-labelledby="md-buy"><div class="pv-cards" id="plans">%s</div><p class="v-lbl" style="margin:36px 0 0">%s</p><div class="pv-more">%s</div></div>'
             '<div id="mode-rent" role="tabpanel" aria-labelledby="md-rent" hidden><h2 class="h2" id="rent-plans" style="margin-top:34px;font-size:clamp(26px,3vw,38px)">%s</h2><div class="pv-cards">%s</div><p class="pv-note">%s</p></div>'
             '<div class="pv-acc">%s%s%s%s</div>'
-            '<div class="v-cta" style="margin-top:44px"><div><b>%s</b><span>%s</span></div><a class="btn" href="#contact">%s</a></div></div></section>') % (
+            '<div class="v-cta pv-ctad" style="margin-top:44px"><div><b>%s</b><span>%s</span></div><a class="btn" href="#contact">%s</a></div></div></section>') % (
             e(d['pkL']), e(d['pkT']), e(d['pvLead']), tabs, ''.join(buy), e(d['pvOth']), oth, e(d['rnT']), ''.join(rent), e(d['rnNote']),
             acc(d['pvAccS'], sup, 'support-plans'), acc(d['pvAccX'], ex), acc(d['pvAccN'], ni), acc(d['pvAccF'], fq), e(d['pvCtaH']), e(d['pvCtaP']), e(d['pvCtaB'])) + _selbar

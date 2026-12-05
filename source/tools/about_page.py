@@ -145,3 +145,36 @@ def about_page_c():
                   '<div class="oz-card c4"><h3 style="font-size:24px">%s</h3><p>%s</p></div>%s%s</div></div></section>') % (
                   e(a['label']), e(a['h1a']), e(a['h1b']), e(a['h1c']), e(a['lead']), chips, btns, person, stats, e(a['flT']), steps, e(a['prT']), pr, e(a['vaT']), va, e(a['teT']), te, e(a['arT']), e(a['arP']), rv, contact)
     return out
+
+def about_page_k():
+    out = {}
+    for l, a in ABOUT.items():
+        P = PERSON; e = lambda x: H.escape(x, quote=False)
+        chips = ''.join('<li>%s</li>' % e(c) for c in a['chips'])
+        btns = '<a class="btn" href="#contact">%s</a><a class="ghost" href="#pricing"><span>%s</span> <span aria-hidden="true">→</span></a>' % (e(a['cta1']), e(a['cta2']))
+        soc = ''.join('<li><a href="%s" target="_blank" rel="noopener me">%s</a></li>' % (u, n) for n, u in (('LinkedIn', P['linkedin']), ('Facebook', P['facebook']), ('Instagram', P['instagram'])) if u)
+        av = ('<img class="oz-photo" src="../assets/img/%s" alt="%s" width="84" height="84">' % (P['photo'], P['name'])) if P['photo'] else '<span class="oz-mono" aria-hidden="true">%s</span>' % P['name'][:1]
+        bio = ''.join('<p>%s</p>' % e(t) for t in a['peBio'])
+        det = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), ('<a href="mailto:%s">%s</a>' % (x, x)) if '@' in x else (('<a href="tel:+4746369563">%s</a>' % x) if x.startswith('+47') else e(x))) for k, x in a['det'])
+        facts = '<dl class="ck-dl">%s</dl>' % det
+        person = '<div class="kO-person"><div class="top">%s<div><h2>%s</h2><p class="role">%s</p></div></div>%s<ul class="oz-soc">%s</ul></div>' % (av, P['name'], e(a['peRole']), bio, soc)
+        stats = '<ul class="kO-stats">%s</ul>' % ''.join('<li><b>%s%s</b><span>%s</span></li>' % (v, (' <small>%s</small>' % u) if u else '', e(t)) for v, u, t in a['stats'])
+        items = lambda lst: '<ul class="kO-list">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(p)) for t, p in lst)
+        prs = [(t, p) for _, t, p in a['pr']]
+        steps = '<ol class="ck-steps">%s</ol>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(p)) for t, p in a['fl'])
+        tech = '<ul class="kO-tags">%s</ul>' % ''.join('<li>%s</li>' % e(t) for t in a['te'])
+        areas = '<ul class="kO-tags">%s</ul>' % ''.join('<li>%s</li>' % e(t) for t in a['ar'])
+        rv = ''
+        if REVIEWS:
+            rv = '<div class="kB"><div class="kB-l"><p class="ck-h">%s</p><h2 class="t">%s</h2></div><div class="kB-r">%s</div></div>' % (e(a['reL']), e(a['reT']), ''.join('<figure class="ab-rv"><blockquote><p>%s</p></blockquote><figcaption>%s<b>%s</b>, %s</figcaption></figure>' % (e(r[l]), ('<span class="ab-star">★ %s/5</span> ' % r['rating']) if r.get('rating') else '', e(r['name']), e(r['role'][l])) for r in REVIEWS))
+        h1 = '<h1>%s<span class="ab-hl">%s</span>%s</h1>' % (e(a['h1a']), e(a['h1b']), e(a['h1c']))
+        out[l] = ('<section class="s page-first" id="about" data-form="drift"><div class="wrap">'
+                  '<div class="kB"><div class="kB-l"><div><p class="ck-h">%s</p>%s</div><p class="lead">%s</p><ul class="oz-chips">%s</ul><div class="oz-btns">%s</div></div><div class="kB-r">%s%s</div></div>'
+                  '<div class="kB rev"><div class="kB-l"><p class="ck-h">%s</p><h2 class="t">%s</h2></div><div class="kB-r">%s</div></div>'
+                  '<div class="kB"><div class="kB-l"><p class="ck-h">%s</p><h2 class="t">%s</h2>%s</div><div class="kB-r"><div class="kO-blk"><h3>%s</h3>%s</div><div class="kO-blk"><h3>%s</h3>%s</div><div class="kO-blk"><h3>%s</h3><p style="color:var(--muted);margin:0 0 10px">%s</p>%s</div></div></div>%s'
+                  '<div class="kB rev"><div class="kB-l"><p class="ck-h">%s</p><h2 class="t">%s</h2><p>%s</p><div class="oz-btns"><a class="btn" href="#contact">%s</a></div></div><div class="kB-r">%s</div></div></div></section>') % (
+                  e(a['label']), h1, e(a['lead']), chips, btns, person, stats,
+                  e(a['prL']), e(a['prT']), items(prs),
+                  e(a['flL']), e(a['flT']), steps, e(a['vaT']), items(a['va']), e(a['teT']), tech, e(a['arT']), e(a['arP']), areas, rv,
+                  e(a['ctL']), e(a['ctT']), e(a['ctP']), e(a['ctB']), facts)
+    return out

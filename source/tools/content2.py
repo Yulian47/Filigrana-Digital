@@ -712,3 +712,9 @@ OVR.update({
  'ckS2': ("You get a brief by email", "Du får en brief på e-post"), 'ckS2p': ("A short online brief about your business.", "En kort brief på nett om bedriften din."),
  'ckS3': ("You get an offer at a fixed price", "Du får tilbud med fast pris"), 'ckS3p': ("You accept online, and we start.", "Du aksepterer på nett, og vi starter."),
 })
+OVR.update({
+ 'pvU1': ("Fixed prices, no hidden costs", "Faste priser uten skjulte kostnader"),
+ 'pvU2': ("Half at signing, half at launch", "Halvparten ved signering, resten ved lansering"),
+ 'pvU3': ("30 days of free support after launch", "30 dagers gratis støtte etter lansering"),
+ 'pvU4': ("Delivery in 2–4 weeks", "Levering på 2–4 uker"),
+})
