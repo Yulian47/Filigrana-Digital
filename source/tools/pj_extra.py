@@ -64,3 +64,27 @@ def case_page():
                 '<p><a class="btn" href="#pricing">%s</a> <a class="ghost" href="#contact"><span>%s</span> <span aria-hidden="true">→</span></a> <a class="ghost" href="https://filigrana.no" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a></p></div></section>') % (
                 c['back'], c['title'], c['intro'], c['title'], sec, c['cta1'], c['cta2'], c['visit'])
     return h
+
+PJT = {
+ 'no': dict(label='Prosjekter', h1='Filigrana Studio', desc='Et nettsted for et skjønnhetsstudio i Stavanger: tjenester med priser, bestilling av time, spesialister, blogg og vanlige spørsmål, på norsk og engelsk.',
+   facts=['Tjenester med priser og bestilling av time', 'Spesialister, blogg og vanlige spørsmål', 'Norsk og engelsk, bygget for å bli funnet i søk'], case='Les hele caset', visit='Besøk filigrana.no',
+   ctaH='Neste prosjekt kan være ditt.', ctaP='Fyll ut en kort brief på nett, så får du forslag og fast pris.', ctaB='Start et prosjekt',
+   mH='Utvalgte prosjekter.', mLead='Nettsider vi har bygget for bedrifter i Norge.', mType='Nettsted', mDesc='Skjønnhetsstudio i Stavanger: priser, booking, spesialister og blogg på norsk og engelsk.', mMore='Les caset →', mNewL='Ditt prosjekt', mNewH='Start med en brief', altD='Filigrana Studio på skrivebord', altM='Filigrana Studio på mobil'),
+ 'en': dict(label='Projects', h1='Filigrana Studio', desc='A website for a beauty studio in Stavanger: services with prices, online booking requests, specialists, blog and FAQ, in Norwegian and English.',
+   facts=['Services with prices and booking requests', 'Specialists, blog and FAQ', 'Norwegian and English, built to be found in search'], case='Read the full case', visit='Visit filigrana.no',
+   ctaH='Your project could be next.', ctaP='Fill in a short online brief and get a proposal with a fixed price.', ctaB='Start a project',
+   mH='Selected projects.', mLead='Websites we have built for businesses in Norway.', mType='Website', mDesc='Beauty studio in Stavanger: prices, booking, specialists and blog in Norwegian and English.', mMore='Read the case →', mNewL='Your project', mNewH='Start with a brief', altD='Filigrana Studio on desktop', altM='Filigrana Studio on mobile'),
+}
+def projects_page(l):
+    t = PJT[l]; D_ = '../assets/img/filigrana-studio-desktop.webp'; M_ = '../assets/img/filigrana-studio-mobile.webp'
+    tags = '<ul class="v-tags"><li>Booking</li><li>%s</li><li>NO / EN</li></ul>' % ('Blogg' if l == 'no' else 'Blog')
+    btn = '<a class="btn" href="#case-studio">%s</a><a class="ghost" href="https://filigrana.no" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a>' % (t['case'], t['visit'])
+    cta = '<div class="v-cta"><div><b>%s</b><span>%s</span></div><a class="btn" href="#contact">%s</a></div>' % (t['ctaH'], t['ctaP'], t['ctaB'])
+    desk = ('<div class="pj-desk"><div class="vB"><div><p class="label">%s</p><h1 class="display" style="font-size:clamp(40px,5.4vw,76px)">%s</h1><p class="lead">%s</p><ul class="vB-facts">%s</ul><div class="v-btns">%s</div></div>'
+            '<div class="vB-dev"><div class="d"><img src="%s" alt="%s" width="1440" height="900"></div><div class="m"><img src="%s" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>') % (
+            t['label'], t['h1'], t['desc'], ''.join('<li>%s</li>' % f for f in t['facts']), btn, D_, t['altD'], M_, t['altM'])
+    mob = ('<div class="pj-mob"><p class="label">%s</p><h1 class="h2">%s</h1><p class="lead wide">%s</p><div class="vC">'
+           '<a class="vC-card" href="#case-studio" style="text-decoration:none;color:inherit"><div class="vC-img"><img src="%s" alt="%s" loading="lazy"></div><div class="vC-body"><span class="v-lbl">%s</span><h3 style="margin:0;font-weight:400;font-size:26px">%s</h3><p>%s</p>%s<span class="more">%s</span></div></a>'
+           '<div class="vC-card vC-new"><span class="v-lbl">%s</span><h3 style="margin:0;font-weight:400;font-size:28px">%s</h3><p>%s</p><a class="btn" href="#contact">%s</a></div></div></div>') % (
+           t['label'], t['mH'], t['mLead'], D_, t['altD'], t['mType'], t['h1'], t['mDesc'], tags, t['mMore'], t['mNewL'], t['mNewH'], t['ctaP'], t['ctaB'])
+    return '<section class="s page-first" id="projects" data-form="drift"><div class="wrap">%s%s<div class="pj-desk">%s</div></div></section>' % (desk, mob, cta)

@@ -985,9 +985,10 @@ LEGAL_HTML['about'] = about_page()
 exec(open('/home/user/scratch/tools/pj_extra.py', encoding='utf-8').read())
 LEGAL_HTML['case'] = case_page()
 LEGAL_HTML['blog'] = {l_: blog_index_html(l_) for l_ in ('no', 'en')}
+LEGAL_HTML['projects'] = {l_: projects_page(l_) for l_ in ('no', 'en')}
 for _k in ('a1', 'a2', 'a3'): LEGAL_HTML[_k] = {l_: art_html(_k, l_) for l_ in ('no', 'en')}
 BODY = {'home': [hero, services, manifesto, approach, faq, cta], 'projects': [projects], 'packages': [pricing], 'contact': [contact]}
-for pg in ('privacy', 'terms', 'cookies', 'about', 'case', 'blog', 'a1', 'a2', 'a3'): BODY[pg] = [None]
+for pg in ('privacy', 'terms', 'cookies', 'about', 'case', 'blog', 'a1', 'a2', 'a3', 'projects'): BODY[pg] = [None]
 
 def manifesto_static(h, l):
     parts = D[l]['man'].split(' '); n = D[l]['manHl']
