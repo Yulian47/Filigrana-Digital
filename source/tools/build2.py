@@ -124,6 +124,8 @@ for d in ['desktop', 'tablet', 'mobile']:
     im = Image.open('%s/%s.jpg' % (SHOTS, d)).convert('RGB'); DIM[d] = im.size
     im.save('%s/assets/img/filigrana-studio-%s.webp' % (OUT, d), 'WEBP', quality=78, method=6)
 
+for _f in ('mybike-desktop', 'mybike-mobile'): shutil.copy('/home/user/scratch/tools/src-img/%s.webp' % _f, '%s/assets/img/%s.webp' % (OUT, _f))
+
 # ───────── favicon / logo / og ─────────
 MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="68 10 95 83">%s</svg>'
 paths = re.findall(r'<path (?:class="p\d" )?style="opacity:var\(--o\d,1\)" fill="([^"]+)" d="([^"]+)"/>', defs)

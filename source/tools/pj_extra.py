@@ -75,6 +75,20 @@ PJT = {
    ctaH='Your project could be next.', ctaP='Fill in a short online brief and get a proposal with a fixed price.', ctaB='Start a project',
    mH='Selected projects.', mLead='Websites we have built for businesses in Norway.', mType='Website', mDesc='Beauty studio in Stavanger: prices, booking, specialists and blog in Norwegian and English.', mMore='Read the case →', mNewL='Your project', mNewH='Start with a brief', altD='Filigrana Studio on desktop', altM='Filigrana Studio on mobile'),
 }
+MB = {
+ 'no': dict(label='Konseptprosjekt', h1='MyBiKE', desc='Landingsside for en sykkelbutikk med elsykler, bygget fra et Figma-design: sammenligning av modeller, detaljer, kontaktskjema og meny, responsivt på PC, nettbrett og mobil.',
+   facts=['Sammenligning av tre modeller med priser', 'Fra Figma til ferdig HTML, CSS og JavaScript', 'Responsiv: 1260, 744 og 320 px', 'Rask: ingen rammeverk, bilder i WebP'],
+   altD='MyBiKE på skrivebord', altM='MyBiKE på mobil', lbl='Teknologi'),
+ 'en': dict(label='Concept project', h1='MyBiKE', desc='A landing page for an e-bike shop, built from a Figma design: model comparison, details, contact form and menu, responsive on desktop, tablet and mobile.',
+   facts=['Comparison of three models with prices', 'From Figma to finished HTML, CSS and JavaScript', 'Responsive: 1260, 744 and 320 px', 'Fast: no framework, images in WebP'],
+   altD='MyBiKE on desktop', altM='MyBiKE on mobile', lbl='Technology')}
+def mybike_block(l):
+    t = MB[l]
+    usp = '<ul class="pv-usp">%s</ul>' % ''.join('<li>%s</li>' % f for f in t['facts'])
+    btn = '<a class="btn" href="#contact">%s</a>' % PJT[l]['ctaB']
+    return ('<div class="pv-hero pj-hero" id="case-mybike" style="margin-top:36px"><div><p class="label">%s</p><h2 class="h2">%s</h2><p class="lead wide">%s</p>%s<div class="op-btns">%s</div></div>'
+            '<div class="pj-frame"><div class="vB-dev"><div class="d"><img src="../assets/img/mybike-desktop.webp" alt="%s" width="1440" height="900" loading="lazy"></div><div class="m"><img src="../assets/img/mybike-mobile.webp" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>') % (
+            t['label'], t['h1'], t['desc'], usp, btn, t['altD'], t['altM'])
 def projects_page(l):
     t = PJT[l]; D_ = '../assets/img/filigrana-studio-desktop.webp'; M_ = '../assets/img/filigrana-studio-mobile.webp'
     e_ = lambda x: x
@@ -87,5 +101,5 @@ def projects_page(l):
     return ('<section class="s page-first pv-wrap" id="projects" data-form="drift"><div class="wrap">'
             '<div class="pv-hero pj-hero"><div><p class="label">%s</p><h1 class="h2">%s</h1><p class="lead wide">%s</p>%s<div class="op-btns">%s</div></div>'
             '<div class="pj-frame"><div class="vB-dev"><div class="d"><img src="%s" alt="%s" width="1440" height="900"></div><div class="m"><img src="%s" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>'
-            '<p class="v-lbl" style="margin:36px 0 0">%s</p><div class="pv-cards">%s</div>%s</div></section>') % (
+            '<p class="v-lbl" style="margin:36px 0 0">%s</p><div class="pv-cards">%s</div>' + mybike_block(l) + '%s</div></section>') % (
             t['label'], t['h1'], t['desc'], usp, btn, D_, t['altD'], M_, t['altM'], lbl, cards, cta)
