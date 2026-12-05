@@ -1,0 +1,21 @@
+/* Forside i Pakker-stil: kun CSS, ingen endringer i animasjoner (hero, tilnærming, manifest) */
+:root[data-page="home"] .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;list-style:none;padding:0;margin:0}
+:root[data-page="home"] .svc .sl{border:0;margin:0;padding:0}
+:root[data-page="home"] .svc-a{display:block;height:100%;padding:26px 26px 28px;border-radius:24px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-top:5px solid var(--accent);background:color-mix(in srgb,var(--bg) 84%,var(--accent) 6%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+:root[data-page="home"] .svc .sl:nth-child(even) .svc-a{border-top-color:var(--spark)}
+:root[data-page="home"] .svc-a:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 26px 60px -34px color-mix(in srgb,var(--accent) 80%,transparent)}
+:root[data-page="home"] .svc-a .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:13px;margin:0 0 14px}
+:root[data-page="home"] .svc .sl:nth-child(even) .n{background:var(--spark);color:#0e222d}
+:root[data-page="home"] .svc-a h3{font-size:clamp(21px,2vw,26px);margin:0 0 8px}
+:root[data-page="home"] .svc-a p{margin:0;color:var(--muted);line-height:1.55;font-size:15.5px}
+:root[data-page="home"] .manifesto .wrap{border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-top:5px solid var(--accent);border-radius:32px;padding:clamp(28px,4vw,60px);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+:root[data-page="home"] .faq-item{border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-left:5px solid var(--accent);border-radius:20px;margin:0 0 12px;padding:0 22px;background:color-mix(in srgb,var(--bg) 78%,transparent)}
+:root[data-page="home"] .faq-item:has(.faq-q[aria-expanded="true"]){background:color-mix(in srgb,var(--accent) 7%,var(--bg));border-color:var(--accent)}
+:root[data-page="home"] .faq-q{font-size:clamp(18px,1.7vw,22px)}
+:root[data-page="home"] .cta .wrap.two>.reveal{padding:clamp(28px,4vw,56px);border-radius:32px;background:linear-gradient(155deg,#12303a,#0b1e26);color:#f5fafc;box-shadow:0 36px 80px -36px rgba(18,48,58,.8)}
+:root[data-page="home"] .cta .wrap.two>.reveal .label{color:#F2AA42}
+:root[data-page="home"] .cta .wrap.two>.reveal .display{color:#f5fafc}
+:root[data-page="home"] .cta .wrap.two>.reveal .lead{color:#b9ccd4}
+:root[data-page="home"] .cta .wrap.two>.reveal .btn{background:#F2AA42;color:#0e222d}
+:root[data-page="home"] .cta .wrap.two>.reveal a.ghost{color:#f5fafc;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+@media(max-width:900px){:root[data-page="home"] .svc{grid-template-columns:1fr}}

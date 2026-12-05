@@ -178,3 +178,33 @@ def about_page_k():
                   e(a['flL']), e(a['flT']), steps, e(a['vaT']), items(a['va']), e(a['teT']), tech, e(a['arT']), e(a['arP']), areas, rv,
                   e(a['ctL']), e(a['ctT']), e(a['ctP']), e(a['ctB']), facts)
     return out
+
+def about_page_p():
+    out = {}
+    for l, a in ABOUT.items():
+        P = PERSON; e = lambda x: H.escape(x, quote=False)
+        btns = '<a class="btn" href="#contact">%s</a><a class="ghost" href="#pricing"><span>%s</span> <span aria-hidden="true">→</span></a>' % (e(a['cta1']), e(a['cta2']))
+        soc = ''.join('<li><a href="%s" target="_blank" rel="noopener me">%s</a></li>' % (u, n) for n, u in (('LinkedIn', P['linkedin']), ('Facebook', P['facebook']), ('Instagram', P['instagram'])) if u)
+        av = ('<img class="oz-mono" style="object-fit:cover" src="../assets/img/%s" alt="%s" width="72" height="72">' % (P['photo'], P['name'])) if P['photo'] else '<span class="oz-mono" aria-hidden="true">%s</span>' % P['name'][:1]
+        bio = ''.join('<p>%s</p>' % e(t) for t in a['peBio'])
+        person = '<div class="op-person"><div class="op-top">%s<div><b>%s</b><span>%s</span></div></div>%s<ul class="op-soc">%s</ul></div>' % (av, P['name'], e(a['peRole']), bio, soc)
+        prs = [(t, p) for _, t, p in a['pr']]
+        card = lambda t, inner, cls='': '<article class="pv-card%s"><h3>%s</h3>%s</article>' % ((' ' + cls) if cls else '', e(t), inner)
+        bullets = lambda lst: '<ul>%s</ul>' % ''.join('<li><span><b>%s</b><br>%s</span></li>' % (e(t), e(p)) for t, p in lst)
+        steps = '<ol class="ck-steps op-steps">%s</ol>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(p)) for t, p in a['fl'])
+        tags = lambda lst: '<ul class="kO-tags">%s</ul>' % ''.join('<li>%s</li>' % e(t) for t in lst)
+        acc = lambda t, inner: '<details><summary>%s</summary><div class="in">%s</div></details>' % (e(t), inner)
+        stats = '<div class="pv-cards op-stats">%s</div>' % ''.join('<article class="pv-card"><h3>%s</h3><div class="pv-price"><b>%s</b><span>%s</span></div></article>' % (e(t), v, e(u)) for v, u, t in a['stats'])
+        rv = ''
+        if REVIEWS:
+            rv = '<p class="v-lbl" style="margin:36px 0 14px">%s</p><div class="pv-cards">%s</div>' % (e(a['reT']), ''.join('<article class="pv-card"><p style="font-size:17px;color:var(--fg)">%s</p><p><b>%s</b>, %s%s</p></article>' % (e(r[l]), e(r['name']), e(r['role'][l]), (' · ★ %s/5' % r['rating']) if r.get('rating') else '') for r in REVIEWS))
+        cta = '<div class="v-cta pv-ctad" style="margin-top:44px"><div><b>%s</b><span>%s</span></div><a class="btn" href="#contact">%s</a></div>' % (e(a['ctT']), e(a['ctP']), e(a['ctB']))
+        det = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), ('<a href="mailto:%s">%s</a>' % (x, x)) if '@' in x else (('<a href="tel:+4746369563">%s</a>' % x) if x.startswith('+47') else e(x))) for k, x in a['det'])
+        out[l] = ('<section class="s page-first pv-wrap" id="about" data-form="drift"><div class="wrap">'
+                  '<div class="pv-hero"><div><p class="label">%s</p><h1 class="h2">%s<span class="ab-hl">%s</span>%s</h1><p class="lead wide">%s</p><div class="op-btns">%s</div></div>%s</div>%s'
+                  '<div class="op-2"><div><p class="v-lbl" style="margin:12px 0 14px">%s</p><div class="op-2" style="margin-top:0">%s</div></div>%s</div>%s'
+                  '<div class="pv-acc">%s%s%s%s</div>%s</div></section>') % (
+                  e(a['label']), e(a['h1a']), e(a['h1b']), e(a['h1c']), e(a['lead']), btns, person, stats,
+                  e(a['prT']), ''.join(card(t, '<p>%s</p>' % e(p), 'alt' if k % 2 else '') for k, (t, p) in enumerate(prs)), card(a['flT'], steps, 'pop'), rv,
+                  acc(a['vaT'], bullets(a['va'])), acc(a['teT'], tags(a['te'])), acc(a['arT'], '<p>%s</p>%s' % (e(a['arP']), tags(a['ar']))), acc(a['ctL'], '<dl class="pv-rows">%s</dl>' % det), cta)
+    return out

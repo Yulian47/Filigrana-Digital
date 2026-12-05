@@ -77,14 +77,15 @@ PJT = {
 }
 def projects_page(l):
     t = PJT[l]; D_ = '../assets/img/filigrana-studio-desktop.webp'; M_ = '../assets/img/filigrana-studio-mobile.webp'
-    tags = '<ul class="v-tags"><li>Booking</li><li>%s</li><li>NO / EN</li></ul>' % ('Blogg' if l == 'no' else 'Blog')
+    e_ = lambda x: x
+    usp = '<ul class="pv-usp">%s</ul>' % ''.join('<li>%s</li>' % f for f in t['facts'])
     btn = '<a class="btn" href="#case-studio">%s</a><a class="ghost" href="https://filigrana.no" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a>' % (t['case'], t['visit'])
-    cta = '<div class="v-cta"><div><b>%s</b><span>%s</span></div><a class="btn" href="#contact">%s</a></div>' % (t['ctaH'], t['ctaP'], t['ctaB'])
-    desk = ('<div class="pj-desk"><div class="vB"><div><p class="label">%s</p><h1 class="display" style="font-size:clamp(40px,5.4vw,76px)">%s</h1><p class="lead">%s</p><ul class="vB-facts">%s</ul><div class="v-btns">%s</div></div>'
-            '<div class="vB-dev"><div class="d"><img src="%s" alt="%s" width="1440" height="900"></div><div class="m"><img src="%s" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>') % (
-            t['label'], t['h1'], t['desc'], ''.join('<li>%s</li>' % f for f in t['facts']), btn, D_, t['altD'], M_, t['altM'])
-    mob = ('<div class="pj-mob"><p class="label">%s</p><h1 class="h2">%s</h1><p class="lead wide">%s</p><div class="vC">'
-           '<a class="vC-card" href="#case-studio" style="text-decoration:none;color:inherit"><div class="vC-img"><img src="%s" alt="%s" loading="lazy"></div><div class="vC-body"><span class="v-lbl">%s</span><h3 style="margin:0;font-weight:400;font-size:26px">%s</h3><p>%s</p>%s<span class="more">%s</span></div></a>'
-           '<div class="vC-card vC-new"><span class="v-lbl">%s</span><h3 style="margin:0;font-weight:400;font-size:28px">%s</h3><p>%s</p><a class="btn" href="#contact">%s</a></div></div></div>') % (
-           t['label'], t['mH'], t['mLead'], D_, t['altD'], t['mType'], t['h1'], t['mDesc'], tags, t['mMore'], t['mNewL'], t['mNewH'], t['ctaP'], t['ctaB'])
-    return '<section class="s page-first" id="projects" data-form="drift"><div class="wrap">%s%s<div class="pj-desk">%s</div></div></section>' % (desk, mob, cta)
+    mc = PROJECTS[0]['mc'][l]
+    lbl = {'no': 'Fra caset', 'en': 'From the case'}[l]
+    cards = ''.join('<article class="pv-card%s"><h3>%s</h3><p>%s</p></article>' % (' pop' if k == 1 else (' alt' if k == 2 else ''), a_, b_) for k, (a_, b_) in enumerate(mc))
+    cta = '<div class="v-cta pv-ctad" style="margin-top:44px"><div><b>%s</b><span>%s</span></div><a class="btn" href="#contact">%s</a></div>' % (t['ctaH'], t['ctaP'], t['ctaB'])
+    return ('<section class="s page-first pv-wrap" id="projects" data-form="drift"><div class="wrap">'
+            '<div class="pv-hero pj-hero"><div><p class="label">%s</p><h1 class="h2">%s</h1><p class="lead wide">%s</p>%s<div class="op-btns">%s</div></div>'
+            '<div class="pj-frame"><div class="vB-dev"><div class="d"><img src="%s" alt="%s" width="1440" height="900"></div><div class="m"><img src="%s" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>'
+            '<p class="v-lbl" style="margin:36px 0 0">%s</p><div class="pv-cards">%s</div>%s</div></section>') % (
+            t['label'], t['h1'], t['desc'], usp, btn, D_, t['altD'], M_, t['altM'], lbl, cards, cta)
