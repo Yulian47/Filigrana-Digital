@@ -7,18 +7,7 @@
 :root[data-theme="light"][data-page="home"] .manifesto .wrap::before{left:clamp(14px,2vw,30px);opacity:.2}
 :root[data-theme="light"][data-page="home"] .manifesto .wrap::after{left:clamp(24px,4.5vw,68px);right:clamp(24px,4.5vw,68px);bottom:clamp(18px,2.4vw,30px)}
 /* kort for tjenester */
-:root[data-theme="light"][data-page="home"] .svc-a{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#fff),rgba(255,255,255,.94) 65%);border-color:color-mix(in srgb,var(--c) 38%,rgba(14,34,45,.12));box-shadow:0 18px 44px -30px rgba(14,34,45,.4)}
-:root[data-theme="light"][data-page="home"] .svc-a::before{opacity:.28}
-:root[data-theme="light"][data-page="home"] .svc-a .n{color:color-mix(in srgb,var(--c) 32%,transparent)}
-:root[data-theme="light"][data-page="home"] .svc-a p{color:var(--soft)}
-:root[data-theme="light"][data-page="home"] .svc-a::after{background:#fff}
-:root[data-theme="light"][data-page="home"] .svc-a:hover{box-shadow:0 26px 56px -28px var(--c)}
 /* FAQ */
-:root[data-theme="light"][data-page="home"] .faq-item:not(:has(.faq-q[aria-expanded="true"])){background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)) padding-box,linear-gradient(120deg,transparent,transparent) border-box;border-color:rgba(14,34,45,.2)}
-:root[data-theme="light"][data-page="home"] .faq-item:hover:not(:has(.faq-q[aria-expanded="true"])){border-color:var(--accent)}
-:root[data-theme="light"][data-page="home"] .faq-item:has(.faq-q[aria-expanded="true"]){background:linear-gradient(#fff,#f1f8fa) padding-box,linear-gradient(120deg,var(--accent),var(--spark)) border-box}
-:root[data-theme="light"][data-page="home"] .faq-a p{color:var(--soft)}
-:root[data-theme="light"][data-page="home"] .faq-q{color:var(--fg)}
 /* prosess: svakere trinn mer synlige */
 :root[data-theme="light"][data-page="home"] .step{opacity:.62}
 :root[data-theme="light"][data-page="home"] .step.on{opacity:1}
@@ -28,20 +17,34 @@
 /* generelle småtekster */
 :root[data-theme="light"][data-page="home"] .lead,:root[data-theme="light"][data-page="home"] .step p{color:var(--soft)}
 :root[data-theme="light"][data-page="home"] .manifesto .big .w{color:inherit}
-:root[data-theme="light"][data-page="home"] .faq-item::before{opacity:.12}
-:root[data-theme="light"][data-page="home"] .faq-item:hover::before{opacity:.35}
-:root[data-theme="light"][data-page="home"] .faq-item{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* Ekstra kontrast */
 :root[data-theme="light"][data-page="home"] .sticky-col{background:rgba(255,255,255,.94);border-color:rgba(14,34,45,.22);box-shadow:0 24px 60px -36px rgba(14,34,45,.5)}
 :root[data-theme="light"][data-page="home"] .manifesto .wrap{background:rgba(255,255,255,.95);border-color:rgba(14,34,45,.22)}
-:root[data-theme="light"][data-page="home"] .svc-a{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#fff),#fff 70%);border:1.5px solid color-mix(in srgb,var(--c) 60%,rgba(14,34,45,.2))}
-:root[data-theme="light"][data-page="home"] .svc-a h3{color:#0a1b24;font-weight:500}
-:root[data-theme="light"][data-page="home"] .svc-a p{color:#1a3240}
-:root[data-theme="light"][data-page="home"] .svc-a .n{color:color-mix(in srgb,var(--c) 48%,transparent)}
-:root[data-theme="light"][data-page="home"] .svc-a::after{border-width:2px;border-color:var(--c);background:#fff}
-:root[data-theme="light"][data-page="home"] .faq-item:not(:has(.faq-q[aria-expanded="true"])){background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,transparent,transparent) border-box;border-color:rgba(14,34,45,.3)}
-:root[data-theme="light"][data-page="home"] .faq-ico{border-color:var(--accent);background:#fff}
 :root[data-theme="light"][data-page="home"] .label{color:#7a4503}
 :root[data-theme="light"][data-page="home"] .h2,:root[data-theme="light"][data-page="home"] h1{color:#07161d}
 
 :root[data-theme="light"][data-page="home"] .hero h1,:root[data-theme="light"][data-page="home"] .hero h1 *{text-shadow:none!important}
+
+/* Mørke kort også i lys tema (samme som mørk tema): tjenestekort, FAQ og akkordion */
+:root[data-theme="light"][data-page="home"] .svc .sl{--c:#62CCD7}
+:root[data-theme="light"][data-page="home"] .svc .sl:nth-child(even){--c:#F2AA42}
+:root[data-theme="light"][data-page="home"] .svc-a{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 11%,#0a1c24),rgba(7,22,29,.96) 64%);border:1px solid rgba(255,255,255,.16);color:#f5fafc;box-shadow:0 28px 60px -34px rgba(7,22,29,.75)}
+:root[data-theme="light"][data-page="home"] .svc-a::before{opacity:.5}
+:root[data-theme="light"][data-page="home"] .svc-a h3{color:#f5fafc;font-weight:400}
+:root[data-theme="light"][data-page="home"] .svc-a p{color:#b9ccd4}
+:root[data-theme="light"][data-page="home"] .svc-a .n{color:color-mix(in srgb,var(--c) 26%,transparent)}
+:root[data-theme="light"][data-page="home"] .svc-a::after{background:transparent;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);color:var(--c)}
+:root[data-theme="light"][data-page="home"] .svc-a:hover{border-color:color-mix(in srgb,var(--c) 65%,transparent);box-shadow:0 30px 70px -36px var(--c)}
+:root[data-theme="light"][data-page="home"] .svc-a:hover::after{background:var(--c);color:#07161d}
+:root[data-theme="light"] .faq-item,:root[data-theme="light"] .pv-acc details{--fa:#62CCD7;--fs:#F2AA42}
+:root[data-theme="light"][data-page="home"] .faq-item:not(:has(.faq-q[aria-expanded="true"])),:root[data-theme="light"] .pv-acc details:not([open]){background:linear-gradient(#0c222b,#08181f) padding-box,linear-gradient(120deg,transparent,transparent) border-box;border-color:rgba(255,255,255,.16);color:#f5fafc}
+:root[data-theme="light"][data-page="home"] .faq-item:has(.faq-q[aria-expanded="true"]),:root[data-theme="light"] .pv-acc details[open]{background:linear-gradient(#0d2a34,#0a1d25) padding-box,linear-gradient(120deg,#62CCD7,#F2AA42) border-box;color:#f5fafc;box-shadow:0 24px 60px -30px #62CCD7}
+:root[data-theme="light"][data-page="home"] .faq-q,:root[data-theme="light"] .pv-acc summary{color:#f5fafc}
+:root[data-theme="light"][data-page="home"] .faq-q::before,:root[data-theme="light"] .pv-acc summary::before{color:#F2AA42}
+:root[data-theme="light"][data-page="home"] .faq-a p,:root[data-theme="light"] .pv-acc .in,:root[data-theme="light"] .pv-acc .in p{color:#b9ccd4}
+:root[data-theme="light"][data-page="home"] .faq-ico,:root[data-theme="light"] .pv-acc summary::after{background:transparent;border-color:rgba(98,204,215,.7);color:#62CCD7}
+:root[data-theme="light"][data-page="home"] .faq-ico:before,:root[data-theme="light"][data-page="home"] .faq-ico:after{background:#62CCD7}
+:root[data-theme="light"][data-page="home"] .faq-q[aria-expanded="true"] .faq-ico,:root[data-theme="light"] .pv-acc details[open] summary::after{background:#62CCD7;border-color:#62CCD7;color:#07161d}
+:root[data-theme="light"][data-page="home"] .faq-q[aria-expanded="true"] .faq-ico:before,:root[data-theme="light"][data-page="home"] .faq-q[aria-expanded="true"] .faq-ico:after{background:#07161d}
+:root[data-theme="light"][data-page="home"] .faq-item::before,:root[data-theme="light"] .pv-acc details::before{opacity:.35}
+:root[data-theme="light"][data-page="home"] .faq-item:hover:not(:has(.faq-q[aria-expanded="true"])),:root[data-theme="light"] .pv-acc details:not([open]):hover{border-color:#62CCD7}
