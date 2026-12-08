@@ -1,0 +1,21 @@
+/* Lysende knapper på hele nettstedet (samme stil som forsiden) */
+.btn:not(.pk-cta){position:relative;box-shadow:0 0 0 1px color-mix(in srgb,var(--btn) 60%,transparent),0 10px 30px -8px color-mix(in srgb,var(--btn) 65%,transparent);transition:box-shadow .3s,transform .25s,opacity .2s}
+.btn:not(.pk-cta):hover{opacity:1;transform:translateY(-2px);box-shadow:0 0 0 1px color-mix(in srgb,var(--btn) 90%,transparent),0 14px 40px -6px color-mix(in srgb,var(--btn) 90%,transparent)}
+.btn:not(.pk-cta):active{transform:translateY(0) scale(.98)}
+a.ghost:not(.pk-cta):not(.pl-chg),button.ghost:not(.pk-cta):not(.pl-chg):not(.dis){--g:var(--accent);border:1.5px solid color-mix(in srgb,var(--g) 65%,transparent);background:color-mix(in srgb,var(--g) 9%,transparent);box-shadow:inset 0 0 18px -6px color-mix(in srgb,var(--g) 50%,transparent),0 8px 26px -12px color-mix(in srgb,var(--g) 60%,transparent);transition:background-color .25s,box-shadow .3s,border-color .25s,transform .25s,color .2s}
+a.ghost:not(.pk-cta):not(.pl-chg) ~ a.ghost:not(.pk-cta):not(.pl-chg){--g:var(--spark)}
+a.ghost:not(.pk-cta):not(.pl-chg):hover,button.ghost:not(.pk-cta):not(.pl-chg):not(.dis):hover{transform:translateY(-2px);border-color:var(--g);background:color-mix(in srgb,var(--g) 20%,transparent);box-shadow:inset 0 0 22px -4px color-mix(in srgb,var(--g) 70%,transparent),0 14px 38px -10px color-mix(in srgb,var(--g) 90%,transparent)}
+@media(prefers-reduced-motion:reduce){.btn,a.ghost{transition:none!important;transform:none!important}}
+
+/* FAQ / akkordion: blå glød i hjørnet, lysende kant og knapp ved hover */
+:root[data-page="home"] .faq-item,.pv-acc details{position:relative;overflow:hidden;isolation:isolate}
+:root[data-page="home"] .faq-item::before,.pv-acc details::before{content:"";position:absolute;z-index:-1;right:-14%;top:-90%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 42%,transparent),transparent);opacity:.35;pointer-events:none;transition:opacity .35s,transform .5s}
+:root[data-page="home"] .faq-item:hover,.pv-acc details:hover{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 18px 50px -26px var(--accent),inset 0 0 36px -22px var(--accent)}
+:root[data-page="home"] .faq-item:hover::before,.pv-acc details:hover::before{opacity:.95;transform:scale(1.15)}
+:root[data-page="home"] .faq-item:has(.faq-q[aria-expanded="true"])::before,.pv-acc details[open]::before{opacity:.8}
+:root[data-page="home"] .faq-item:has(.faq-q[aria-expanded="true"]):hover,.pv-acc details[open]:hover{border-color:transparent;box-shadow:0 24px 60px -30px var(--accent),0 0 40px -16px var(--accent)}
+:root[data-page="home"] .faq-ico,.pv-acc summary::after{box-shadow:0 0 14px -6px color-mix(in srgb,var(--accent) 60%,transparent)}
+:root[data-page="home"] .faq-q:hover .faq-ico,.pv-acc summary:hover::after{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);box-shadow:inset 0 0 12px -3px color-mix(in srgb,var(--accent) 70%,transparent),0 0 22px -3px var(--accent)}
+:root[data-page="home"] .faq-item.open .faq-ico,:root[data-page="home"] .faq-q[aria-expanded="true"] .faq-ico,.pv-acc details[open] summary::after{box-shadow:0 0 22px -2px var(--accent)}
+:root[data-page="home"] .faq-q:hover,.pv-acc summary:hover{color:var(--fg)}
+:root[data-page="home"] .faq-q:hover::before,.pv-acc summary:hover::before{color:var(--accent)}
