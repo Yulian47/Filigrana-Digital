@@ -1,14 +1,8 @@
 /* Forside i Pakker-stil: kun CSS, ingen endringer i animasjoner (hero, tilnærming, manifest) */
 :root[data-page="home"] .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;list-style:none;padding:0;margin:0}
 :root[data-page="home"] .svc .sl{border:0;margin:0;padding:0}
-:root[data-page="home"] .svc-a{display:block;height:100%;padding:26px 26px 28px;border-radius:24px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-top:5px solid var(--accent);background:color-mix(in srgb,var(--bg) 84%,var(--accent) 6%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
-:root[data-page="home"] .svc .sl:nth-child(even) .svc-a{border-top-color:var(--spark)}
-:root[data-page="home"] .svc-a:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 26px 60px -34px color-mix(in srgb,var(--accent) 80%,transparent)}
-:root[data-page="home"] .svc-a .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:13px;margin:0 0 14px}
-:root[data-page="home"] .svc .sl:nth-child(even) .n{background:var(--spark);color:#0e222d}
 :root[data-page="home"] .svc-a h3{font-size:clamp(21px,2vw,26px);margin:0 0 8px}
 :root[data-page="home"] .svc-a p{margin:0;color:var(--muted);line-height:1.55;font-size:15.5px}
-:root[data-page="home"] .manifesto .wrap{border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-top:5px solid var(--accent);border-radius:32px;padding:clamp(28px,4vw,60px);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 /* FAQ: nummererte kort, sirkelknapp og gradientramme når åpen */
 :root[data-page="home"] .faq{counter-reset:fq;gap:12px}
 :root[data-page="home"] .faq-item{counter-increment:fq;position:relative;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:24px;margin:0;padding:0 clamp(16px,2.2vw,28px);background:linear-gradient(color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 78%,transparent)) padding-box,linear-gradient(120deg,transparent,transparent) border-box;transition:border-color .25s,box-shadow .3s,transform .25s}
@@ -32,3 +26,25 @@
 :root[data-page="home"] .cta .wrap.two>.reveal .btn{background:#F2AA42;color:#0e222d}
 :root[data-page="home"] .cta .wrap.two>.reveal a.ghost{color:#f5fafc;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
 @media(max-width:900px){:root[data-page="home"] .svc{grid-template-columns:1fr}}
+
+/* Tjenester: åpne kort med stort omriss-nummer og pil; Manifest: typografisk sitat uten ramme */
+:root[data-page="home"] .svc .sl{--c:var(--accent)}
+:root[data-page="home"] .svc .sl:nth-child(even){--c:var(--spark)}
+:root[data-page="home"] .svc-a{position:relative;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:270px;padding:30px 30px 74px;border-radius:28px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--bg)),color-mix(in srgb,var(--bg) 88%,transparent) 62%);text-decoration:none;color:inherit;isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
+:root[data-page="home"] .svc-a::before{content:"";position:absolute;z-index:-1;right:-30%;top:-40%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent);opacity:.45;transition:opacity .35s,transform .5s}
+:root[data-page="home"] .svc-a::after{content:"\2197";position:absolute;right:26px;bottom:24px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);color:var(--c);font-size:20px;line-height:1;transition:background-color .25s,color .25s,transform .3s}
+:root[data-page="home"] .svc-a:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 65%,transparent);box-shadow:0 30px 70px -40px var(--c)}
+:root[data-page="home"] .svc-a:hover::before{opacity:.85;transform:scale(1.12)}
+:root[data-page="home"] .svc-a:hover::after{background:var(--c);color:var(--bg);transform:rotate(45deg)}
+:root[data-page="home"] .svc-a:focus-visible{outline:2px solid var(--spark);outline-offset:4px}
+:root[data-page="home"] .svc-a .n{position:absolute;right:26px;top:16px;margin:0;width:auto;height:auto;background:none;border-radius:0;display:block;font-size:clamp(52px,5vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 55%,transparent);opacity:.8}
+:root[data-page="home"] .svc .sl:nth-child(even) .n{background:none;color:transparent}
+:root[data-page="home"] .svc-a h3{margin:clamp(58px,5.6vw,80px) 0 10px;max-width:100%;font-size:clamp(22px,2.1vw,28px);letter-spacing:-.02em}
+:root[data-page="home"] .svc-a p{max-width:34ch}
+@media(max-width:560px){:root[data-page="home"] .svc{grid-template-columns:1fr}:root[data-page="home"] .svc-a{min-height:0;padding:26px 24px 76px}:root[data-page="home"] .svc-a h3{margin-top:60px}}
+:root[data-page="home"] .manifesto .wrap{position:relative;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:clamp(40px,6vw,90px) 0 clamp(36px,5vw,70px)}
+:root[data-page="home"] .manifesto .wrap::before{content:"\201C";position:absolute;left:-.04em;top:clamp(-10px,-1vw,0px);font-size:clamp(160px,22vw,340px);line-height:1;font-weight:700;color:var(--spark);opacity:.13;pointer-events:none;user-select:none}
+:root[data-page="home"] .manifesto .wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--spark) 45%,transparent)}
+:root[data-page="home"] .manifesto .label{position:relative;display:inline-flex;align-items:center;gap:14px;margin-bottom:22px}
+:root[data-page="home"] .manifesto .label::before{content:"";width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--spark))}
+:root[data-page="home"] .manifesto .big{position:relative}
