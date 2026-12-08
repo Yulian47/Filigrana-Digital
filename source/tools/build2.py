@@ -726,7 +726,7 @@ _svc.append(('05', 'sv5', 'sv5p', '#contact'))
 _svc = [(('%02d' % (i + 1)),) + s[1:] for i, s in enumerate(_svc)]
 _li = ''.join('<li class="sl"><a class="svc-a" href="%s"><span class="n">%s</span><h3 data-i18n="%s">%s</h3><p data-i18n="%s">%s</p></a></li>' % (h, n, k, D['en'][k], kp, D['en'][kp]) for n, k, kp, h in _svc)
 services = re.sub(r'<ul class="svc reveal">.*?</ul>', '<ul class="svc reveal">' + _li + '</ul>', services, count=1, flags=re.S)
-manifesto = section('manifesto'); approach = section('approach'); faq = section('faq')
+manifesto = section('manifesto'); approach = section('approach').replace('data-form="exploded"', 'data-form="sphere"', 1); faq = section('faq')
 _flow = '<p class="ap-lead" data-i18n="apLead">%s</p>' % D['en']['apLead']
 _m = re.search(r'(<h2 class="h2"[^>]*data-i18n="apT"[^>]*>[^<]*</h2>)', approach); assert _m
 approach = approach.replace(_m.group(1), _m.group(1) + '\n          ' + _flow, 1)
