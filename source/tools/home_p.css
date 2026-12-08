@@ -57,4 +57,9 @@
 :root[data-page="home"] .cta .wrap.two>.reveal a.ghost{color:#f5fafc;border:1.5px solid rgba(98,204,215,.65);background:rgba(98,204,215,.08);box-shadow:inset 0 0 18px -6px rgba(98,204,215,.5),0 8px 28px -12px rgba(98,204,215,.6);transition:background-color .25s,box-shadow .3s,border-color .25s,transform .25s}
 :root[data-page="home"] .cta .wrap.two>.reveal a.ghost:nth-of-type(3){border-color:rgba(242,170,66,.65);background:rgba(242,170,66,.08);box-shadow:inset 0 0 18px -6px rgba(242,170,66,.5),0 8px 28px -12px rgba(242,170,66,.6)}
 :root[data-page="home"] .cta .wrap.two>.reveal a.ghost:hover{transform:translateY(-2px);border-color:#62CCD7;background:rgba(98,204,215,.2);box-shadow:inset 0 0 22px -4px rgba(98,204,215,.7),0 14px 40px -10px rgba(98,204,215,.9)}
-:root[data-page="home"] .cta .wrap.two>.reveal a.ghost:nth-of-type(3):hover{border-color:#F2AA42;background:rgba(242,170,66,.2);box-shadow:inset 0 0 22px -4px rgba(242,170,66,.7),0 14px 40px -10px rgba(242,170,66,.9)}
+:root[data-page="home"] .cta .wrap.two>.reveal a.ghost:nth-of-type(3):hover{border-color:#F2AA42;background:rgba(242,170,66,.2);box-shadow:inset 0 0 22px -4px rgba(242,170,66,.7),0 14px 40px -10px rgba(242,170,66,.9)}/* Tjenester: fire kort på én rad (desktop), to på nettbrett, ett på mobil */
+:root[data-page="home"] #services .wrap.two{grid-template-columns:1fr;gap:clamp(28px,4vw,52px)}
+:root[data-page="home"] #services .sticky-col{position:static;top:auto;max-width:none}
+:root[data-page="home"] #services .sticky-col .lead{max-width:60ch}
+@media(min-width:1100px){:root[data-page="home"] .svc{grid-template-columns:repeat(4,1fr);gap:20px}:root[data-page="home"] .svc-a{min-height:340px;padding:28px 24px 78px}:root[data-page="home"] .svc-a h3{font-size:clamp(21px,1.7vw,25px)}:root[data-page="home"] .svc-a .n{font-size:clamp(48px,4.2vw,64px);right:22px}:root[data-page="home"] .svc-a::after{right:22px}}
+@media(min-width:620px) and (max-width:1099px){:root[data-page="home"] .svc{grid-template-columns:repeat(2,1fr)!important}}
