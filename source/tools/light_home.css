@@ -98,3 +98,16 @@
 
 /* FAQ / accordion: equal closed-row height (2 lines) */
 :root[data-page="home"] .faq-q,.pv-acc summary{min-height:calc(2.6em + 40px);align-items:center}
+
+/* ===== Hero stage indicator: nodes on a line (desktop) ===== */
+@media (min-width:901px){
+:root[data-theme][data-page="home"] .stages{bottom:18px}
+:root[data-theme][data-page="home"] .stages .row{position:relative;max-width:calc(780px + 2*var(--gutter));margin:0 auto 0 max(0px,calc((100% - var(--max))/2));justify-content:space-between;align-items:flex-start;gap:0}
+:root[data-theme][data-page="home"] .stages .it{position:relative;z-index:1;width:116px;align-items:center;text-align:center;gap:8px;opacity:1;color:var(--muted);font-size:12px;letter-spacing:.1em;transition:color .4s}
+:root[data-theme][data-page="home"] .stages .it b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:12px;font-weight:700;letter-spacing:0;color:var(--muted);background:var(--bg);border:2px solid color-mix(in srgb,var(--fg) 24%,transparent);transition:all .4s}
+:root[data-theme][data-page="home"] .stages .it:has(~ .it.on) b{border-color:var(--accent);color:var(--accent)}
+:root[data-theme][data-page="home"] .stages .it.on{color:var(--fg)}
+:root[data-theme][data-page="home"] .stages .it.on b{border-color:var(--spark);color:var(--spark);transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--spark) 14%,transparent),0 0 26px color-mix(in srgb,var(--spark) 65%,transparent)}
+:root[data-theme][data-page="home"] .stages .bar{position:absolute;z-index:0;left:calc(var(--gutter) + 58px);right:calc(var(--gutter) + 58px);top:16px;flex:none;min-width:0;height:2px;border-radius:2px;background:color-mix(in srgb,var(--fg) 16%,transparent);overflow:hidden}
+:root[data-theme][data-page="home"] .stages .bar i{background:linear-gradient(90deg,var(--accent),var(--spark));box-shadow:0 0 12px var(--accent)}
+}
