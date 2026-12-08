@@ -59,3 +59,27 @@
 :root[data-theme="light"][data-page="home"] .sticky-col .h2{color:#f5fafc}
 :root[data-theme="light"][data-page="home"] .sticky-col .lead{color:#b9ccd4}
 :root[data-theme="light"][data-page="home"] .sticky-col a.inline{color:#62CCD7}
+
+/* ===== Footer: light theme, dark glow card ===== */
+:root[data-theme="light"] footer{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 28px;margin-top:56px}
+:root[data-theme="light"] footer>.wrap{
+  position:relative;overflow:hidden;padding:44px clamp(22px,4vw,56px) 22px;border-radius:32px;border:1px solid transparent;
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(98,204,215,.26), transparent 70%) padding-box,
+    radial-gradient(55% 65% at 0% 100%, rgba(242,170,66,.2), transparent 70%) padding-box,
+    linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,
+    linear-gradient(135deg, rgba(98,204,215,.9), rgba(255,255,255,.06) 40%, rgba(242,170,66,.85)) border-box;
+  box-shadow:0 40px 90px -46px #62CCD7, 0 30px 80px -50px #F2AA42;
+  color:#b9ccd4;
+  --logo-word:#F5FAFC;--logo-mark:#62CCD7;--logo-sub:#F2AA42;--muted:#8fa7b2;--fg:#f5fafc;
+}
+:root[data-theme="light"] footer .ft-brand p{color:#b9ccd4}
+:root[data-theme="light"] footer .ft-col h2{color:#F2AA42}
+:root[data-theme="light"] footer a{color:#e6f1f5;transition:color .2s,text-shadow .2s}
+:root[data-theme="light"] footer a:hover{color:#62CCD7;text-shadow:0 0 14px rgba(98,204,215,.7)}
+:root[data-theme="light"] footer .ft-col address span{color:#b9ccd4}
+:root[data-theme="light"] footer .ft-col address .ft-org{color:#8fa7b2}
+:root[data-theme="light"] footer .ft-bottom{border-top-color:rgba(255,255,255,.14);color:#b9ccd4}
+:root[data-theme="light"] footer .ft-top{background:rgba(98,204,215,.12);color:#62CCD7;border:1px solid rgba(98,204,215,.5);box-shadow:0 0 18px -4px rgba(98,204,215,.55);text-shadow:none}
+:root[data-theme="light"] footer .ft-top:hover{background:#62CCD7;color:#06141a;box-shadow:0 0 26px 0 rgba(98,204,215,.8);text-shadow:none}
+:root[data-theme="light"] footer .ft-top:focus-visible{outline:none;box-shadow:0 0 26px 0 rgba(98,204,215,.8)}
