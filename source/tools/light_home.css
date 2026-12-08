@@ -31,3 +31,15 @@
 :root[data-theme="light"][data-page="home"] .faq-item::before{opacity:.12}
 :root[data-theme="light"][data-page="home"] .faq-item:hover::before{opacity:.35}
 :root[data-theme="light"][data-page="home"] .faq-item{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* Ekstra kontrast */
+:root[data-theme="light"][data-page="home"] .sticky-col{background:rgba(255,255,255,.94);border-color:rgba(14,34,45,.22);box-shadow:0 24px 60px -36px rgba(14,34,45,.5)}
+:root[data-theme="light"][data-page="home"] .manifesto .wrap{background:rgba(255,255,255,.95);border-color:rgba(14,34,45,.22)}
+:root[data-theme="light"][data-page="home"] .svc-a{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#fff),#fff 70%);border:1.5px solid color-mix(in srgb,var(--c) 60%,rgba(14,34,45,.2))}
+:root[data-theme="light"][data-page="home"] .svc-a h3{color:#0a1b24;font-weight:500}
+:root[data-theme="light"][data-page="home"] .svc-a p{color:#1a3240}
+:root[data-theme="light"][data-page="home"] .svc-a .n{color:color-mix(in srgb,var(--c) 48%,transparent)}
+:root[data-theme="light"][data-page="home"] .svc-a::after{border-width:2px;border-color:var(--c);background:#fff}
+:root[data-theme="light"][data-page="home"] .faq-item:not(:has(.faq-q[aria-expanded="true"])){background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,transparent,transparent) border-box;border-color:rgba(14,34,45,.3)}
+:root[data-theme="light"][data-page="home"] .faq-ico{border-color:var(--accent);background:#fff}
+:root[data-theme="light"][data-page="home"] .label{color:#7a4503}
+:root[data-theme="light"][data-page="home"] .h2,:root[data-theme="light"][data-page="home"] h1{color:#07161d}
