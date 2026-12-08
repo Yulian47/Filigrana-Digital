@@ -43,22 +43,22 @@
 :root[data-theme="light"][data-page="home"] .faq-item:hover:not(:has(.faq-q[aria-expanded="true"])),:root[data-theme="light"] .pv-acc details:not([open]):hover{border-color:#62CCD7}
 
 /* Manifest i lys tema: mørkt kort som «Fortell oss om prosjektet», ord lyser opp ett for ett */
-:root[data-theme="light"][data-page="home"] .manifesto .wrap{position:relative;overflow:hidden;padding:clamp(40px,6vw,90px) clamp(24px,4.5vw,68px) clamp(36px,5vw,70px);border:1px solid transparent;border-radius:32px;background:radial-gradient(60% 70% at 100% 0%,rgba(98,204,215,.26),transparent 70%) padding-box,radial-gradient(55% 65% at 0% 100%,rgba(242,170,66,.2),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,linear-gradient(135deg,rgba(98,204,215,.9),rgba(255,255,255,.06) 40%,rgba(242,170,66,.85)) border-box;box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42;backdrop-filter:none;-webkit-backdrop-filter:none}
-:root[data-theme="light"][data-page="home"] .manifesto .wrap::before{color:#F2AA42;opacity:.14}
-:root[data-theme="light"][data-page="home"] .manifesto .wrap::after{background:linear-gradient(90deg,#62CCD7,#F2AA42 45%,transparent)}
-:root[data-theme="light"][data-page="home"] .manifesto .label{color:#F2AA42}
-:root[data-theme="light"][data-page="home"] .manifesto .label::before{background:linear-gradient(90deg,#62CCD7,#F2AA42)}
-:root[data-theme="light"][data-page="home"] .manifesto .w{color:#6b8794}
-:root[data-theme="light"][data-page="home"] .manifesto .w.lit{color:#f5fafc}
-:root[data-theme="light"][data-page="home"] .manifesto .w.hl.lit{color:#F2AA42}
+:root[data-page="home"] .manifesto .wrap{position:relative;overflow:hidden;padding:clamp(40px,6vw,90px) clamp(24px,4.5vw,68px) clamp(36px,5vw,70px);border:1px solid transparent;border-radius:32px;background:radial-gradient(60% 70% at 100% 0%,rgba(98,204,215,.26),transparent 70%) padding-box,radial-gradient(55% 65% at 0% 100%,rgba(242,170,66,.2),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,linear-gradient(135deg,rgba(98,204,215,.9),rgba(255,255,255,.06) 40%,rgba(242,170,66,.85)) border-box;box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-page="home"] .manifesto .wrap::before{color:#F2AA42;opacity:.14}
+:root[data-page="home"] .manifesto .wrap::after{background:linear-gradient(90deg,#62CCD7,#F2AA42 45%,transparent)}
+:root[data-page="home"] .manifesto .label{color:#F2AA42}
+:root[data-page="home"] .manifesto .label::before{background:linear-gradient(90deg,#62CCD7,#F2AA42)}
+:root[data-page="home"] .manifesto .w{color:#6b8794}
+:root[data-page="home"] .manifesto .w.lit{color:#f5fafc}
+:root[data-page="home"] .manifesto .w.hl.lit{color:#F2AA42}
 
 /* Tekstpaneler (What we do / FAQ) i lys tema: mørkt kort som CTA og manifest */
-:root[data-theme="light"][data-page="home"] .sticky-col{position:relative;overflow:hidden;isolation:isolate;padding:clamp(26px,3.2vw,44px);border:1px solid transparent;border-radius:32px;background:radial-gradient(60% 70% at 100% 0%,rgba(98,204,215,.26),transparent 70%) padding-box,radial-gradient(55% 65% at 0% 100%,rgba(242,170,66,.2),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,linear-gradient(135deg,rgba(98,204,215,.9),rgba(255,255,255,.06) 40%,rgba(242,170,66,.85)) border-box;box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42;backdrop-filter:none;-webkit-backdrop-filter:none}
-:root[data-theme="light"][data-page="home"] .sticky-col .label{display:inline-flex;align-items:center;gap:14px;color:#F2AA42}
-:root[data-theme="light"][data-page="home"] .sticky-col .label::before{content:"";width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,#62CCD7,#F2AA42)}
-:root[data-theme="light"][data-page="home"] .sticky-col .h2{color:#f5fafc}
-:root[data-theme="light"][data-page="home"] .sticky-col .lead{color:#b9ccd4}
-:root[data-theme="light"][data-page="home"] .sticky-col a.inline{color:#62CCD7}
+:root[data-page="home"] .sticky-col{position:relative;overflow:hidden;isolation:isolate;padding:clamp(26px,3.2vw,44px);border:1px solid transparent;border-radius:32px;background:radial-gradient(60% 70% at 100% 0%,rgba(98,204,215,.26),transparent 70%) padding-box,radial-gradient(55% 65% at 0% 100%,rgba(242,170,66,.2),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,linear-gradient(135deg,rgba(98,204,215,.9),rgba(255,255,255,.06) 40%,rgba(242,170,66,.85)) border-box;box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-page="home"] .sticky-col .label{display:inline-flex;align-items:center;gap:14px;color:#F2AA42}
+:root[data-page="home"] .sticky-col .label::before{content:"";width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,#62CCD7,#F2AA42)}
+:root[data-page="home"] .sticky-col .h2{color:#f5fafc}
+:root[data-page="home"] .sticky-col .lead{color:#b9ccd4}
+:root[data-page="home"] .sticky-col a.inline{color:#62CCD7}
 
 
 /* Footer in light theme = same as dark theme */
@@ -95,3 +95,6 @@
 :root[data-page="home"] #approach .step:not(.on) h3{color:#aebfc7}
 :root[data-page="home"] #approach .step:not(.on) p:not(.label){color:#7f98a4}
 :root[data-page="home"] #approach .step h3,:root[data-page="home"] #approach .step p:not(.label){transition:color .5s ease}
+
+/* FAQ / accordion: equal closed-row height (2 lines) */
+:root[data-page="home"] .faq-q,.pv-acc summary{min-height:calc(2.6em + 40px);align-items:center}
