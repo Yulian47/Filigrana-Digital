@@ -37,8 +37,8 @@
 :root[data-page="home"] .svc-a:hover::before{opacity:.85;transform:scale(1.12)}
 :root[data-page="home"] .svc-a:hover::after{background:var(--c);color:var(--bg);transform:rotate(45deg)}
 :root[data-page="home"] .svc-a:focus-visible{outline:2px solid var(--spark);outline-offset:4px}
-:root[data-page="home"] .svc-a .n{position:absolute;right:26px;top:16px;margin:0;width:auto;height:auto;background:none;border-radius:0;display:block;font-size:clamp(52px,5vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 55%,transparent);opacity:.8}
-:root[data-page="home"] .svc .sl:nth-child(even) .n{background:none;color:transparent}
+:root[data-page="home"] .svc-a .n{position:absolute;right:26px;top:16px;margin:0;width:auto;height:auto;background:none;border-radius:0;display:block;font-size:clamp(52px,5vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em;color:color-mix(in srgb,var(--c) 22%,transparent);-webkit-text-stroke:0;opacity:1}
+:root[data-page="home"] .svc .sl:nth-child(even) .n{background:none}
 :root[data-page="home"] .svc-a h3{margin:clamp(58px,5.6vw,80px) 0 10px;max-width:100%;font-size:clamp(22px,2.1vw,28px);letter-spacing:-.02em}
 :root[data-page="home"] .svc-a p{max-width:34ch}
 @media(max-width:560px){:root[data-page="home"] .svc{grid-template-columns:1fr}:root[data-page="home"] .svc-a{min-height:0;padding:26px 24px 76px}:root[data-page="home"] .svc-a h3{margin-top:60px}}
