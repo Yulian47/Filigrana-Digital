@@ -194,3 +194,16 @@ button.ghost:not(.pk-cta):not(.pl-chg):not(.dis){padding:0 26px;min-height:46px;
 .nav .burger:hover,.nav .burger:focus-visible,.nav.open .burger{background:rgba(98,204,215,.3);box-shadow:0 0 0 3px rgba(98,204,215,.2),0 0 30px 0 rgba(98,204,215,.95),inset 0 0 16px -3px rgba(98,204,215,.85);outline:none}
 :root[data-theme="light"] .nav .burger{border-color:#2aa7b8;background:rgba(98,204,215,.22);color:#07161d;box-shadow:0 0 0 3px rgba(42,167,184,.14),0 0 22px -2px rgba(42,167,184,.8),inset 0 0 14px -4px rgba(98,204,215,.8)}
 :root[data-theme="light"] .nav .burger span{box-shadow:none}
+
+/* ===== Packages accordion contents: legible in light theme + spacing before buttons ===== */
+.pv-sup a.ghost{margin-top:16px}
+.pv-sup div{padding:18px 20px 20px}
+:root[data-theme="light"] .pv-acc .in{color:#b9ccd4}
+:root[data-theme="light"] .pv-acc .in b,:root[data-theme="light"] .pv-acc .in h3,:root[data-theme="light"] .pv-acc .in strong,:root[data-theme="light"] .pv-rows dt,:root[data-theme="light"] .pv-sup b{color:#f5fafc}
+:root[data-theme="light"] .pv-rows dt small,:root[data-theme="light"] .pv-acc .in small{color:#9db3bd!important}
+:root[data-theme="light"] .pv-rows dd,:root[data-theme="light"] .pv-sup em{color:#62CCD7}
+:root[data-theme="light"] .pv-rows div{border-bottom-color:rgba(255,255,255,.14)}
+:root[data-theme="light"] .pv-sup div{background:rgba(255,255,255,.06);border:1px solid rgba(98,204,215,.2)}
+:root[data-theme="light"] .pv-acc .in a.ghost,:root[data-theme="light"] .pv-acc .in a.ghost span{color:#f5fafc}
+:root[data-theme="light"] .pv-acc .in a:not(.ghost):not(.btn){color:#62CCD7}
+:root[data-theme="light"] .pv-sup a.ghost.on,:root[data-theme="light"] .pv-sup [data-sup].on{background:rgba(98,204,215,.3);border-color:#62CCD7}
