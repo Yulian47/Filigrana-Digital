@@ -56,8 +56,6 @@
     + 'vec3 L=normalize(uKd);float nl=max(dot(N,L),0.);vec3 H=normalize(L+V);col+=uKc*nl*d+uKc*sp*pow(max(dot(N,H),0.),28.)*nl*3.4;'
     + 'vec3 Dp=uRp-vW;float dl=length(Dp);L=Dp/dl;nl=max(dot(N,L),0.);H=normalize(L+V);float at=pow(clamp(1.-dl/uRd,0.,1.),1.);col+=uRc*1.5*at*(nl*d+sp*pow(max(dot(N,H),0.),28.)*nl*3.4);'
     + 'gl_FragColor=vec4(col,uOp);}';
-  var SVS = 'attribute vec2 aQ;attribute vec4 m0;attribute vec4 m1;attribute vec4 m2;attribute vec4 m3;uniform mat4 uG;uniform mat4 uProj;uniform vec3 uCam;uniform vec3 uLd;uniform float uPz;uniform float uSz;varying vec2 vQ;void main(){vec4 w=uG*vec4(m3.xyz,1.);float t=(uPz-w.z)/uLd.z;vec3 p=w.xyz+uLd*t;p.xy+=aQ*uSz*(1.+abs(t)*.12);p.z=uPz;vQ=aQ;gl_Position=uProj*vec4(p-uCam,1.);}';
-  var SFS = 'precision mediump float;varying vec2 vQ;uniform vec4 uCol;void main(){float r=dot(vQ,vQ);if(r>1.)discard;gl_FragColor=vec4(uCol.rgb,uCol.a*exp(-r*3.));}';
   var Rend = function (o) {
     var c = this.canvas = o.canvas, gl = this.gl = c.getContext('webgl2', { antialias: true, alpha: true }) || c.getContext('webgl', { antialias: true, alpha: true });
     if (!gl) throw 0;
@@ -65,16 +63,10 @@
     this.div = function (l, d) { gl.drawArraysInstanced ? gl.vertexAttribDivisor(l, d) : ext.vertexAttribDivisorANGLE(l, d); };
     this.draw = function (n, k) { gl.drawArraysInstanced ? gl.drawArraysInstanced(gl.TRIANGLES, 0, n, k) : ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, n, k); };
     function sh(t, src) { var s2 = gl.createShader(t); gl.shaderSource(s2, src); gl.compileShader(s2); if (!gl.getShaderParameter(s2, gl.COMPILE_STATUS)) throw 0; return s2; }
-    var pr = this.pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); ['aP', 'aN', 'm0', 'm1', 'm2', 'm3', 'aC'].forEach(function (n, i) { gl.bindAttribLocation(pr, i, n); }); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0;
+    var pr = this.pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0;
     gl.useProgram(pr); this.loc = {}; var self = this;
     ['aP', 'aN', 'm0', 'm1', 'm2', 'm3', 'aC'].forEach(function (n) { self.loc[n] = gl.getAttribLocation(pr, n); });
     ['uG', 'uProj', 'uCam', 'uAmb', 'uKd', 'uKc', 'uRp', 'uRc', 'uRd', 'uOp'].forEach(function (n) { self.loc[n] = gl.getUniformLocation(pr, n); });
-    /* ── тінь: м'які плями, спроєктовані вздовж світла на площину за фігурою ── */
-    var sp = this.sp = gl.createProgram(); gl.attachShader(sp, sh(gl.VERTEX_SHADER, SVS)); gl.attachShader(sp, sh(gl.FRAGMENT_SHADER, SFS));
-    gl.bindAttribLocation(sp, 0, 'aQ'); ['m0', 'm1', 'm2', 'm3'].forEach(function (n, i) { gl.bindAttribLocation(sp, 2 + i, n); }); gl.linkProgram(sp);
-    this.sloc = {}; if (gl.getProgramParameter(sp, gl.LINK_STATUS)) { ['uG', 'uProj', 'uCam', 'uLd', 'uPz', 'uSz', 'uCol'].forEach(function (n) { self.sloc[n] = gl.getUniformLocation(sp, n); }); this.sok = 1; }
-    this.quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
-    this.shadow = { on: 1, z: -1.9, size: .3, alpha: .016 };
     this.bufs = null; this.pr0 = 1;
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
   };
@@ -87,24 +79,16 @@
     var grp = mesh.parentObj || mesh; if (!this.bufs) {
       var t = mesh.geometry, mk = function (data, usage) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); return b; };
       this.bufs = { p: mk(t.pos, gl.STATIC_DRAW), n: mk(t.nor, gl.STATIC_DRAW), m: mk(mesh.instanceMatrix.array, gl.DYNAMIC_DRAW), c: mk(mesh.instanceColor.array, gl.DYNAMIC_DRAW), nv: t.pos.length / 3 };
+      var B = this.bufs, a3 = function (loc, buf, size, stride, off, div) { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, off); this.div(loc, div); }.bind(this);
+      a3(L.aP, B.p, 3, 0, 0, 0); a3(L.aN, B.n, 3, 0, 0, 0);
+      for (k = 0; k < 4; k++) a3(L['m' + k], B.m, 4, 64, k * 16, 1);
+      a3(L.aC, B.c, 3, 0, 0, 1);
     }
-    var a3 = function (loc, buf, size, stride, off, div) { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, off); this.div(loc, div); }.bind(this);
     var B2 = this.bufs;
     if (mesh.instanceMatrix.needsUpdate) { gl.bindBuffer(gl.ARRAY_BUFFER, B2.m); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mesh.instanceMatrix.array); mesh.instanceMatrix.needsUpdate = false; }
     if (mesh.instanceColor.needsUpdate) { gl.bindBuffer(gl.ARRAY_BUFFER, B2.c); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mesh.instanceColor.array); mesh.instanceColor.needsUpdate = false; }
     grp.updateMatrix();
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    var sh0 = this.shadow, kd0 = key.position, kl0 = Math.sqrt(kd0.x * kd0.x + kd0.y * kd0.y + kd0.z * kd0.z);
-    var shA = document.documentElement.getAttribute('data-theme') === 'light' ? sh0.alpha : 0;
-    if (this.sok && sh0 && sh0.on && shA > 0) {
-      var SL = this.sloc; gl.useProgram(this.sp); gl.disable(gl.DEPTH_TEST);
-      a3(0, this.quad, 2, 0, 0, 0); for (k = 0; k < 4; k++) a3(2 + k, B2.m, 4, 64, k * 16, 1);
-      gl.uniformMatrix4fv(SL.uG, false, grp.matrix.elements); gl.uniformMatrix4fv(SL.uProj, false, cam.proj); gl.uniform3f(SL.uCam, cam.position.x, cam.position.y, cam.position.z);
-      gl.uniform3f(SL.uLd, -kd0.x / kl0, -kd0.y / kl0, -kd0.z / kl0); gl.uniform1f(SL.uPz, sh0.z); gl.uniform1f(SL.uSz, sh0.size);
-      var sc = sh0.color || [.03, .09, .11]; gl.uniform4f(SL.uCol, sc[0], sc[1], sc[2], shA);
-      this.draw(6, mesh.count); gl.enable(gl.DEPTH_TEST); gl.useProgram(this.pr);
-    }
-    a3(L.aP, B2.p, 3, 0, 0, 0); a3(L.aN, B2.n, 3, 0, 0, 0); for (k = 0; k < 4; k++) a3(L['m' + k], B2.m, 4, 64, k * 16, 1); a3(L.aC, B2.c, 3, 0, 0, 1);
     gl.uniformMatrix4fv(L.uG, false, grp.matrix.elements); gl.uniformMatrix4fv(L.uProj, false, cam.proj);
     gl.uniform3f(L.uCam, cam.position.x, cam.position.y, cam.position.z);
     gl.uniform3f(L.uAmb, amb.intensity, amb.intensity, amb.intensity);
