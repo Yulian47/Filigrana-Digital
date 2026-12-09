@@ -268,3 +268,12 @@ button.ghost:not(.pk-cta):not(.pl-chg):not(.dis){padding:0 26px;min-height:46px;
 :root[data-theme][data-page="contact"] .ct-side::before,:root[data-theme][data-page="contact"] .ct-side::after{display:none}
 :root[data-theme][data-page="contact"] .ct-form input[type=checkbox]{accent-color:#62CCD7;color-scheme:dark}
 :root[data-theme][data-page="contact"] .ct-form .rf-consent,:root[data-theme][data-page="contact"] .ct-form .rf-or{color:#b9ccd4}
+/* support plans: full width, equal height, buttons aligned at bottom */
+.pv-acc .in:has(.pv-sup){max-width:none;padding-right:clamp(0px,1vw,12px)}
+.pv-sup{align-items:stretch}
+.pv-sup>div{display:flex;flex-direction:column}
+.pv-sup>div>br{display:none}
+.pv-sup>div::after{content:"";order:2;flex:1 0 18px}
+.pv-sup>div>a.ghost{order:3;margin-top:0!important;align-self:flex-start}
+.pv-sup>div>em{margin:2px 0 8px;display:block}
+@media(max-width:900px){.pv-acc .in:has(.pv-sup){padding-left:0}}
