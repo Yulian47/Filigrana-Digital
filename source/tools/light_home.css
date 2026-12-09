@@ -174,3 +174,12 @@ button.ghost:not(.pk-cta):not(.pl-chg):not(.dis){padding:0 26px;min-height:46px;
 .selbar-in .btn{flex:0 1 220px;min-width:0}
 @media(max-width:700px){.selbar-in{justify-content:space-between}.selbar-in #sb-clear{flex:0 0 auto}.selbar-in .btn{flex:0 1 58%}}
 :root[data-theme="light"] .selbar-in #sb-clear{color:#0e222d;border-color:#187C8C;background:rgba(24,124,140,.08)}
+
+/* ===== Open FAQ / accordion: glowing minus inside the glowing circle ===== */
+:root[data-theme][data-page="home"] .faq-q[aria-expanded="true"] .faq-ico,
+:root[data-theme] .pv-acc details[open] summary::after{background:rgba(98,204,215,.16)!important;border-color:#62CCD7!important;color:#62CCD7!important;box-shadow:0 0 24px -2px #62CCD7,inset 0 0 12px -3px rgba(98,204,215,.7)!important}
+:root[data-theme][data-page="home"] .faq-q[aria-expanded="true"] .faq-ico::before,
+:root[data-theme][data-page="home"] .faq-q[aria-expanded="true"] .faq-ico::after,
+:root[data-theme][data-page="home"] .faq-item.open .faq-ico::before,
+:root[data-theme][data-page="home"] .faq-item.open .faq-ico::after{background:#62CCD7!important;box-shadow:0 0 10px 1px rgba(98,204,215,.9)}
+:root[data-theme] .pv-acc details[open] summary::after{text-shadow:0 0 10px #62CCD7,0 0 18px rgba(98,204,215,.7)}
