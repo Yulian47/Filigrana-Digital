@@ -94,6 +94,25 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;text-align:center}
 .pk-s{margin:4px 0 0;color:var(--muted);font-size:14px}
 .pk-p{margin:14px 0 0;display:grid;gap:8px}.pk-p div{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}.pk-p dt{color:var(--soft)}.pk-p dt small{display:block;color:var(--muted);font-size:13px}.pk-p dd{margin:0;font-weight:600;color:var(--fg);white-space:nowrap}
 .ref[hidden]{display:none}
+/* glow-stil (som hovedsiden): mørke kort med cyan/amber glød i begge temaer */
+fieldset,.ok,.nx,.sum,.pk-card{--fg:#F5FAFC;--soft:#b9ccd4;--muted:#93a8b3;--accent:#62CCD7;--label:#F2AA42;--field:rgba(4,12,17,.62);--fbd:rgba(185,204,212,.26);--chip:rgba(98,204,215,.16);--line:rgba(185,204,212,.16);--err:#ff8a80;--cbd:transparent;color:#b9ccd4;
+border:1px solid transparent!important;border-radius:32px;
+background:radial-gradient(60% 70% at 100% 0%,rgba(98,204,215,.26),transparent 70%) padding-box,radial-gradient(55% 65% at 0% 100%,rgba(242,170,66,.2),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,linear-gradient(135deg,rgba(98,204,215,.9),rgba(255,255,255,.06) 40%,rgba(242,170,66,.85)) border-box!important;
+box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42!important}
+.nx{border-radius:24px}.sum,.pk-card{border-radius:22px}
+fieldset legend{color:#F2AA42}
+.terms{background:rgba(4,12,17,.5)}
+.cons.big{background:rgba(255,255,255,.04)}
+.ok a,.nx a:not(.go),.cons a,.draft button{color:#62CCD7}
+a{color:var(--accent)}a:visited{color:var(--accent)}
+.nx .go,.ok .go{background:#F2AA42;color:#0E222D;border-radius:99px;padding:18px 30px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;text-decoration:none}
+input:focus,select:focus,textarea:focus{border-color:#62CCD7;box-shadow:0 0 0 3px rgba(98,204,215,.28),0 0 22px -4px rgba(98,204,215,.5)}
+.chk label:has(input:checked){box-shadow:0 0 16px -4px rgba(98,204,215,.55)}
+.ok .ic{box-shadow:0 0 40px rgba(98,204,215,.6)}
+.prog-bar i{box-shadow:0 0 12px rgba(98,204,215,.6)}
+button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
+.lg{border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+@media(max-width:620px){fieldset,.ok{border-radius:26px}}
 </style>
 </head>
 <body>
