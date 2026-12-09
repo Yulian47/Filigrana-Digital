@@ -524,6 +524,8 @@ js = js[:a_] + '''  /* ── Тема: за сходом/заходом сон�
 ''' + js[b_:]
 rj("    document.addEventListener('fg-lang', function () { layout(); });\n", "")
 rj("var target = reduce ? 1 : 0, p = target;\n  function readScroll() { if (reduce) return; var r = hero.getBoundingClientRect();", "var target = (reduce || !hero) ? 1 : 0, p = target;\n  function readScroll() { if (reduce || !hero) return; var r = hero.getBoundingClientRect();")
+# фонові частинки (drift) насиченіші: світла тема .55, темна .3 (було .18)
+rj("op = heroMode ? .95 : .18;", "op = heroMode ? .95 : (root.getAttribute('data-theme') === 'light' ? .85 : .38);")
 # ?pkg=
 rj("    document.querySelectorAll('[data-pkg]').forEach(function (a) { a.addEventListener('click', function () { $('rf-pkg').value = a.dataset.pkg; }); });",
    "    try { var q = new URLSearchParams(location.search).get('pkg'); if (['start', 'growth', 'complete', 'shop'].indexOf(q) > -1) $('rf-pkg').value = q; } catch (er) {}")
