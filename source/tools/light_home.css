@@ -183,3 +183,14 @@ button.ghost:not(.pk-cta):not(.pl-chg):not(.dis){padding:0 26px;min-height:46px;
 :root[data-theme][data-page="home"] .faq-item.open .faq-ico::before,
 :root[data-theme][data-page="home"] .faq-item.open .faq-ico::after{background:#62CCD7!important;box-shadow:0 0 10px 1px rgba(98,204,215,.9)}
 :root[data-theme] .pv-acc details[open] summary::after{text-shadow:0 0 10px #62CCD7,0 0 18px rgba(98,204,215,.7)}
+
+/* ===== Mobile menu button: bright glowing cyan circle ===== */
+.nav .burger{width:46px;height:46px;border:2px solid #62CCD7;background:rgba(98,204,215,.16);color:var(--fg);
+  box-shadow:0 0 0 3px rgba(98,204,215,.12),0 0 22px -2px rgba(98,204,215,.75),inset 0 0 14px -4px rgba(98,204,215,.7);
+  transition:background-color .25s,box-shadow .3s,border-color .25s,transform .25s}
+.nav .burger span{left:13px;right:13px;height:2.5px;box-shadow:0 0 8px rgba(98,204,215,.8)}
+.nav .burger span:nth-child(1){top:12px}.nav .burger span:nth-child(2){top:20.5px}.nav .burger span:nth-child(3){top:29px}
+.nav.open .burger span:nth-child(1){top:20.5px}.nav.open .burger span:nth-child(3){top:20.5px}
+.nav .burger:hover,.nav .burger:focus-visible,.nav.open .burger{background:rgba(98,204,215,.3);box-shadow:0 0 0 3px rgba(98,204,215,.2),0 0 30px 0 rgba(98,204,215,.95),inset 0 0 16px -3px rgba(98,204,215,.85);outline:none}
+:root[data-theme="light"] .nav .burger{border-color:#2aa7b8;background:rgba(98,204,215,.22);color:#07161d;box-shadow:0 0 0 3px rgba(42,167,184,.14),0 0 22px -2px rgba(42,167,184,.8),inset 0 0 14px -4px rgba(98,204,215,.8)}
+:root[data-theme="light"] .nav .burger span{box-shadow:none}
