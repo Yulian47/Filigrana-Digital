@@ -154,3 +154,15 @@
 :root[data-theme][data-page="packages"] .pv-more a b{color:#f5fafc}
 :root[data-theme][data-page="packages"] .pv-more a em{color:#62CCD7}
 :root[data-theme][data-page="packages"] .pv-more a span{color:#b9ccd4}
+
+/* ===== Light theme: brighter glow + more side padding on FAQ / accordion cards ===== */
+:root[data-page="home"] .faq-item{padding-left:clamp(20px,2.6vw,32px);padding-right:clamp(16px,2.2vw,28px)}
+:root[data-theme="light"] .pv-acc details{padding-left:clamp(20px,2.6vw,32px);padding-right:clamp(16px,2.2vw,28px)}
+:root[data-theme="light"][data-page="home"] .faq-item:not(:has(.faq-q[aria-expanded="true"])),
+:root[data-theme="light"] .pv-acc details:not([open]){
+  background:radial-gradient(60% 120% at 100% 0%,rgba(98,204,215,.22),transparent 70%) padding-box,radial-gradient(50% 100% at 0% 100%,rgba(242,170,66,.14),transparent 70%) padding-box,linear-gradient(#0c222b,#08181f) padding-box,linear-gradient(120deg,rgba(98,204,215,.75),rgba(255,255,255,.08) 45%,rgba(242,170,66,.7)) border-box;
+  border:1px solid transparent;
+  box-shadow:0 0 0 1px rgba(98,204,215,.12),0 22px 46px -30px #62CCD7,0 16px 40px -34px #F2AA42}
+:root[data-theme="light"][data-page="home"] .faq-ico,:root[data-theme="light"] .pv-acc summary::after{border-color:#62CCD7;box-shadow:0 0 16px -2px rgba(98,204,215,.7)}
+:root[data-theme="light"][data-page="home"] .faq-item:hover:not(:has(.faq-q[aria-expanded="true"])),:root[data-theme="light"] .pv-acc details:not([open]):hover{box-shadow:0 0 0 1px rgba(98,204,215,.4),0 26px 56px -26px #62CCD7,0 0 36px -14px #62CCD7}
+@media(max-width:520px){:root[data-page="home"] .faq-item,:root[data-theme="light"] .pv-acc details{padding-left:20px;padding-right:14px}}
