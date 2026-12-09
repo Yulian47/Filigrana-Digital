@@ -111,3 +111,19 @@
 :root[data-theme][data-page="home"] .stages .bar{position:absolute;z-index:0;left:calc(var(--gutter) + 58px);right:calc(var(--gutter) + 58px);top:16px;flex:none;min-width:0;height:2px;border-radius:2px;background:color-mix(in srgb,var(--fg) 16%,transparent);overflow:hidden}
 :root[data-theme][data-page="home"] .stages .bar i{background:linear-gradient(90deg,var(--accent),var(--spark));box-shadow:0 0 12px var(--accent)}
 }
+
+/* ===== Projects page: glow cards ===== */
+:root[data-theme][data-page="projects"] .pv-hero,
+:root[data-theme][data-page="projects"] .v-cta,
+:root[data-theme][data-page="projects"] .pv-card{
+  position:relative;border:1px solid transparent;border-radius:32px;
+  background:radial-gradient(60% 70% at 100% 0%,rgba(98,204,215,.26),transparent 70%) padding-box,radial-gradient(55% 65% at 0% 100%,rgba(242,170,66,.2),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c 70%) padding-box,linear-gradient(135deg,rgba(98,204,215,.9),rgba(255,255,255,.06) 40%,rgba(242,170,66,.85)) border-box;
+  box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42;color:#b9ccd4}
+:root[data-theme][data-page="projects"] .pv-card{border-radius:26px;box-shadow:0 30px 70px -50px #62CCD7;opacity:1}
+:root[data-theme][data-page="projects"] .pv-card.pop{box-shadow:0 0 0 1px rgba(98,204,215,.25),0 34px 80px -44px #62CCD7,0 26px 70px -50px #F2AA42}
+:root[data-theme][data-page="projects"] .pv-card::before,:root[data-theme][data-page="projects"] .pv-card::after{display:none}
+:root[data-theme][data-page="projects"] .pv-hero .label,:root[data-theme][data-page="projects"] .pv-card h3{color:#F2AA42}
+:root[data-theme][data-page="projects"] .pv-hero .h2,:root[data-theme][data-page="projects"] .v-cta b{color:#f5fafc;text-shadow:none}
+:root[data-theme][data-page="projects"] .pv-hero .lead,:root[data-theme][data-page="projects"] .pv-usp li,:root[data-theme][data-page="projects"] .pv-card p,:root[data-theme][data-page="projects"] .v-cta span{color:#b9ccd4}
+:root[data-theme][data-page="projects"] .pv-hero .ghost{color:#e6f1f5}
+:root[data-theme][data-page="projects"] .pj-frame{border-radius:26px;border:1px solid rgba(98,204,215,.35);background:rgba(98,204,215,.06);box-shadow:0 0 40px -20px #62CCD7}
