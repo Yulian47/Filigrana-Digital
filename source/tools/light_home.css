@@ -166,3 +166,11 @@
 :root[data-theme="light"][data-page="home"] .faq-ico,:root[data-theme="light"] .pv-acc summary::after{border-color:#62CCD7;box-shadow:0 0 16px -2px rgba(98,204,215,.7)}
 :root[data-theme="light"][data-page="home"] .faq-item:hover:not(:has(.faq-q[aria-expanded="true"])),:root[data-theme="light"] .pv-acc details:not([open]):hover{box-shadow:0 0 0 1px rgba(98,204,215,.4),0 26px 56px -26px #62CCD7,0 0 36px -14px #62CCD7}
 @media(max-width:520px){:root[data-page="home"] .faq-item,:root[data-theme="light"] .pv-acc details{padding-left:20px;padding-right:14px}}
+
+/* ===== Selection bar (Pakker): rounded "Fjern", narrower "Fortsett" ===== */
+button.ghost:not(.pk-cta):not(.pl-chg):not(.dis){padding:0 26px;min-height:46px;border-radius:999px;text-decoration:none}
+.selbar-in{align-items:center}
+.selbar-in #sb-clear{flex:0 0 auto}
+.selbar-in .btn{flex:0 1 220px;min-width:0}
+@media(max-width:700px){.selbar-in{justify-content:space-between}.selbar-in #sb-clear{flex:0 0 auto}.selbar-in .btn{flex:0 1 58%}}
+:root[data-theme="light"] .selbar-in #sb-clear{color:#0e222d;border-color:#187C8C;background:rgba(24,124,140,.08)}
