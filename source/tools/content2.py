@@ -310,7 +310,7 @@ OVR.update({
 })
 
 OVR.update({
- 'hLabel': ("Redesign, new websites and rental", "Redesign, nye nettsider og leie"),
+ 'hLabel': ("Websites, redesign and rental for businesses", "Nettside, redesign og leie for bedrifter"),
  'hLead': ("We redesign existing websites, build new ones at a fixed price and rent them out on a monthly plan — with extra services when you need them.",
            "Vi redesigner eksisterende nettsider, bygger nye til fast pris og leier dem ut på månedlig plan – med tilleggstjenester når du trenger dem."),
  'svT': ("What we do.", "Dette gjør vi."),
@@ -717,4 +717,20 @@ OVR.update({
  'pvU2': ("Half at signing, half at launch", "Halvparten ved signering, resten ved lansering"),
  'pvU3': ("30 days of free support after launch", "30 dagers gratis støtte etter lansering"),
  'pvU4': ("Delivery in 2–4 weeks", "Levering på 2–4 uker"),
+})
+
+OVR.update({
+ 'rcL': ("Across Norway", "Over hele Norge"),
+ 'rcT': ("Websites for businesses across Norway.", "Nettside for bedrifter i hele Norge."),
+ 'rcLead': ("We work fully online, so it does not matter where in Norway your business is based. You fill in a brief, approve the plan, the design and the finished site, and we handle the rest, with fixed prices and a reply within one business day.",
+            "Vi jobber helt digitalt, så det spiller ingen rolle hvor i landet bedriften din holder til. Du fyller ut en brief på nett, godkjenner planen, designet og den ferdige siden, og vi tar oss av resten, med faste priser og svar innen én virkedag."),
+ 'rc1': ("Buy a website", "Kjøp nettside"), 'rc1p': ("from 14 900 NOK", "fra 14 900 kr"),
+ 'rc1t': ("Start, Growth or Complete at a fixed price, excluding VAT. Built for search from day one.", "Start, Vekst eller Komplett til fast pris, eksklusive mva. Bygget for søk fra første dag."),
+ 'rc2': ("Redesign", "Redesign"), 'rc2p': ("from 14 900 NOK", "fra 14 900 kr"),
+ 'rc2t': ("A fresh look for your current website without losing your Google rankings.", "Ny drakt på dagens nettside uten å miste plasseringene dine på Google."),
+ 'rc3': ("Rent a website", "Leie nettside"), 'rc3p': ("from 499 NOK/month", "fra 499 kr/mnd"),
+ 'rc3t': ("Free creation, hosting and support in one monthly fee. Minimum 12 months.", "Gratis opprettelse, hosting og støtte i én månedlig avgift. Minimum 12 måneder."),
+ 'rcA': ("See all packages", "Se alle pakker"),
+ 'rcB': ("What does a website cost?", "Hva koster en nettside?"),
+ 'rcC': ("Buy or rent a website?", "Kjøpe eller leie nettside?"),
 })

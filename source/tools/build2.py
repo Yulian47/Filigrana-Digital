@@ -83,7 +83,7 @@ def url(l, pg): return '%s/%s/%s' % (SITE, l, '' if pg == 'home' else FILE[l][pg
 
 META = {
  'no': {
-  'home':     ("Nettside og redesign i Rogaland | Filigrana Digital", "Nettside i Bryne, Rogaland: redesign, nye nettsider til fast pris og nettside i leie fra 499 kr/mnd. Faste priser fra brief til lansering."),
+  'home':     ("Nettside for bedrift til fast pris | Filigrana Digital", "Profesjonell nettside for bedrifter i hele Norge: redesign, ny nettside til fast pris fra 14 900 kr og nettside i leie fra 499 kr/mnd. Alt på nett, fra brief til lansering."),
   'projects': ("Prosjekter – Filigrana Digital", "Utvalgte prosjekter fra Filigrana Digital: nettsider og digitale løsninger bygget med omtanke for detaljer."),
   'packages': ("Nettsidepakker fra 499 kr/mnd | Filigrana Digital", "Kjøp nettside fra 14 900 kr eller lei fra 499 kr i måneden med gratis opprettelse. Faste priser, hosting og støtte. Tilleggstjenester som SEO og ekstra sider."),
   'contact':  ("Kontakt oss – be om tilbud | Filigrana Digital", "Fortell oss om prosjektet ditt. Velg hva du trenger, så svarer vi innen én virkedag."),
@@ -94,7 +94,7 @@ META = {
   'cookies':  ("Cookie-erklæring | Filigrana Digital", "Her ser du hva som lagres i nettleseren din, og hvordan du styrer samtykket ditt."),
  },
  'en': {
-  'home':     ("Websites and redesign in Rogaland | Filigrana Digital", "Websites in Bryne, Rogaland: redesign, new websites at a fixed price and website rental from 499 NOK a month. Fixed prices from brief to launch."),
+  'home':     ("Business websites at a fixed price in Norway | Filigrana Digital", "Professional websites for businesses across Norway: redesign, new websites at a fixed price from 14,900 NOK and website rental from 499 NOK a month. Fully online, from brief to launch."),
   'projects': ("Projects | Filigrana Digital", "Selected projects by Filigrana Digital: websites and digital solutions built with care for every detail."),
   'packages': ("Website packages from 499 NOK/month | Filigrana Digital", "Buy a website from 14,900 NOK or rent from 499 NOK a month with free creation. Fixed prices, hosting and support. Extra services such as SEO and additional pages."),
   'contact':  ("Contact us – request a quote | Filigrana Digital", "Tell us about your project. Choose what you need and we reply within one business day."),
@@ -1017,7 +1017,12 @@ contact = ('<section class="s page-first pv-wrap" id="contact" data-form="drift"
            '<div class="ct-grid"><div class="ct-form">%s</div><div class="ct-side"><article class="pv-card pop"><h3 data-i18n="ckH">%s</h3>%s</article><article class="pv-card"><h3 data-i18n="sdT">%s</h3>%s</article></div></div>'
            '<h2 class="v-lbl ct-faq-h" id="form-faq" data-i18n="cfT">%s</h2><div class="pv-acc">%s</div></div></section>') % (
            D['en']['ctT'], D['en']['ctLead'], _ck_usp, _form, D['en']['ckH'], _ck_st, D['en']['sdT'], _ck_fac, D['en']['cfT'], _ck_faq)
-BODY = {'home': [hero, services, manifesto, approach, faq, cta], 'projects': [projects], 'packages': [pricing], 'contact': [contact]}
+reach = ('<section class="s" id="reach"><div class="wrap"><div class="reveal rc-head"><p class="label" data-i18n="rcL">%s</p><h2 class="h2" data-i18n="rcT">%s</h2><p class="lead wide" data-i18n="rcLead">%s</p></div>'
+  '<ul class="rc-grid reveal">%s</ul><p class="rc-links"><a class="ghost" href="#pricing"><span data-i18n="rcA">%s</span> <span aria-hidden="true">→</span></a> <a href="#a1" data-i18n="rcB">%s</a> <a href="#a3" data-i18n="rcC">%s</a></p></div></section>') % (
+  D['en']['rcL'], D['en']['rcT'], D['en']['rcLead'],
+  ''.join('<li><span class="rc-p" data-i18n="rc%dp">%s</span><h3 data-i18n="rc%d">%s</h3><p data-i18n="rc%dt">%s</p></li>' % (i, D['en']['rc%dp' % i], i, D['en']['rc%d' % i], i, D['en']['rc%dt' % i]) for i in (1, 2, 3)),
+  D['en']['rcA'], D['en']['rcB'], D['en']['rcC'])
+BODY = {'home': [hero, services, reach, manifesto, approach, faq, cta], 'projects': [projects], 'packages': [pricing], 'contact': [contact]}
 for pg in ('privacy', 'terms', 'cookies', 'about', 'case', 'blog', 'a1', 'a2', 'a3', 'projects', 'packages'): BODY[pg] = [None]
 
 def manifesto_static(h, l):
@@ -1039,7 +1044,7 @@ def alts(h, l):
 
 def jsonld(l, page):
     org = {"@type": ["Organization", "ProfessionalService", "LocalBusiness"], "@id": SITE + "/#org", "image": SITE + "/assets/og-image.jpg", "priceRange": "499–34 900 NOK", "identifier": {"@type": "PropertyValue", "propertyID": "Organisasjonsnummer", "value": "938905347"}, "geo": {"@type": "GeoCoordinates", "latitude": 58.7343, "longitude": 5.6517}, "name": "Filigrana Digital", "url": SITE + "/", "logo": SITE + "/assets/logo.png",
-           "description": META[l]['home'][1], "areaServed": [{"@type": "AdministrativeArea", "name": "Rogaland"}, {"@type": "Country", "name": "Norway"}], "address": {"@type": "PostalAddress", "postalCode": "4344", "addressLocality": "Bryne", "addressRegion": "Rogaland", "addressCountry": "NO"}, "email": "post@filigranadigital.no", "sameAs": ["https://www.instagram.com/filigrana_digital/", "https://www.facebook.com/profile.php?id=61596969951692"], "telephone": "+4746369563", "knowsLanguage": ["nb", "en"],
+           "description": META[l]['home'][1], "areaServed": {"@type": "Country", "name": "Norway"}, "address": {"@type": "PostalAddress", "postalCode": "4344", "addressLocality": "Bryne", "addressRegion": "Rogaland", "addressCountry": "NO"}, "email": "post@filigranadigital.no", "sameAs": ["https://www.instagram.com/filigrana_digital/", "https://www.facebook.com/profile.php?id=61596969951692"], "telephone": "+4746369563", "knowsLanguage": ["nb", "en"],
            "telephone": "+4746369563", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "post@filigranadigital.no", "telephone": "+4746369563", "areaServed": "NO", "availableLanguage": ["Norwegian", "English"]}}
     if page == 'about' and REVIEWS:
         org = dict(org, review=[dict({"@type": "Review", "author": {"@type": "Person", "name": r['name']}, "reviewBody": r[l]}, **({"reviewRating": {"@type": "Rating", "ratingValue": r['rating'], "bestRating": 5}} if r.get('rating') else {})) for r in REVIEWS])
@@ -1060,6 +1065,16 @@ def jsonld(l, page):
     if page == 'contact':
         g.append({"@context": "https://schema.org", "@type": "ContactPage", "name": META[l]['contact'][0], "inLanguage": HL[l], "url": url(l, 'contact'), "about": {"@id": SITE + "/#org"}})
         g.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": HL[l], "mainEntity": [{"@type": "Question", "name": D[l]['cq%d' % i], "acceptedAnswer": {"@type": "Answer", "text": D[l]['ca%d' % i]}} for i in (1, 2, 3)]})
+    if page == 'home':
+        _pk = url(l, 'packages'); _svs = []
+        for _i, _anc, _typ, _spec in ((1, 'buy', 'Website development', {"@type": "PriceSpecification", "minPrice": 14900, "priceCurrency": "NOK", "valueAddedTaxIncluded": False}),
+                                      (2, 'redesign', 'Website redesign', {"@type": "PriceSpecification", "minPrice": 14900, "priceCurrency": "NOK", "valueAddedTaxIncluded": False}),
+                                      (3, 'rent', 'Website rental', {"@type": "UnitPriceSpecification", "price": 499, "priceCurrency": "NOK", "unitCode": "MON", "billingDuration": 1, "valueAddedTaxIncluded": False})):
+            _svs.append({"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/#svc-" + _anc, "name": D[l]['rc%d' % _i], "serviceType": _typ, "description": D[l]['rc%dt' % _i],
+                         "provider": {"@id": SITE + "/#org"}, "areaServed": {"@type": "Country", "name": "Norway"}, "inLanguage": HL[l], "url": _pk,
+                         "offers": {"@type": "Offer", "url": _pk, "priceCurrency": "NOK", "priceSpecification": _spec}})
+        g.append({"@context": "https://schema.org", "@type": "OfferCatalog", "@id": SITE + "/#catalog", "name": D[l]['rcT'], "url": _pk, "inLanguage": HL[l], "itemListElement": [{"@id": x["@id"]} for x in _svs]})
+        g.extend(_svs)
     if page == 'packages':
         offers = []
         for nm_k, desc_k, price in (('pn1', 'pd1', 14900), ('pn2', 'pd2', 24900), ('pn3', 'pd3', 34900)):
@@ -1075,7 +1090,7 @@ def jsonld(l, page):
             offers.append({"@type": "Offer", "name": D[l]['spPre'] + ' ' + D[l]['sn%d' % i], "description": D[l]['sd%d' % i], "priceCurrency": "NOK", "url": url(l, 'packages'),
                            "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "NOK", "unitCode": "MON", "billingDuration": 1, "valueAddedTaxIncluded": False}})
         g.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": HL[l], "mainEntity": [{"@type": "Question", "name": D[l]['pf%d' % i], "acceptedAnswer": {"@type": "Answer", "text": D[l]['pa%d' % i]}} for i in range(1, 7)]})
-        g.append({"@context": "https://schema.org", "@type": "Service", "name": META[l]['packages'][0].split(' | ')[0], "provider": {"@id": SITE + "/#org"}, "areaServed": "NO", "inLanguage": HL[l], "offers": offers})
+        g.append({"@context": "https://schema.org", "@type": "Service", "@id": url(l, 'packages') + "#service", "isRelatedTo": [{"@id": SITE + "/#svc-buy"}, {"@id": SITE + "/#svc-redesign"}, {"@id": SITE + "/#svc-rent"}], "url": url(l, 'packages'), "name": META[l]['packages'][0].split(' | ')[0], "provider": {"@id": SITE + "/#org"}, "areaServed": "NO", "inLanguage": HL[l], "offers": offers})
     return ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') for x in g)
 
 import shutil as _sh
@@ -1190,6 +1205,8 @@ for l in LANGS:
             ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HL[x], url(x, pg)) for x in LANGS), SITE))
 sm.append('</urlset>\n'); open(OUT + '/sitemap.xml', 'w', encoding='utf-8').write('\n'.join(sm))
 open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /accept-log/\nDisallow: /fg-data/\n\nSitemap: %s/sitemap.xml\n' % SITE)
+import glob as _g
+for _f in _g.glob('/home/user/scratch/tools/static_assets/*'): shutil.copy(_f, OUT + '/assets/')
 import shutil; shutil.copy('/home/user/scratch/tools/send.php', OUT + '/send.php'); shutil.copy('/home/user/scratch/tools/mail-config.sample.php', OUT + '/mail-config.sample.php')
 _THEME = [x for x in re.findall(r'<script>(.*?)</script>', open(OUT + '/no/index.html', encoding='utf-8').read(), re.S) if 'fg-theme-override' in x][0]
 _FCSS = open('/home/user/scratch/tools/form_css.css', encoding='utf-8').read().replace('@@FONT@@', FONT_NAME)
