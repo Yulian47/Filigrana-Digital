@@ -659,6 +659,7 @@ _e = js.rindex('})();')
 js = js[:_e] + _ck + open('/home/user/scratch/tools/prefetch.js', encoding='utf-8').read() + open('/home/user/scratch/tools/about.js', encoding='utf-8').read() + open('/home/user/scratch/tools/pkhelp.js', encoding='utf-8').read() + open('/home/user/scratch/tools/pjfilter.js', encoding='utf-8').read() + js[_e:]
 js_min = esb(['--minify', '--target=es2018'], js)
 js_name = hashed('app', 'js', js_min); open(OUT + '/assets/' + js_name, 'w', encoding='utf-8').write(js_min)
+_aiw = esb(['--minify', '--target=es2018'], open('/home/user/scratch/tools/ai_widget.js', encoding='utf-8').read()); ai_name = hashed('ai', 'js', _aiw); open(OUT + '/assets/' + ai_name, 'w', encoding='utf-8').write(_aiw)
 css_name = hashed('style', 'css', css_min); open(OUT + '/assets/' + css_name, 'w', encoding='utf-8').write(css_min)
 
 # ───────── локалізація HTML ─────────
@@ -1153,6 +1154,7 @@ def build_page(l, page):
 
 
 <script src="../assets/{js_name}" defer></script>
+<script src="../assets/{ai_name}" defer></script>
 </body>
 </html>
 '''
@@ -1204,7 +1206,7 @@ for l in LANGS:
             url(l, pg), TODAY, 'monthly', '1.0' if pg == 'home' else ('0.3' if pg in ('privacy', 'terms', 'cookies') else ('0.7' if pg in ('about', 'case', 'blog', 'a1', 'a2', 'a3') else '0.8')),
             ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HL[x], url(x, pg)) for x in LANGS), SITE))
 sm.append('</urlset>\n'); open(OUT + '/sitemap.xml', 'w', encoding='utf-8').write('\n'.join(sm))
-open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /accept-log/\nDisallow: /fg-data/\n\nSitemap: %s/sitemap.xml\n' % SITE)
+open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /ai.php\nDisallow: /accept-log/\nDisallow: /fg-data/\n\nSitemap: %s/sitemap.xml\n' % SITE)
 import glob as _g
 for _f in _g.glob('/home/user/scratch/tools/static_assets/*'): shutil.copy(_f, OUT + '/assets/')
 import shutil; shutil.copy('/home/user/scratch/tools/send.php', OUT + '/send.php'); shutil.copy('/home/user/scratch/tools/mail-config.sample.php', OUT + '/mail-config.sample.php')
@@ -1222,6 +1224,30 @@ for _l, _nm, _ti in (('no', 'vilkar', 'Vilkår for Filigrana Digital'), ('en', '
         _txt = _tm(_l, None) if _v == TERMS_VER else open('/home/user/scratch/terms-archive/%s-%s.html' % (_v, _l), encoding='utf-8').read()
         open('/home/user/scratch/pdf/%s-%s.html' % (_nm, _v), 'w', encoding='utf-8').write('<!doctype html><html lang="%s"><meta charset="utf-8"><title>%s</title><style>body{font:11pt/1.5 Inter,Arial,sans-serif;color:#111;margin:0}h1{font-size:20pt;margin:0 0 4px}.m{color:#555;font-size:9.5pt;margin:0 0 16pt}h2{font-size:12.5pt;margin:16pt 0 4pt}p{margin:0 0 6pt}</style><h1>%s</h1><p class="m">%s %s · Filigrana Digital · Org.nr. 938 905 347 · Bryne · post@filigranadigital.no</p>%s' % (_l, _ti, _ti, {'no': 'Versjon', 'en': 'Version'}[_l], _v, _txt))
 
+
+# ── KI-assistent: kunnskapsbase fra de ferdige sidene + serverfiler
+import json as _json, html as _html, glob as _glob2
+def _kb_text(h):
+    m = re.search(r'<main[^>]*>(.*?)</main>', h, re.S); h = m.group(1) if m else ''
+    h = re.sub(r'<(script|style|svg|noscript)\b.*?</\1>', ' ', h, flags=re.S)
+    h = re.sub(r'<(button|select|option|form|textarea|input|canvas|nav)\b.*?(</\1>|/>)', ' ', h, flags=re.S)
+    h = re.sub(r'</(p|h[1-6]|li|div|section|dt|dd|tr|summary|details|article)>|<br\s*/?>', '\n', h)
+    h = _html.unescape(re.sub(r'<[^>]+>', ' ', h))
+    return '\n'.join(x for x in (re.sub(r'[ \t\u00a0]+', ' ', ln).strip() for ln in h.split('\n')) if x)
+_KBSKIP = {'cookies', 'privacy'}
+_KB = {}
+for _l in ('no', 'en'):
+    _KB[_l] = []
+    for _pg, _fn in FILE[_l].items():
+        if _pg in _KBSKIP or not os.path.isfile('%s/%s/%s' % (OUT, _l, _fn if _pg != 'home' else 'index.html')): continue
+        _h = open('%s/%s/%s' % (OUT, _l, _fn if _pg != 'home' else 'index.html'), encoding='utf-8').read()
+        _t = re.search(r'<title>([^<]*)</title>', _h); _tx = _kb_text(_h)
+        if len(_tx) < 80: continue
+        _KB[_l].append({'title': _html.unescape(_t.group(1)) if _t else _pg, 'url': '/%s/%s' % (_l, '' if _pg == 'home' else _fn), 'text': _tx[:9000]})
+    _KB[_l].append({'title': 'Contact and brief', 'url': '/brief.html?l=' + _l, 'text': 'Brief form (online project questionnaire, about 10 minutes): /brief.html?l=%s. Email: post@filigranadigital.no. Phone: +47 46 36 95 63. Company: Filigrana Digital, org.nr. 938 905 347, 4344 Bryne, Norway. We work online with customers across Norway. We reply within one business day.' % _l})
+open(OUT + '/ai-kb.json', 'w', encoding='utf-8').write(_json.dumps(_KB, ensure_ascii=False, separators=(',', ':')))
+print('KB chars', {k: sum(len(d['text']) for d in v) for k, v in _KB.items()})
+shutil.copy('/home/user/scratch/tools/ai.php', OUT + '/ai.php'); shutil.copy('/home/user/scratch/tools/ai-config.sample.php', OUT + '/ai-config.sample.php')
 HTACCESS = r"""# Filigrana Digital — Apache-konfigurasjon (Simply.com). Last opp i rotmappen sammen med resten av siten.
 Options -Indexes
 DirectoryIndex index.html
@@ -1244,7 +1270,7 @@ RewriteRule ^$ /no/ [R=302,L]
 </IfModule>
 
 # Skjul interne filer
-<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|.*\.jsonl)$">
+<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|ai-config(\.sample)?\.php|ai-kb\.json|.*\.jsonl)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "^\.">
@@ -1258,7 +1284,7 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 Header always set Strict-Transport-Security "max-age=31536000"
 # brief og aksept skal ikke indekseres
-<FilesMatch "^(brief|aksept|send)\.(html|php)$">
+<FilesMatch "^(brief|aksept|send|ai)\.(html|php)$">
   Header set X-Robots-Tag "noindex, nofollow"
 </FilesMatch>
 # Filer med hash i navnet kan caches i ett år

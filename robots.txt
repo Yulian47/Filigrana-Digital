@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /send.php
+Disallow: /ai.php
 Disallow: /accept-log/
 Disallow: /fg-data/
 

@@ -20,7 +20,7 @@ RewriteRule ^$ /no/ [R=302,L]
 </IfModule>
 
 # Skjul interne filer
-<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|.*\.jsonl)$">
+<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|ai-config(\.sample)?\.php|ai-kb\.json|.*\.jsonl)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "^\.">
@@ -34,7 +34,7 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 Header always set Strict-Transport-Security "max-age=31536000"
 # brief og aksept skal ikke indekseres
-<FilesMatch "^(brief|aksept|send)\.(html|php)$">
+<FilesMatch "^(brief|aksept|send|ai)\.(html|php)$">
   Header set X-Robots-Tag "noindex, nofollow"
 </FilesMatch>
 # Filer med hash i navnet kan caches i ett år
