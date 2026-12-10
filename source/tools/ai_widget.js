@@ -9,7 +9,7 @@
     err: 'Beklager, assistenten svarer ikke akkurat nå. Skriv til oss på', off: 'Assistenten er midlertidig utilgjengelig. Kontakt oss på',
     rate: 'Du sender litt for raskt. Vent noen sekunder og prøv igjen.', cap: 'Assistenten har nådd dagens grense. Kontakt oss på',
     chips: ['Hva koster en nettside?', 'Hvor lang tid tar det?', 'Kan jeg leie en nettside?', 'Hvordan kommer vi i gang?'],
-    contact: 'kontakt.html', brief: 'Fyll ut brief', briefUrl: '../brief.html?l=no', clear: 'Ny samtale'
+    hint: ['Hei! 👋 Lurer du på noe?', 'Pris, tid eller leie? Spør meg – jeg svarer på sekunder.'], contact: 'kontakt.html', brief: 'Fyll ut brief', briefUrl: '../brief.html?l=no', clear: 'Ny samtale'
   } : {
     open: 'Ask the AI assistant', title: 'Filigrana assistant', sub: 'AI assistant · may make mistakes',
     hello: 'Hi! I am an AI assistant. Ask me about prices, packages, website rental, SEO or how we work.',
@@ -17,7 +17,7 @@
     err: 'Sorry, the assistant is not responding right now. Email us at', off: 'The assistant is temporarily unavailable. Contact us at',
     rate: 'You are sending a bit too fast. Wait a few seconds and try again.', cap: 'The assistant has reached today\'s limit. Contact us at',
     chips: ['What does a website cost?', 'How long does it take?', 'Can I rent a website?', 'How do we get started?'],
-    contact: 'contact.html', brief: 'Fill in the brief', briefUrl: '../brief.html?l=en', clear: 'New chat'
+    hint: ['Hi! 👋 Wondering about something?', 'Price, timing or rental? Ask me – I answer in seconds.'], contact: 'contact.html', brief: 'Fill in the brief', briefUrl: '../brief.html?l=en', clear: 'New chat'
   };
   var MAIL = 'post@filigranadigital.no', KEY = 'fg-ai', msgs = [], busy = false;
   try { var s = JSON.parse(sessionStorage.getItem(KEY) || '[]'); if (Array.isArray(s)) msgs = s.slice(-12); } catch (e) {}
@@ -53,6 +53,7 @@
   + '.fgai-n{padding:2px 16px 12px;font-size:11.5px;line-height:1.4;color:#7d939e}.fgai-n button{background:none;border:0;color:#62CCD7;text-decoration:underline;cursor:pointer;font:inherit;padding:0 0 0 6px}'
   + '@media(max-width:520px){.fgai{right:8px;left:8px;width:auto;bottom:80px;border-radius:22px}.fgai-btn{right:12px;bottom:12px}}@media(max-width:900px){body:has(.ck) .fgai-btn{display:none}}@media(prefers-reduced-motion:reduce){.fgai-btn,.fgai-dots i{animation:none;transition:none}}';
   css += '.fgai-btn{width:96px;height:96px;right:6px;bottom:6px;padding:0;border:0;background:none;box-shadow:none;border-radius:50%}.fgai-btn:hover{transform:scale(1.06)}.fgai-btn canvas{width:96px;height:96px;display:block;pointer-events:none}.fgai{bottom:96px}@media(max-width:520px){.fgai-btn{right:2px;bottom:2px}.fgai{bottom:92px}}';
+  css += '.fgai-tip{position:fixed;right:96px;bottom:34px;z-index:90;max-width:min(260px,calc(100vw - 130px));padding:11px 30px 11px 14px;border-radius:16px 16px 4px 16px;color:#f5fafc;font:500 14px/1.4 Inter,system-ui,sans-serif;background:radial-gradient(70% 90% at 100% 0%,rgba(98,204,215,.28),transparent 70%) padding-box,linear-gradient(160deg,#0f2a33,#08161c) padding-box,linear-gradient(135deg,rgba(98,204,215,.7),rgba(242,170,66,.5)) border-box;border:1px solid transparent;box-shadow:0 14px 36px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(6px) scale(.97);transition:opacity .35s,transform .35s;pointer-events:none;cursor:pointer}.fgai-tip.on{opacity:1;transform:none;pointer-events:auto}.fgai-tip button{position:absolute;top:4px;right:6px;border:0;background:none;color:#93a8b3;font-size:14px;cursor:pointer;padding:4px;line-height:1}.fgai-tip button:hover{color:#62CCD7}@media(max-width:900px){body:has(.ck) .fgai-tip{display:none}}@media(prefers-reduced-motion:reduce){.fgai-tip{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fgai-btn'; btn.setAttribute('aria-label', L.open); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'fgai');
   btn.innerHTML = '<canvas width="192" height="192" aria-hidden="true"></canvas>';
@@ -135,8 +136,23 @@
   }
   function open(o) {
     box.classList.toggle('on', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false');
-    pulse = 1; if (RM) orbFrame(.016); if (o) { render(); push('ai_open'); setTimeout(function () { inp.focus(); }, 30); } else btn.focus();
+    pulse = 1; if (o) tipHide(true); if (RM) orbFrame(.016); if (o) { render(); push('ai_open'); setTimeout(function () { inp.focus(); }, 30); } else btn.focus();
   }
+
+  /* ── liten hilsen ved siden av kulen (vises en gang per økt) ── */
+  var tip = document.createElement('div'); tip.className = 'fgai-tip'; tip.setAttribute('role', 'status');
+  tip.innerHTML = '<span></span><button type="button" aria-label="' + L.close + '">✕</button>'; document.body.appendChild(tip);
+  var tipT = [], TK = 'fg-ai-tip';
+  function tipHide(remember) { tip.classList.remove('on'); tipT.forEach(clearTimeout); tipT = []; if (remember) { try { sessionStorage.setItem(TK, '1'); } catch (e) {} } }
+  function tipShow(i) { tip.firstChild.textContent = L.hint[i]; tip.classList.add('on'); }
+  try { if (!sessionStorage.getItem(TK) && !msgs.length) {
+    tipT.push(setTimeout(function () { tipShow(0); }, 3500));
+    tipT.push(setTimeout(function () { tip.classList.remove('on'); }, 11000));
+    tipT.push(setTimeout(function () { tipShow(1); }, 12500));
+    tipT.push(setTimeout(function () { tipHide(true); }, 22000));
+  } } catch (e) {}
+  tip.querySelector('button').onclick = function (e) { e.stopPropagation(); tipHide(true); };
+  tip.onclick = function () { tipHide(true); open(true); };
   btn.onclick = function () { open(!box.classList.contains('on')); };
   box.querySelector('.fgai-x').onclick = function () { open(false); };
   box.querySelector('.fgai-new').onclick = function () { msgs = []; save(); render(); };
