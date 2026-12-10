@@ -141,6 +141,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['cron'])) {
   if ($k === '' || str_starts_with($k, 'BYTT_') || !hash_equals($k, (string)$_GET['cron'])) out(403, false);
   out(200, true, ['sent' => run_reminders()]);
 }
+if (isset($_GET['diag'])) { // SMTP-test uten å sende e-post (krever cron_key). Viser aldri passordet.
+  $cfg = mail_cfg(); $k = (string)(($cfg['cron_key'] ?? '')); if ($k === '' || !hash_equals($k, (string)$_GET['diag'])) out(403, false);
+  $cfg2 = null; foreach (['mail-config.php', 'mail-config.sample.php'] as $f) if (is_file(__DIR__ . '/' . $f)) $cfg2 = $f;
+  $r = ['config_file' => $cfg2, 'host' => $cfg['host'] ?? null, 'user' => $cfg['user'] ?? null, 'pass_length' => strlen((string)($cfg['pass'] ?? ''))];
+  $fp = @stream_socket_client('tcp://' . ($cfg['host'] ?? 'websmtp.simply.com') . ':' . (int)($cfg['port'] ?? 587), $en, $es, 10);
+  if (!$fp) out(200, false, $r + ['step' => 'connect', 'error' => $es]);
+  stream_set_timeout($fp, 10); $ok = str_starts_with(smtp_read($fp), '220'); $r['step'] = 'banner';
+  if ($ok && smtp_cmd($fp, 'EHLO filigranadigital.no', '250')) { $r['step'] = 'ehlo'; if (smtp_cmd($fp, 'STARTTLS', '220')) { $r['step'] = 'starttls'; if (@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT) && smtp_cmd($fp, 'EHLO filigranadigital.no', '250')) { $r['step'] = 'tls'; $a = smtp_cmd($fp, 'AUTH LOGIN', '334') && smtp_cmd($fp, base64_encode($cfg['user']), '334') && smtp_cmd($fp, base64_encode($cfg['pass']), '235'); $r['step'] = $a ? 'auth_ok' : 'auth_failed'; } } }
+  $r['last'] = preg_replace('/[A-Za-z0-9+\/=]{20,}/', '[x]', (string)($GLOBALS['SMTP_LAST'] ?? '')); @fclose($fp);
+  out(200, ($r['step'] ?? '') === 'auth_ok', $r);
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, false);
 $o = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
 if ($o !== null && $o !== false && !in_array($o, HOSTS, true)) out(403, false);
