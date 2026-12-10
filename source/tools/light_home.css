@@ -305,3 +305,5 @@ box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42}
 #reach .rc-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:clamp(26px,3.5vw,40px) 0 0}
 #reach .rc-links a:not(.ghost){color:#62CCD7;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){#reach .rc-grid{grid-template-columns:1fr}}
+
+:root[data-page="home"] .svc-a:hover h3{transform:none}
