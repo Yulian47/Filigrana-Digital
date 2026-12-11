@@ -138,3 +138,4 @@ table.cmp { width: 100%; min-width: 560px; border-collapse: collapse; font-size:
 .pv-acc summary:focus-visible{outline:2px solid var(--spark);outline-offset:4px;border-radius:14px}
 .pv-acc .in{padding:0 0 24px calc(30px + clamp(14px,2vw,22px));max-width:68ch}
 @media(max-width:520px){.pv-acc summary::before{width:22px;font-size:12px}.pv-acc .in{padding-left:36px}.pv-acc summary::after{width:34px;height:34px}}
+#pricing[data-pay=m] .pv-full,#pricing:not([data-pay=m]) .pv-mon{display:none!important}

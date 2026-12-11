@@ -873,3 +873,7 @@ OVR_LATE.update({
  'pTime': ("Delivery in 2–4 weeks after you approve the demo", "Leveranse på 2–4 uker etter godkjent demo"),
  'pvU4': ("Delivery in 2–4 weeks after the demo", "Levering på 2–4 uker etter demoen"),
 })
+OVR_LATE.update({
+ 'mdFull': ("Pay in full", "Betal samlet"), 'mdMon': ("12 monthly payments", "12 månedlige betalinger"),
+ 'pvTot': ("Total", "Totalt"), 'pvTot2': ("no interest, no fees", "uten renter og gebyrer"),
+})
