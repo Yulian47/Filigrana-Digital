@@ -1,7 +1,7 @@
   /* ── Вибір клієнта: пакет + підтримка + додаткові послуги. Зберігається між сторінками (localStorage) ── */
   var SELKEY = 'fg-sel', MAINS = ['redesign', 'redesignplus', 'start', 'growth', 'complete', 'shop', 'rstarter', 'rbusiness', 'rpremium'], SUPS = ['basic', 'standard', 'premium'], EXTS = ['xa1', 'xa2', 'xa3', 'xa4', 'xa5', 'xa6', 'xa7'];
   var TS = I18N[lang] || I18N.en, PK = TS.pk;
-  var isRent = function (id) { return /^r(starter|business|premium)$/.test(id); };
+  var isRent = function (id) { return false; };
   var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (lang === 'no' ? ' kr' : ' NOK'); };
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   function selGet() {
@@ -96,7 +96,7 @@
       var cb = $('pl-clr'); if (cb) cb.addEventListener('click', function () { sel = { pkg: '', sup: '', ext: [] }; selSave(sel); renderPlan(); });
     }
     renderPlan();
-    (function () { var m = sel.pkg ? (sel.pkg === 'redesign' ? 'redesign' : (isRent(sel.pkg) ? 'rent' : 'new')) : ''; var c = m && $('rf-n-' + m); if (c) c.checked = true; })();
+    (function () { var m = sel.pkg ? (sel.pkg === 'redesign' ? 'redesign' : 'new') : ''; var c = m && $('rf-n-' + m); if (c) c.checked = true; })();
 
     desc.addEventListener('input', function () { count.textContent = desc.value.length + ' / 600'; });
     function setErr(id, key, input) { var el = $(id); el.textContent = key ? tr(key) : ''; if (input) { if (key) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); } }

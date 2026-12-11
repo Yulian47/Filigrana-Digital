@@ -4,20 +4,20 @@
   var NB = (document.documentElement.lang || 'nb').slice(0, 2) !== 'en';
   var L = NB ? {
     open: 'Spør KI-assistenten', title: 'Filigrana-assistent', sub: 'KI-assistent · kan gjøre feil',
-    hello: 'Hei! Jeg er en KI-assistent. Spør meg om priser, pakker, leie av nettside, SEO eller hvordan vi jobber.',
+    hello: 'Hei! Jeg er en KI-assistent. Spør meg om priser, pakker, betaling i 12 deler, SEO eller hvordan vi jobber.',
     ph: 'Skriv spørsmålet ditt …', send: 'Send', close: 'Lukk', note: 'Ikke skriv personopplysninger eller passord her. Svar er veiledende; bindende info står i tilbud og vilkår.',
     err: 'Beklager, assistenten svarer ikke akkurat nå. Skriv til oss på', off: 'Assistenten er midlertidig utilgjengelig. Kontakt oss på',
     rate: 'Du sender litt for raskt. Vent noen sekunder og prøv igjen.', cap: 'Assistenten har nådd dagens grense. Kontakt oss på',
-    chips: ['Hva koster en nettside?', 'Hvor lang tid tar det?', 'Kan jeg leie en nettside?', 'Hvordan kommer vi i gang?'],
-    hint: ['Hei! 👋 Lurer du på noe?', 'Pris, tid eller leie? Spør meg – jeg svarer på sekunder.'], contact: 'kontakt.html', brief: 'Fyll ut brief', briefUrl: '../brief.html?l=no', clear: 'Ny samtale'
+    chips: ['Hva koster en nettside?', 'Hvor lang tid tar det?', 'Kan jeg betale i 12 deler?', 'Hvordan kommer vi i gang?'],
+    hint: ['Hei! 👋 Lurer du på noe?', 'Pris, tid eller 12 deler? Spør meg – jeg svarer på sekunder.'], contact: 'kontakt.html', brief: 'Fyll ut brief', briefUrl: '../brief.html?l=no', clear: 'Ny samtale'
   } : {
     open: 'Ask the AI assistant', title: 'Filigrana assistant', sub: 'AI assistant · may make mistakes',
-    hello: 'Hi! I am an AI assistant. Ask me about prices, packages, website rental, SEO or how we work.',
+    hello: 'Hi! I am an AI assistant. Ask me about prices, packages, paying in 12 instalments, SEO or how we work.',
     ph: 'Type your question …', send: 'Send', close: 'Close', note: 'Please do not enter personal data or passwords here. Answers are guidance; binding terms are in the offer and terms.',
     err: 'Sorry, the assistant is not responding right now. Email us at', off: 'The assistant is temporarily unavailable. Contact us at',
     rate: 'You are sending a bit too fast. Wait a few seconds and try again.', cap: 'The assistant has reached today\'s limit. Contact us at',
-    chips: ['What does a website cost?', 'How long does it take?', 'Can I rent a website?', 'How do we get started?'],
-    hint: ['Hi! 👋 Wondering about something?', 'Price, timing or rental? Ask me – I answer in seconds.'], contact: 'contact.html', brief: 'Fill in the brief', briefUrl: '../brief.html?l=en', clear: 'New chat'
+    chips: ['What does a website cost?', 'How long does it take?', 'Can I pay in 12 instalments?', 'How do we get started?'],
+    hint: ['Hi! 👋 Wondering about something?', 'Price, timing or instalments? Ask me – I answer in seconds.'], contact: 'contact.html', brief: 'Fill in the brief', briefUrl: '../brief.html?l=en', clear: 'New chat'
   };
   var MAIL = 'post@filigranadigital.no', KEY = 'fg-ai', msgs = [], busy = false;
   try { var s = JSON.parse(sessionStorage.getItem(KEY) || '[]'); if (Array.isArray(s)) msgs = s.slice(-12); } catch (e) {}

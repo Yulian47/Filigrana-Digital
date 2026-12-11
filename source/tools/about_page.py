@@ -9,9 +9,9 @@ _ICO = {
 ABOUT = {
  'no': {
   'label': 'Om Filigrana Digital', 'h1a': 'Nettsider med ', 'h1b': 'presisjon', 'h1c': ', bygget i Bryne.',
-  'lead': 'Filigrana Digital er et norsk IT-selskap i Bryne. Vi redesigner nettsider, bygger nye til fast pris og leier ut nettsider på månedlig plan – slik at du kan konsentrere deg om bedriften, mens vi tar oss av resten.',
+  'lead': 'Filigrana Digital er et norsk IT-selskap i Bryne. Vi redesigner nettsider, bygger nye til fast pris, som du kan betale samlet eller i 12 like månedlige betalinger – slik at du kan konsentrere deg om bedriften, mens vi tar oss av resten.',
   'chips': ['Bryne, Rogaland', 'Org.nr. 938 905 347', 'Norsk og engelsk'], 'cta1': 'Diskuter prosjektet', 'cta2': 'Se pakker',
-  'stats': [('2–4', '', 'uker fra brief til lansering'), ('499', 'kr', 'i måneden for en nettside i leie'), ('0', 'kr', 'i opprettelse ved leie (Starter binder 24 mnd)'), ('30', '', 'dager gratis støtte etter lansering')],
+  'stats': [('2–4', '', 'uker fra brief til lansering'), ('12', '', 'like månedlige betalinger, uten renter'), ('0', 'kr', 'i gebyrer for delbetaling'), ('30', '', 'dager gratis støtte etter lansering')],
   'prL': 'Våre prinsipper', 'prT': 'Slik jobber vi.',
   'pr': [('tag', 'Faste priser', 'Du ser prisen før vi starter, og den vises uten mva. på hver pakke. Ingen timepriser, ingen overraskelser.'),
          ('route', 'En tydelig prosess', 'Brief på nett, SEO-plan, design og lansering, med et godkjenningspunkt på hvert steg, så du alltid vet hva som skjer.'),
@@ -26,9 +26,9 @@ ABOUT = {
   'det': [('Sted', '4344 Bryne, Rogaland'), ('E-post', 'post@filigranadigital.no'), ('Telefon', '+47 46 36 95 63'), ('Org.nr.', '938 905 347')], 'ctB': 'Send en forespørsel'},
  'en': {
   'label': 'About Filigrana Digital', 'h1a': 'Websites with ', 'h1b': 'precision', 'h1c': ', built in Bryne.',
-  'lead': 'Filigrana Digital is a Norwegian IT company in Bryne. We redesign websites, build new ones at a fixed price and rent out websites on a monthly plan, so you can focus on your business while we take care of the rest.',
+  'lead': 'Filigrana Digital is a Norwegian IT company in Bryne. We redesign websites, build new ones at a fixed price, which you can pay in full or in 12 equal monthly payments, so you can focus on your business while we take care of the rest.',
   'chips': ['Bryne, Rogaland', 'Org. no. 938 905 347', 'Norwegian and English'], 'cta1': 'Discuss your project', 'cta2': 'See packages',
-  'stats': [('2–4', '', 'weeks from brief to launch'), ('499', 'NOK', 'a month for a rented website'), ('0', 'NOK', 'creation fee when renting (Starter commits 24 months)'), ('30', '', 'days of free support after launch')],
+  'stats': [('2–4', '', 'weeks from brief to launch'), ('12', '', 'equal monthly payments, no interest'), ('0', 'NOK', 'in fees for paying in instalments'), ('30', '', 'days of free support after launch')],
   'prL': 'Our principles', 'prT': 'How we work.',
   'pr': [('tag', 'Fixed prices', 'You see the price before we start, and it is shown excluding VAT on every package. No hourly rates, no surprises.'),
          ('route', 'A clear process', 'Online brief, SEO plan, design and launch, with an approval point at every step, so you always know what is happening.'),

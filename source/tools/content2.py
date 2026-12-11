@@ -742,3 +742,134 @@ _para_after(LEGAL['no']['privacy'], 'Hva vi behandler', 'Påminnelse', "KI-assis
 _para_after(LEGAL['en']['privacy'], 'What we process', 'Reminder', "AI assistant (chat). If you use the chat on the website, the questions you type, together with the latest messages in the conversation, are sent through our server to Anthropic, PBC (USA), which provides the language model (Claude) that writes the answer. We do not store the content of the conversation on our server. To prevent abuse and control costs we briefly store (for at most one hour) a hashed value of your IP address with the number of requests, and an anonymous daily count. The conversation is stored only in your own browser (sessionStorage) and disappears when you close the tab or press \"New chat\". You should not enter personal data in the chat. Legal basis: Article 6(1)(f) (answering questions about our services). Transfers to the USA take place on the basis of the EU Standard Contractual Clauses or an equivalent transfer mechanism. The assistant is an AI and can make mistakes; binding information is in the offer and terms.")
 _para_after(LEGAL['no']['cookies'], 'Hva vi bruker', 'fg-brief-draft', "fg-ai — samtalen med KI-assistenten, lagret i nettleserens sessionStorage mens fanen er åpen, slik at samtalen består når du bytter side. Sendes ikke til oss og slettes når du lukker fanen eller trykker «Ny samtale».")
 _para_after(LEGAL['en']['cookies'], 'What we use', 'fg-brief-draft', "fg-ai — your conversation with the AI assistant, kept in the browser's sessionStorage while the tab is open so the conversation continues when you change page. It is not sent to us for storage and is deleted when you close the tab or press \"New chat\".")
+
+# ═════════ Delbetaling (desember 2026): leie fases ut; kjøp samlet eller i 12 like månedlige betalinger, rentefritt ═════════
+# Månedlig beløp (eks. mva.): Start 14 900 → 1 242, Vekst 24 900 → 2 075, Komplett 34 900 → 2 908.
+OVR_LATE = {
+ 'hLabel': ("Websites, redesign and instalment plans for businesses", "Nettside, redesign og delbetaling for bedrifter"),
+ 'hLead': ("We redesign existing websites and build new ones at a fixed price. Pay in full or in 12 equal monthly payments, with no interest.",
+           "Vi redesigner eksisterende nettsider og bygger nye til fast pris. Betal samlet eller i 12 like månedlige betalinger, uten renter."),
+ 'svLead': ("Four ways to get a website that works for your business — from a fresh look to a complete site you can pay for in 12 parts.",
+            "Fire måter å få en nettside som fungerer for bedriften din – fra ny drakt til en komplett nettside du kan betale i 12 deler."),
+ 'sv3': ("Pay in 12 instalments", "Betal i 12 deler"),
+ 'sv3p': ("Any package split into 12 equal monthly payments. No interest, no fees. You see a free demo of your front page first.",
+          "Alle pakker kan deles i 12 like månedlige betalinger. Uten renter og gebyrer. Du ser først en gratis demo av forsiden din."),
+ 'hPrice': ("Website from 14 900 NOK, or 12 payments from 1 242 NOK/month", "Nettside fra 14 900 kr, eller 12 betalinger fra 1 242 kr/mnd"),
+ 'pvU2': ("Free demo first, then pay in full or in 12 parts", "Gratis demo først, så betal samlet eller i 12 deler"),
+ 'pkLead': ("Choose a package and add a support plan if you like. Pay in full or in 12 equal monthly payments, with no interest. All prices exclude VAT.",
+            "Velg en pakke og legg til driftspakke om du vil. Betal samlet eller i 12 like månedlige betalinger, uten renter. Alle priser er eksklusive mva."),
+ 'pkNote': ("All prices exclude VAT. You see a free demo of your front page first. Pay in full (50 % when you approve the demo, 50 % at launch) or in 12 equal monthly payments, with no interest and no fees. Ad budget is paid directly to Meta.",
+            "Alle priser er eksklusive mva. Du ser først en gratis demo av forsiden din. Betal samlet (50 % når du godkjenner demoen, 50 % ved lansering) eller i 12 like månedlige betalinger, uten renter og gebyrer. Annonsebudsjett betales direkte til Meta."),
+ 'bnLead': ("Choose a package at a fixed price. First you get a free demo of your front page, then you pay in full or in 12 equal monthly payments.",
+            "Velg en pakke til fast pris. Først får du en gratis demo av forsiden din, så betaler du samlet eller i 12 like månedlige betalinger."),
+ 'pInst1': ("or 12 × 1 242 NOK/month, no interest", "eller 12 × 1 242 kr/mnd, rentefritt"),
+ 'pInst2': ("or 12 × 2 075 NOK/month, no interest", "eller 12 × 2 075 kr/mnd, rentefritt"),
+ 'pInst3': ("or 12 × 2 908 NOK/month, no interest", "eller 12 × 2 908 kr/mnd, rentefritt"),
+ 'spLead': ("For websites you own. Choose how much time we spend keeping your site secure, fast and improving.", "For nettsider du eier. Velg hvor mye tid vi bruker på å holde siden trygg, rask og i utvikling."),
+ 'pfL': ("Questions about payment", "Spørsmål om betaling"), 'pfT': ("Pay in full or in 12 parts — common questions.", "Betale samlet eller i 12 deler – vanlige spørsmål."),
+ 'pf1': ("Can I pay in instalments?", "Kan jeg betale i deler?"),
+ 'pa1': ("Yes. You can pay the full price, or split it into 12 equal monthly payments with no interest and no fees. Start is 14 900 NOK or 12 × 1 242 NOK, Growth 24 900 NOK or 12 × 2 075 NOK, and Complete 34 900 NOK or 12 × 2 908 NOK, all excluding VAT.",
+         "Ja. Du kan betale hele prisen samlet, eller dele den i 12 like månedlige betalinger uten renter og gebyrer. Start koster 14 900 kr eller 12 × 1 242 kr, Vekst 24 900 kr eller 12 × 2 075 kr og Komplett 34 900 kr eller 12 × 2 908 kr, alle eksklusive mva."),
+ 'pf2': ("How does it work, step by step?", "Hvordan fungerer det, steg for steg?"),
+ 'pa2': ("You fill in a brief and get a free demo of your front page within 3 days. If you like it, you accept the offer and pay: 50 % if you pay in full, or the first of the 12 payments if you split. Then we build the rest of the site. If the demo is not for you, you owe nothing.",
+         "Du fyller ut en brief og får en gratis demo av forsiden din innen 3 dager. Liker du den, aksepterer du tilbudet og betaler: 50 % hvis du betaler samlet, eller den første av 12 betalinger hvis du deler opp. Deretter bygger vi resten av nettsiden. Er ikke demoen noe for deg, skylder du ingenting."),
+ 'pf3': ("Who owns the website, and when?", "Hvem eier nettsiden, og når?"),
+ 'pa3': ("If you pay in full, the website is yours when it is paid. If you split the price, you use the website from launch, and ownership of the code, design and content passes to you with the 12th payment. The domain is registered in your name from day one.",
+         "Betaler du samlet, eier du nettsiden når den er betalt. Deler du opp prisen, bruker du nettsiden fra lansering, og eierskapet til kode, design og innhold går over til deg med den 12. betalingen. Domenet registreres i ditt navn fra dag én."),
+ 'pf4': ("Is a domain included?", "Er domene inkludert?"),
+ 'pa4': ("If you do not already have one, we register a .no or .com domain in your name and pay the first year. From the second year the domain owner pays the registrar's fee directly.",
+         "Hvis du ikke har et fra før, registrerer vi et .no- eller .com-domene i ditt navn og betaler det første året. Fra og med andre året betaler domeneeieren avgiften direkte til registraren."),
+ 'pf5': ("Can I add a support plan?", "Kan jeg legge til en driftspakke?"),
+ 'pa5': ("Yes. After 30 days of free support you can choose Secure 490, Active 1 490 or Pro 3 490 NOK a month, with no binding. If you pay a support plan 12 months in advance, you get 10 % off the monthly price.",
+         "Ja. Etter 30 dagers gratis støtte kan du velge Trygg 490, Aktiv 1 490 eller Proff 3 490 kr i måneden, uten binding. Betaler du en driftspakke 12 måneder på forhånd, får du 10 % rabatt på månedsprisen."),
+ 'pa6': ("Domain fees from the second year, licences for Shopify and plugins, photos you do not own, translations, and ad budget. Work beyond the package is billed at 950 NOK an hour. See the list on this page.",
+         "Domeneavgift fra andre året, lisenser for Shopify og plugins, bilder du ikke eier, oversettelser og annonsebudsjett. Arbeid utover pakken faktureres med 950 kr i timen. Se listen på denne siden."),
+ 'ctN3': ("Pay in instalments", "Betale i deler"),
+ 'rc3': ("Pay in 12 parts", "Betal i 12 deler"), 'rc3p': ("from 1 242 NOK/month", "fra 1 242 kr/mnd"),
+ 'rc3t': ("Any package split into 12 equal monthly payments. No interest, no fees.", "Alle pakker delt i 12 like månedlige betalinger. Uten renter og gebyrer."),
+ 'rcC': ("Buy outright or pay in 12 parts?", "Kjøpe samlet eller betale i 12 deler?"),
+ 'a2': ("We have fixed prices, with no hourly rates or surprises: Start 14 900 NOK, Growth 24 900 NOK and Complete 34 900 NOK, all excluding VAT. Redesign starts at 14 900 NOK and online stores at 34 900 NOK. You can pay in full or split the price into 12 equal monthly payments, with no interest and no fees.",
+        "Vi har faste priser, uten timepriser eller overraskelser: Start 14 900 kr, Vekst 24 900 kr og Komplett 34 900 kr, alle eksklusive mva. Redesign starter på 14 900 kr og nettbutikk på 34 900 kr. Du kan betale samlet eller dele prisen i 12 like månedlige betalinger, uten renter og gebyrer."),
+ 'a4': ("Yes. You get a simple CMS and training, so you can edit texts and images without any coding skills. Prefer us to do it? Support plans include time for changes.",
+        "Ja. Du får et enkelt publiseringssystem og opplæring, så du kan endre tekster og bilder uten kodekunnskaper. Vil du heller at vi gjør det? Driftspakkene inkluderer tid til endringer."),
+ 'a5': ("When you buy a website package, you get free support for the first 30 days after launch. After that you can choose a support plan with no binding: Secure 490, Active 1 490 or Pro 3 490 NOK a month, with time for maintenance and improvements. You can always contact us.",
+        "Når du kjøper en nettsidepakke, får du gratis støtte de første 30 dagene etter lansering. Deretter kan du velge en driftspakke uten binding: Trygg 490, Aktiv 1 490 eller Proff 3 490 kr i måneden, med tid til vedlikehold og forbedringer. Du kan alltid kontakte oss."),
+ 'a6': ("Hosting covers the platform costs: server, SSL certificate, CMS, consent tool and form email, and is included in the support plans. The domain is registered in your name from day one. You own the code, design and content once the project is fully paid, which with instalments is at the 12th payment. There is no binding after launch.",
+        "Hosting dekker plattformkostnadene: server, SSL-sertifikat, publiseringssystem, samtykkeløsning og skjema-e-post, og er inkludert i driftspakkene. Domenet registreres i ditt navn fra dag én. Du eier kode, design og innhold når prosjektet er fullt betalt, med delbetaling ved den 12. betalingen. Det er ingen binding etter lansering."),
+}
+
+OVR_LATE.update({
+ 'pvLead': ("Pay in full or in 12 equal monthly payments, with no interest. You see a free demo of your front page first. All prices exclude VAT.",
+            "Betal samlet eller i 12 like månedlige betalinger, uten renter. Du ser først en gratis demo av forsiden din. Alle priser er eksklusive mva."),
+})
+
+# ═════════ Vilkår 2026-12-11: delbetaling (12 like månedlige betalinger), ingen leie ═════════
+TERMS_VER = '2026-12-11'
+TERMS_OLD = ['2026-11-18', '2026-12-02', '2026-12-02.2']
+_sec_replace(LEGAL['no']['terms'], 'Pris og betaling', ("Pris og betaling", [
+ "Alle priser oppgis i norske kroner og er eksklusive mva. Før kunden betaler noe, lager vi en gratis demo av forsiden, og kunden er ikke forpliktet til å akseptere den. Aksepterer kunden tilbudet, velger kunden mellom (a) samlet betaling: 50 % av avtalt fastpris faktureres ved aksept og resterende 50 % ved lansering, sammen med første måned hosting, eller (b) delbetaling: avtalt fastpris deles i 12 like månedlige betalinger, uten renter og gebyrer, der første betaling faktureres ved aksept (se «Delbetaling» nedenfor).",
+ "Betalingsfrist er 14 dager. Arbeidet utover demoen starter når vi har mottatt kundens brief på nett og første betaling. Beløpet betalt ved aksept refunderes i sin helhet hvis avtalen avbestilles før arbeidet utover demoen er startet; når arbeidet er startet refunderes det ikke. Annonsebudsjett betales direkte til annonseplattformen og er ikke inkludert i våre priser."]))
+_sec_replace(LEGAL['en']['terms'], 'Price and payment', ("Price and payment", [
+ "All prices are stated in NOK and exclude VAT. Before the customer pays anything, we make a free demo of the front page, and the customer is not obliged to accept it. If the customer accepts the offer, the customer chooses between (a) payment in full: 50% of the agreed fixed price is invoiced on acceptance and the remaining 50% at launch, together with the first month of hosting, or (b) instalments: the agreed fixed price is split into 12 equal monthly payments, with no interest and no fees, the first invoiced on acceptance (see «Instalments» below).",
+ "The payment term is 14 days. Work beyond the demo starts when we have received the customer's brief online and the first payment. The amount paid on acceptance is refunded in full if the agreement is cancelled before work beyond the demo has started; once work has started it is not refunded. Ad budget is paid directly to the ad platform and is not included in our prices."]))
+_sec_replace(LEGAL['no']['terms'], 'Eierskap', ("Eierskap", [
+ "Når prosjektet er betalt i sin helhet, eier kunden den ferdige nettsiden: kode, design, innhold og domene. Ved delbetaling har kunden fra lansering bruksrett til nettsiden, og eierskapet går over til kunden når den siste (12.) betalingen er mottatt.",
+ "Domenet registreres i kundens navn fra dag én. Vi har ingen eiendoms- eller tilbakeholdsrett i domenet og utleverer overføringskode senest fem virkedager etter anmodning, også ved tvist om betaling. Har kunden ikke domene fra før, betaler Filigrana Digital registreringsavgiften for det første året (.no eller .com). Fra og med andre året betaler domeneeieren avgiften direkte til registraren.",
+ "Filigrana Digital beholder retten til å gjenbruke generelle maler, komponenter og verktøy i andre prosjekter, og til å vise arbeidet som referanse med mindre annet er avtalt. Tredjepartskomponenter og lisenser (for eksempel fonter og arkivbilder) følger sine egne vilkår."]))
+_sec_replace(LEGAL['en']['terms'], 'Ownership', ("Ownership", [
+ "When the project has been paid in full, the customer owns the finished website: code, design, content and domain. With instalments, the customer has a right to use the website from launch, and ownership passes to the customer when the final (12th) payment has been received.",
+ "The domain is registered in the customer's name from day one. We have no ownership or retention right in the domain and will provide the transfer code no later than five business days after request, also in a payment dispute. If the customer does not already have a domain, Filigrana Digital pays the registration fee for the first year (.no or .com). From the second year the domain owner pays the fee directly to the registrar.",
+ "Filigrana Digital keeps the right to reuse general templates, components and tools in other projects, and to show the work as a reference unless otherwise agreed. Third-party components and licences (for example fonts and stock images) follow their own terms."]))
+_sec_replace(LEGAL['no']['terms'], 'Leie av nettside', ("Delbetaling (12 like månedlige betalinger)", [
+ "Kunden kan velge å dele avtalt fastpris i 12 like månedlige betalinger, uten renter og gebyrer. Første betaling faktureres ved aksept, deretter månedlig. Siste betaling justeres slik at summen tilsvarer avtalt fastpris nøyaktig. Delbetaling er en betalingsordning; kunden skylder den samlede avtalte prisen.",
+ "Bruksrett og eierskap. Fra lansering og frem til siste betaling er mottatt, har kunden bruksrett til nettsiden. Eierskap til kode, design og innhold overføres til kunden når siste betaling er mottatt. Frem til da forbeholder Filigrana Digital seg eiendomsretten til leveransen.",
+ "Manglende betaling. Vi sender påminnelse når en faktura er 3 dager forfalt. Er beløpet ubetalt 14 dager etter forfall, kan vi skriftlig varsle om stenging av nettsiden, som tidligst skjer 7 dager etter varselet. Ved vesentlig mislighold som ikke er rettet innen ytterligere 14 dager etter varsel, kan vi kreve hele den gjenstående delen av avtalt pris forfalt til betaling. Kundens domene og innhold berøres ikke av en stenging.",
+ "Tidlig innfrielse. Kunden kan når som helst betale gjenstående beløp samlet, uten gebyr, og får da eierskapet umiddelbart.",
+ "Personopplysninger. Når vi drifter en nettside på vegne av kunden, er kunden behandlingsansvarlig og vi databehandler. Vi inngår da en {{dpa|databehandleravtale (mal, PDF)}} senest ved lansering."]))
+_sec_replace(LEGAL['en']['terms'], 'Renting a website', ("Instalments (12 equal monthly payments)", [
+ "The customer can choose to split the agreed fixed price into 12 equal monthly payments, with no interest and no fees. The first payment is invoiced on acceptance, then monthly. The last payment is adjusted so that the sum equals the agreed fixed price exactly. Instalments are a payment arrangement; the customer owes the full agreed price.",
+ "Right of use and ownership. From launch until the final payment has been received, the customer has a right to use the website. Ownership of the code, design and content passes to the customer when the final payment has been received. Until then, Filigrana Digital retains title to the deliverable.",
+ "Missed payment. We send a reminder when an invoice is 3 days overdue. If the amount is unpaid 14 days after the due date, we may give written notice of suspending the website, which takes place no earlier than 7 days after the notice. In case of material breach that is not remedied within a further 14 days after notice, we may demand the whole remaining part of the agreed price to fall due for payment. The customer's domain and content are not affected by a suspension.",
+ "Early settlement. The customer can at any time pay the remaining amount in one payment, without a fee, and then receives ownership immediately.",
+ "Personal data. When we operate a website on the customer's behalf, the customer is the data controller and we are the data processor. We then enter into a {{dpa|data processing agreement (template, PDF, in Norwegian)}} no later than at launch."]))
+# Driftspakker: fjern setningen om leieplaner
+def _drop_rent(t):
+    for a in (" Leieplanene inkluderer hosting og støtte.", " Rental plans include hosting and support."): t = t.replace(a, "")
+    return t.replace("en leiekunde", "en kunde").replace("a rental customer", "a customer")
+for _l in ('no', 'en'):
+    LEGAL[_l] = _walk(LEGAL[_l], _drop_rent)
+# Om oss
+_sec_replace(LEGAL['no']['about'], 'Hvem vi er', ("Hvem vi er", ["Filigrana Digital er et norsk IT-selskap i Bryne, Rogaland (org.nr. 938 905 347). Vi hjelper bedrifter i Bryne, på Jæren, i Stavanger-regionen og i resten av Norge. Vi redesigner eksisterende nettsider og bygger nye til fast pris, som kan betales samlet eller i 12 like månedlige betalinger, med støtte og løpende forbedringer."]))
+_sec_replace(LEGAL['en']['about'], 'Who we are', ("Who we are", ["Filigrana Digital is a Norwegian IT company based in Bryne, Rogaland (org. no. 938 905 347). We help businesses in Bryne, on Jæren, in the Stavanger region and across Norway. We redesign existing websites and build new ones at a fixed price, payable in full or in 12 equal monthly payments, with support and ongoing improvements."]))
+_sec_replace(LEGAL['no']['about'], 'Hva vi tilbyr', ("Hva vi tilbyr", ["Redesign av eksisterende nettsider, nye nettsider i tre pakker (Start, Vekst og Komplett) og nettbutikk, med mulighet for å betale samlet eller i 12 like månedlige betalinger uten renter, gratis demo av forsiden først, SEO-oppsett og driftspakker. Se pakker og priser."]))
+_sec_replace(LEGAL['en']['about'], 'What we offer', ("What we offer", ["Redesign of existing websites, new websites in three packages (Start, Growth and Complete) and online stores, with the option to pay in full or in 12 equal monthly payments with no interest, a free demo of your front page first, SEO setup and support plans. See packages and prices."]))
+# Versjonshistorikk
+_vh = lambda l: [t for t, _ in LEGAL[l]['terms']].index('Versjon og endringshistorikk' if l == 'no' else 'Version and change history')
+LEGAL['no']['terms'][_vh('no')] = ("Versjon og endringshistorikk", [
+ "Gjeldende versjon er " + TERMS_VER + ". Når kunden godtar tilbudet, lagrer vi hvilken versjon som ble godtatt og en kontrollsum (SHA-256) av teksten, slik at det senere kan dokumenteres nøyaktig hvilke vilkår som gjaldt. Versjonen som gjaldt ved signering, gjelder for den avtalen. Tidligere versjoner kan lastes ned som PDF nedenfor.",
+ TERMS_VER + " (gjeldende): delbetaling i 12 like månedlige betalinger, gratis demo før betaling, bruksrett og eierskap, domene første året. {{tv:" + TERMS_VER + "|Last ned PDF}}",
+ "2026-12-02.2: oppdaterte vilkår og priser. {{tv:2026-12-02.2|Last ned PDF}}",
+ "2026-12-02: 30 dagers gratis støtte, databehandleravtale og versjonering. {{tv:2026-12-02|Last ned PDF}}",
+ "2026-11-18: første versjon. {{tv:2026-11-18|Last ned PDF}}"])
+LEGAL['en']['terms'][_vh('en')] = ("Version and change history", [
+ "The current version is " + TERMS_VER + ". When the customer accepts the offer we store which version was accepted and a checksum (SHA-256) of the text, so it can later be documented exactly which terms applied. The version in force when the agreement is signed applies to that agreement. Earlier versions can be downloaded as PDF below.",
+ TERMS_VER + " (current): instalments in 12 equal monthly payments, a free demo before payment, right of use and ownership, domain for the first year. {{tv:" + TERMS_VER + "|Download PDF}}",
+ "2026-12-02.2: updated terms and prices. {{tv:2026-12-02.2|Download PDF}}",
+ "2026-12-02: 30 days of free support, data processing agreement and versioning. {{tv:2026-12-02|Download PDF}}",
+ "2026-11-18: first version. {{tv:2026-11-18|Download PDF}}"])
+
+# ═════════ Flyt: pakke → brief → gratis demo innen 3 dager → avtale og betaling → bygging ═════════
+OVR_LATE.update({
+ 'ckS2': ("You get a brief by email", "Du får en brief på e-post"), 'ckS2p': ("A short online brief about your business.", "En kort brief på nett om bedriften din."),
+ 'ckS3': ("You get a free demo within 3 days", "Du får en gratis demo innen 3 dager"),
+ 'ckS3p': ("Like it? Then you accept the agreement, pay, and we build the rest of your website.", "Liker du den? Da godtar du avtalen, betaler, og vi bygger resten av nettsiden."),
+ 'ca2': ("You get a confirmation by email with a link to a short online brief. After the brief we make a free demo of your front page within 3 days.",
+         "Du får en bekreftelse på e-post med lenke til en kort brief på nett. Etter briefen lager vi en gratis demo av forsiden din innen 3 dager."),
+ 'ca3': ("No. The request and the demo are free and non-binding. You only commit when you have seen the demo and accept the agreement.",
+         "Nei. Forespørselen og demoen er gratis og uforpliktende. Du forplikter deg først når du har sett demoen og godtar avtalen."),
+ 'ap1p': ("You fill in a short online brief about goals, audience and voice. Within 3 days you get a free demo of your front page.", "Du fyller ut en kort brief på nett om mål, målgruppe og stemme. Innen 3 dager får du en gratis demo av forsiden din."),
+ 'apLead': ("A free demo within 3 days, then typically 2–4 weeks from your approval to launch. Everything happens online, with no meetings needed.", "Gratis demo innen 3 dager, deretter vanligvis 2–4 uker fra din godkjenning til lansering. Alt skjer på nett, uten møter."),
+ 'ap4p': ("The site goes live in 2–4 weeks after you approve the demo and accept the agreement. After launch we can follow up with hosting, support and reports.", "Siden går live 2–4 uker etter at du har godkjent demoen og godtatt avtalen. Etter lansering kan vi følge opp med hosting, drift og rapporter."),
+ 'pTime': ("Delivery in 2–4 weeks after you approve the demo", "Leveranse på 2–4 uker etter godkjent demo"),
+ 'pvU4': ("Delivery in 2–4 weeks after the demo", "Levering på 2–4 uker etter demoen"),
+})

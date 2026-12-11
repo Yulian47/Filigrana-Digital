@@ -92,7 +92,7 @@ cont:'Tekst og bilder',cl:['Velg …','Jeg leverer tekst og bilder','Dere skrive
 qa:'Vanlige spørsmål fra kunder',sq:'Skriv 3–5 spørsmål du får ofte. Perfekt til FAQ-seksjonen og til Google.',
 g5:'5. Praktisk',dead:'Ønsket lanseringsdato',assets:'Lenke til filer (logo, bilder)',sa:'Google Drive, Dropbox eller WeTransfer.',more:'Noe mer vi bør vite?',
 cons:'Jeg godtar at Filigrana Digital lagrer opplysningene mine for å lage tilbud og nettside.',cp:'Personvernerklæring',send:'Send brief',sending:'Sender …',
-req:'Fyll ut feltene som er merket med * og godta personvern.',err:'Noe gikk galt. Prøv igjen, eller send oss en e-post.',okt:'Takk! Vi har mottatt briefen',okp:'Vi går gjennom svarene dine og tar kontakt innen én virkedag. Du får også en bekreftelse på e-post.',okh:'Til forsiden',sub:'Brief fra '},
+req:'Fyll ut feltene som er merket med * og godta personvern.',err:'Noe gikk galt. Prøv igjen, eller send oss en e-post.',okt:'Takk! Vi har mottatt briefen',okp:'Du får en gratis demo av forsiden din innen 3 dager. Du får også en bekreftelse på e-post.',okh:'Til forsiden',sub:'Brief fra '},
 en:{t:'Tell us about your business',lead:'This helps us build a website that brings you more customers – and that can be found on Google. It takes about 10 minutes. Skip what you don’t know; we’ll help.',ref:'Reference',
 g1:'1. About you and your business',comp:'Business name *',name:'Contact person *',email:'Email *',phone:'Phone',site:'Current website (if any)',domain:'Domain and hosting',
 dom:['Select …','I don’t have a domain','I have a domain (add it under “More info” below)','I don’t know'],
@@ -110,7 +110,7 @@ cont:'Text and images',cl:['Select …','I provide text and images','You write t
 qa:'Common customer questions',sq:'Write 3–5 questions you get often. Perfect for the FAQ section and for Google.',
 g5:'5. Practical',dead:'Preferred launch date',assets:'Link to files (logo, images)',sa:'Google Drive, Dropbox or WeTransfer.',more:'Anything else we should know?',
 cons:'I agree that Filigrana Digital may store my details to prepare a quote and website.',cp:'Privacy policy',send:'Send brief',sending:'Sending …',
-req:'Fill in the fields marked * and accept the privacy terms.',err:'Something went wrong. Please try again or email us.',okt:'Thank you! We have received your brief',okp:'We will review your answers and get back to you within one business day. You will also get a confirmation by email.',okh:'Back to home',sub:'Brief from '}};
+req:'Fill in the fields marked * and accept the privacy terms.',err:'Something went wrong. Please try again or email us.',okt:'Thank you! We have received your brief',okp:'You will get a free demo of your front page within 3 days. You will also get a confirmation by email.',okh:'Back to home',sub:'Brief from '}};
 var t=T[L],$=function(i){return document.getElementById(i)};
 document.documentElement.lang=L==='no'?'nb':'en';document.title=(L==='no'?'Brief':'Brief')+' | Filigrana Digital';
 var home=L==='no'?'no/':'en/';$('home').href=home;$('ok-h').href=home;$('c-a').href=(L==='no'?'no/personvern.html':'en/privacy.html');
@@ -127,8 +127,8 @@ opts('domain',t.dom);opts('goal',t.gl);opts('langs',[L==='no'?'Velg …':'Select
 t.pl.forEach(function(p,i){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=p;l.appendChild(c);l.appendChild(document.createTextNode(p));$('pages').appendChild(l)});
 if(REF){$('refb').hidden=false;$('refb').textContent=t.ref+': '+REF}
 var f=$('bf'),btn=$('send');
-var X={no:{step:'Steg %n av 5',saved:'Utkastet lagres automatisk i denne nettleseren.',rest:'Vi gjenopprettet utkastet ditt fra forrige besøk.',clr:'Slett utkast',nxT:'Neste steg: godta vilkår',nxP:'Les vilkårene og godta tilbudet. Vi starter så snart første delbetaling er betalt.',nxB:'Godta vilkår og tilbud'},
- en:{step:'Step %n of 5',saved:'Your draft is saved automatically in this browser.',rest:'We restored your draft from your last visit.',clr:'Delete draft',nxT:'Next step: accept the terms',nxP:'Read the terms and accept the offer. We start as soon as the first payment is made.',nxB:'Accept terms and offer'}}[L];
+var X={no:{step:'Steg %n av 5',saved:'Utkastet lagres automatisk i denne nettleseren.',rest:'Vi gjenopprettet utkastet ditt fra forrige besøk.',clr:'Slett utkast',nxT:'Slik går det videre',nxP:'1) Du får demoen innen 3 dager. 2) Liker du den, sender vi avtalen (tilbud og vilkår), og du velger å betale samlet eller i 12 like månedlige betalinger uten renter. 3) Vi bygger resten av nettsiden. Er ikke demoen noe for deg, skylder du ingenting.',nxB:''},
+ en:{step:'Step %n of 5',saved:'Your draft is saved automatically in this browser.',rest:'We restored your draft from your last visit.',clr:'Delete draft',nxT:'What happens next',nxP:'1) You get the demo within 3 days. 2) If you like it, we send the agreement (offer and terms) and you choose to pay in full or in 12 equal monthly payments with no interest. 3) We build the rest of the website. If the demo is not for you, you owe nothing.',nxB:''}}[L];
 var DIDS=['company','name','email','phone','site','domain','what','usp','aud','geo','comps','goal','langs','refs','style','kw','svc','loc','gbp','gsc','soc','rev','cont','qa','dead','assets','more'],DK='fg-brief-draft'+(REF?':'+REF:''),dt=0;
 var dDone=0;function dSave(){if(dDone)return;try{var o={v:{},p:[].slice.call(document.querySelectorAll('#pages input:checked')).map(function(x){return x.value})},any=o.p.length>0;DIDS.forEach(function(i){var v=$(i).value;if(v&&v.trim()){o.v[i]=v;any=true}});if(any)localStorage.setItem(DK,JSON.stringify(o));else localStorage.removeItem(DK);$('draft').hidden=!any;if(any&&!$('draft').dataset.r)tx('draft-t',X.saved)}catch(e){}}
 function dQueue(){clearTimeout(dt);dt=setTimeout(dSave,400)}
@@ -138,7 +138,7 @@ f.addEventListener('input',dQueue);f.addEventListener('change',dQueue);
 var FS=[].slice.call(f.querySelectorAll('fieldset')),pt=0;
 function prog(){var n=1,y=window.innerHeight*.45;FS.forEach(function(s,i){if(s.getBoundingClientRect().top<y)n=i+1});tx('prog-n',X.step.replace('%n',n));tx('prog-l',' · '+FS[n-1].querySelector('legend').textContent.replace(/^\d+\.\s*/,''));$('prog-i').style.width=(n/FS.length*100)+'%'}
 window.addEventListener('scroll',function(){if(!pt){pt=1;requestAnimationFrame(function(){pt=0;prog()})}},{passive:true});window.addEventListener('resize',prog);prog();
-tx('nx-t',X.nxT);tx('nx-p',X.nxP);tx('nx-a',X.nxB);$('nx-a').href='aksept.html?l='+L+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
+tx('nx-t',X.nxT);tx('nx-p',X.nxP);tx('nx-a',X.nxB);$('nx-a').hidden=true;$('nx-a').href='aksept.html?l='+L+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
 f.addEventListener('submit',function(e){
  e.preventDefault();if($('hp').value)return;$('e-all').textContent='';
  if(!$('company').value.trim()||!$('name').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())||!$('what').value.trim()||!$('cons').checked){$('e-all').textContent=t.req;return}

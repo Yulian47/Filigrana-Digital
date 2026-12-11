@@ -307,3 +307,6 @@ box-shadow:0 40px 90px -46px #62CCD7,0 30px 80px -50px #F2AA42}
 @media(max-width:900px){#reach .rc-grid{grid-template-columns:1fr}}
 
 :root[data-page="home"] .svc-a:hover h3{transform:none}
+
+/* delbetaling-linje på pakkekort */
+:root[data-theme][data-page="packages"] .pv-card .pv-inst{margin:-2px 0 10px;font-size:14px;font-weight:600;color:#F2AA42}

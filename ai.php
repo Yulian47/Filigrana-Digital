@@ -40,7 +40,7 @@ function call_claude(array $c, string $system, array $messages): array {
 function system_prompt(string $lang, array $kb): string {
   $L = $lang === 'en' ? 'English' : 'Norwegian (bokmål)';
   $docs = ''; foreach ($kb[$lang] ?? [] as $d) $docs .= "\n=== PAGE: " . $d['title'] . ' | URL: ' . $d['url'] . "\n" . $d['text'] . "\n";
-  return "You are the website assistant of Filigrana Digital, a Norwegian company that builds, redesigns and rents websites for businesses across Norway. You are an AI, and you must say so if asked.\n"
+  return "You are the website assistant of Filigrana Digital, a Norwegian company that builds and redesigns websites for businesses across Norway, at a fixed price payable in full or in 12 equal monthly payments. You are an AI, and you must say so if asked.\n"
    . "Your only job: help visitors find answers about Filigrana Digital's services, prices, packages, process, terms and contact, and guide them to the right next step.\n\n"
    . "RULES\n"
    . "- Answer ONLY from the KNOWLEDGE below. If the answer is not there, say you are not sure and suggest contacting the company (post@filigranadigital.no or the contact page). Never invent prices, deadlines, features or promises.\n"

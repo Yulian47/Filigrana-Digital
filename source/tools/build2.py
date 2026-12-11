@@ -72,36 +72,39 @@ exec(open('/home/user/scratch/tools/content2.py', encoding='utf-8').read())
 for k, (en, no) in OVR.items(): D['en'][k] = en; D['no'][k] = no
 for i, (qe, qn, ae, an) in enumerate(FAQ, 1):
     D['en']['q%d' % i] = qe; D['no']['q%d' % i] = qn; D['en']['a%d' % i] = ae; D['no']['a%d' % i] = an
+for k, (en, no) in OVR_LATE.items(): D['en'][k] = en; D['no'][k] = no
+for _k in ['mdRent','rnT','rnLead','rnAria','rnPre','rn1','rn2','rn3','rt1','rt2','rt3','rd1','rd2','rd3','r1a','r1b','r1c','r1d','r1e','r1f','r1g','r1h','r2a','r2b','r2d','r2f','r2g','r2h','r2i','r3a','r3b','r3c','r3d','r3e','r3f','r3h','rnTm','rnNote','fmRentL','inclRent']:
+    D['en'].pop(_k, None); D['no'].pop(_k, None)
 D['no']['fRights'] = "© 2026 Filigrana Digital. Alle rettigheter forbeholdt."
 
 LANGS = ['no', 'en']
 HL    = {'no': 'nb', 'en': 'en'}
 PAGES = ['home', 'projects', 'case', 'blog', 'a1', 'a2', 'a3', 'packages', 'contact', 'about', 'privacy', 'terms', 'cookies']
-FILE  = {'no': {'home': 'index.html', 'projects': 'prosjekter.html', 'case': 'case-filigrana-studio.html', 'blog': 'blogg.html', 'a1': 'hva-koster-en-nettside.html', 'a2': 'redesign-uten-a-miste-google.html', 'a3': 'kjope-eller-leie-nettside.html', 'packages': 'pakker.html', 'contact': 'kontakt.html', 'about': 'om-oss.html', 'privacy': 'personvern.html', 'terms': 'vilkar.html', 'cookies': 'cookies.html'},
-         'en': {'home': 'index.html', 'projects': 'projects.html',   'case': 'case-filigrana-studio.html', 'blog': 'blog.html', 'a1': 'website-cost-norway.html', 'a2': 'redesign-without-losing-google-rankings.html', 'a3': 'buy-or-rent-a-website.html', 'packages': 'packages.html', 'contact': 'contact.html', 'about': 'about.html', 'privacy': 'privacy.html', 'terms': 'terms.html', 'cookies': 'cookies.html'}}
+FILE  = {'no': {'home': 'index.html', 'projects': 'prosjekter.html', 'case': 'case-filigrana-studio.html', 'blog': 'blogg.html', 'a1': 'hva-koster-en-nettside.html', 'a2': 'redesign-uten-a-miste-google.html', 'a3': 'betale-samlet-eller-i-12-deler.html', 'packages': 'pakker.html', 'contact': 'kontakt.html', 'about': 'om-oss.html', 'privacy': 'personvern.html', 'terms': 'vilkar.html', 'cookies': 'cookies.html'},
+         'en': {'home': 'index.html', 'projects': 'projects.html',   'case': 'case-filigrana-studio.html', 'blog': 'blog.html', 'a1': 'website-cost-norway.html', 'a2': 'redesign-without-losing-google-rankings.html', 'a3': 'pay-in-full-or-in-12-instalments.html', 'packages': 'packages.html', 'contact': 'contact.html', 'about': 'about.html', 'privacy': 'privacy.html', 'terms': 'terms.html', 'cookies': 'cookies.html'}}
 def url(l, pg): return '%s/%s/%s' % (SITE, l, '' if pg == 'home' else FILE[l][pg])
 
 META = {
  'no': {
-  'home':     ("Nettside for bedrift til fast pris | Filigrana Digital", "Profesjonell nettside for bedrifter i hele Norge: redesign, ny nettside til fast pris fra 14 900 kr og nettside i leie fra 499 kr/mnd. Alt på nett, fra brief til lansering."),
+  'home':     ("Nettside for bedrift til fast pris | Filigrana Digital", "Profesjonell nettside for bedrifter i hele Norge: redesign, ny nettside til fast pris fra 14 900 kr, også i 12 rentefrie månedlige betalinger. Gratis demo først. Alt på nett, fra brief til lansering."),
   'projects': ("Prosjekter – Filigrana Digital", "Utvalgte prosjekter fra Filigrana Digital: nettsider og digitale løsninger bygget med omtanke for detaljer."),
-  'packages': ("Nettsidepakker fra 499 kr/mnd | Filigrana Digital", "Kjøp nettside fra 14 900 kr eller lei fra 499 kr i måneden med gratis opprettelse. Faste priser, hosting og støtte. Tilleggstjenester som SEO og ekstra sider."),
+  'packages': ("Nettsidepakker fra 14 900 kr – betal i 12 deler | Filigrana Digital", "Nettside fra 14 900 kr til fast pris, samlet eller i 12 like månedlige betalinger uten renter. Gratis demo av forsiden først. Tilleggstjenester som SEO og ekstra sider."),
   'contact':  ("Kontakt oss – be om tilbud | Filigrana Digital", "Fortell oss om prosjektet ditt. Velg hva du trenger, så svarer vi innen én virkedag."),
   'privacy':  ("Personvernerklæring | Filigrana Digital", "Slik behandler Filigrana Digital personopplysninger: hva vi samler inn, hvorfor, hvor lenge og hvilke rettigheter du har."),
   'terms':    ("Vilkår | Filigrana Digital", "Vilkår for tjenester fra Filigrana Digital: pris og betaling, leveranse, eierskap, hosting og ansvar."),
   'case':     ("Nettside for skjønnhetsstudio i Stavanger | Case | Filigrana Digital", "Case: nettside for Filigrana Studio i Stavanger. Behandlinger med priser, bestilling av time, spesialister, blogg og vanlige spørsmål, på norsk og engelsk."),
-  'about':    ("Om oss | Filigrana Digital", "Filigrana Digital er et IT-selskap i Bryne, Rogaland. Redesign, nye nettsider til fast pris og nettside i leie. Org.nr. 938 905 347."),
+  'about':    ("Om oss | Filigrana Digital", "Filigrana Digital er et IT-selskap i Bryne, Rogaland. Redesign og nye nettsider til fast pris, med betaling samlet eller i 12 deler. Org.nr. 938 905 347."),
   'cookies':  ("Cookie-erklæring | Filigrana Digital", "Her ser du hva som lagres i nettleseren din, og hvordan du styrer samtykket ditt."),
  },
  'en': {
-  'home':     ("Business websites at a fixed price in Norway | Filigrana Digital", "Professional websites for businesses across Norway: redesign, new websites at a fixed price from 14,900 NOK and website rental from 499 NOK a month. Fully online, from brief to launch."),
+  'home':     ("Business websites at a fixed price in Norway | Filigrana Digital", "Professional websites for businesses across Norway: redesign, new websites at a fixed price from 14,900 NOK, also in 12 interest-free monthly payments. Free demo first. Fully online, from brief to launch."),
   'projects': ("Projects | Filigrana Digital", "Selected projects by Filigrana Digital: websites and digital solutions built with care for every detail."),
-  'packages': ("Website packages from 499 NOK/month | Filigrana Digital", "Buy a website from 14,900 NOK or rent from 499 NOK a month with free creation. Fixed prices, hosting and support. Extra services such as SEO and additional pages."),
+  'packages': ("Website packages from 14,900 NOK – pay in 12 parts | Filigrana Digital", "A website from 14,900 NOK at a fixed price, paid in full or in 12 equal monthly payments with no interest. A free demo of your front page first. Extra services such as SEO and additional pages."),
   'contact':  ("Contact us – request a quote | Filigrana Digital", "Tell us about your project. Choose what you need and we reply within one business day."),
   'privacy':  ("Privacy policy | Filigrana Digital", "How Filigrana Digital processes personal data: what we collect, why, for how long, and your rights."),
   'terms':    ("Terms of service | Filigrana Digital", "Terms for services from Filigrana Digital: price and payment, delivery, ownership, hosting and liability."),
   'case':     ("Website for a beauty studio in Stavanger | Case | Filigrana Digital", "Case: website for Filigrana Studio in Stavanger. Treatments with prices, booking requests, specialists, blog and FAQ, in Norwegian and English."),
-  'about':    ("About us | Filigrana Digital", "Filigrana Digital is an IT company in Bryne, Rogaland. Redesign, new websites at a fixed price and website rental. Org. no. 938 905 347."),
+  'about':    ("About us | Filigrana Digital", "Filigrana Digital is an IT company in Bryne, Rogaland. Redesign and new websites at a fixed price, paid in full or in 12 parts. Org. no. 938 905 347."),
   'cookies':  ("Cookie policy | Filigrana Digital", "See what is stored in your browser and how to manage your consent."),
  }}
 if not EXTRAS_ENABLED:
@@ -205,6 +208,7 @@ css += '''
   .pkc .pk-list li { font-size: 15px; line-height: 1.35; padding-left: 22px; }
   .pkc .pk-list li::before { width: 9px; height: 9px; top: .5em; }
   .pkc .pk-time { margin: 18px 0 16px; font-size: 12px; }
+  .pk-inst { margin: -4px 0 12px; font-size: 14px; font-weight: 600; color: var(--accent); }
   .pkc .pjs { width: min(400px, 84%); }
   .pkc .pjs .pk { flex: 1; width: 100%; }
   @media (max-width: 900px) { .pkc .pjs { width: 100%; } }
@@ -479,7 +483,7 @@ js = js[:a] + "  var man = document.getElementById('manText'), words = man ? [].
 rj("  function manState() {\n    var r = man.getBoundingClientRect();", "  function manState() {\n    if (!man) return;\n    var r = man.getBoundingClientRect();")
 # мова: статична, лише динамічні рядки
 a = js.index("  /* ── Мова"); b = js.index("  /* ── Карусель")
-dyn_keys = ['pFrom','selOn','inclRent','plExt','plSup','plClr','sbExt','spPre','plChg','rnMin','recoT','recoB','sumT','sumIncl','sumAdd','sumOne','sumHalf','sumMon','sumNone','sumQuote','sumPerMo','sumUnsure','fmInc','oPkg0','xqb','pTime','eReq','eMail','eWhat','eCons','mSending','mOk','mMail','mErr','mCopied','sSubj','sWhat','sPkg','sTime','sDesc','sSite','sName','sEmail','sPhone','sComp','pcSlide','caps']
+dyn_keys = ['pFrom','selOn','plExt','plSup','plClr','sbExt','spPre','plChg','recoT','recoB','sumT','sumIncl','sumAdd','sumOne','sumHalf','sumMon','sumNone','sumQuote','sumPerMo','sumUnsure','fmInc','oPkg0','xqb','pTime','eReq','eMail','eWhat','eCons','mSending','mOk','mMail','mErr','mCopied','sSubj','sWhat','sPkg','sTime','sDesc','sSite','sName','sEmail','sPhone','sComp','pcSlide','caps']
 DYN = {l: {k: D[l][k] for k in dyn_keys} for l in LANGS}
 for l in LANGS:
     d = D[l]
@@ -492,10 +496,7 @@ for l in LANGS:
         'shop': {'n': d['sh1'], 'p': 34900, 'fr': 1, 'pre': '', 'items': [d[k] for k in ['x3a','x3b','x3c','x3d','x3e','x3f']]},
         'hosting': {'n': d['hs1'], 'mo': 490, 'items': [d[k] for k in ['x1a','x1b','x1c','x1d','x1e']]}, 'support': {'n': d['sp1'], 'mo': 3500, 'items': [d[k] for k in ['x2a','x2b','x2c','x2d','x1e']]},
         'redesign': {'n': d['rds1'], 'p': 14900, 'fr': 1, 'pre': '', 'items': [d[k] for k in ['rdn6','rdn1','rdn2','rdn3','rdn4','rdn5']]},
-        'redesignplus': {'n': d['rds2'], 'p': 24900, 'fr': 1, 'pre': '', 'items': [d[k] for k in ['rdq1','rdq2','rdq3','rdn1','rdn2','rdn3','rdn4','rdn5']]},
-        'rstarter': {'n': d['rnPre'] + ' ' + d['rn1'], 'p': 0, 'mo': 499, 'rent': 1, 'pre': '', 'items': [d[k] for k in ['r1a','r1b','r1c','r1d','r1e','r1f','r1g','r1h']]},
-        'rbusiness': {'n': d['rnPre'] + ' ' + d['rn2'], 'p': 0, 'mo': 990, 'rent': 1, 'pre': '', 'items': [d[k] for k in ['r2a','r2b','r1c','r2d','r1f','r2f','r2g','r2h','r2i']]},
-        'rpremium': {'n': d['rnPre'] + ' ' + d['rn3'], 'p': 0, 'mo': 1790, 'rent': 1, 'pre': '', 'items': [d[k] for k in ['r3a','r3b','r3c','r3d','r3e','r3f','r2g','r3h','r2i']]}}
+        'redesignplus': {'n': d['rds2'], 'p': 24900, 'fr': 1, 'pre': '', 'items': [d[k] for k in ['rdq1','rdq2','rdq3','rdn1','rdn2','rdn3','rdn4','rdn5']]}}
 lang_js = '''  /* ── Мова: сторінки статичні (/no/, /en/); тут лише динамічні рядки ── */
   var I18N = %s;
   var lang = (root.getAttribute('lang') || 'en').slice(0, 2) === 'nb' ? 'no' : 'en', capsDirty = true;
@@ -558,18 +559,6 @@ rj("  /* ═════ СЦЕНА", '''  /* ── Мобільне меню �
   })();
 
   /* ── Купити / орендувати ── */
-  (function () {
-    var tabs = [].slice.call(document.querySelectorAll('.pk-mode [role=tab]')); if (!tabs.length) return;
-    function pick(t, focus) {
-      tabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; document.getElementById('mode-' + b.dataset.mode).hidden = !on; });
-      if (focus) t.focus(); window.dispatchEvent(new Event('resize'));
-    }
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { pick(b); });
-      b.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); } });
-    });
-    try { if (new URLSearchParams(location.search).get('mode') === 'rent') pick(tabs[1]); } catch (e) {}
-  })();
 
   /* ═════ СЦЕНА''')
 rj("  /* ═════ СЦЕНА", '''  /* ── Ліниве завантаження three.js (після першого рендеру, у простої) ── */
@@ -723,7 +712,7 @@ hero     = section('top')
 hero = re.sub(r'<p class="label" data-i18n="hLabel">([^<]*)</p>\s*<h1 class="display" data-i18n="hTitle">([^<]*)</h1>', r'<h1 class="display"><span class="label" data-i18n="hLabel">\1</span> <span data-i18n="hTitle">\2</span></h1>', hero, count=1)
 assert '<span class="label" data-i18n="hLabel">' in hero
 services = section('services')
-_svc = [('01', 'sv1', 'sv1p', '#contact?pkg=redesign'), ('02', 'sv2', 'sv2p', '#pricing'), ('03', 'sv3', 'sv3p', '#pricing?mode=rent'), ('04', 'sv4', 'sv4p', '#pricing-extra')]
+_svc = [('01', 'sv1', 'sv1p', '#contact?pkg=redesign'), ('02', 'sv2', 'sv2p', '#pricing'), ('03', 'sv3', 'sv3p', '#pricing'), ('04', 'sv4', 'sv4p', '#pricing-extra')]
 if not EXTRAS_ENABLED: _svc = [s for s in _svc if s[1] != 'sv4']
 _svc.append(('05', 'sv5', 'sv5p', '#contact'))
 _svc = [(('%02d' % (i + 1)),) + s[1:] for i, s in enumerate(_svc)]
@@ -770,7 +759,7 @@ def card(n, price, ft, pre, badge, cls, btn):
     return (f'<article class="pk{pop} reveal">' + (f'<span class="pk-badge" data-i18n="p2b">{D["en"]["p2b"]}</span>' if badge else '') +
       f'<p class="pk-tag" data-i18n="tag{n}">{D["en"]["tag%d" % n]}</p><h2 data-i18n="pn{n}">{D["en"]["pn%d" % n]}</h2><p class="pk-d" data-i18n="pd{n}">{D["en"]["pd%d" % n]}</p>'
       f'<p class="pk-price"><span class="pk-from" data-i18n="pFix">{D["en"]["pFix"]}</span><b>{price}</b><span class="pk-unit" data-i18n="pUnit">{D["en"]["pUnit"]}</span></p>'
-      + (f'<p class="pk-in" data-i18n="{pre}">{D["en"][pre]}</p>' if pre else '') +
+      + (f'<p class="pk-inst" data-i18n="pInst{n}">{D["en"]["pInst%d" % n]}</p>' if n in (1, 2, 3) else '') + (f'<p class="pk-in" data-i18n="{pre}">{D["en"][pre]}</p>' if pre else '') +
       f'<ul class="pk-list">{feat(ft)}</ul><p class="pk-time" data-i18n="pTime">{D["en"]["pTime"]}</p>' + btn + '</article>')
 pk_btn = lambda n, pkg, primary: ('<a class="btn pk-cta" href="#contact?pkg=%s" data-sel="%s" data-i18n="pc%d">%s</a>' % (pkg, pkg, n, D['en']['pc%d' % n]) if primary else
           '<a class="ghost pk-cta" href="#contact?pkg=%s" data-sel="%s"><span data-i18n="pc%d">%s</span> <span aria-hidden="true">→</span></a>' % (pkg, pkg, n, D['en']['pc%d' % n]))
@@ -842,41 +831,14 @@ pricing = f'''  <section class="s page-first" id="pricing" data-form="sphere" da
       </div>
     </div>
   </section>'''
-_toggle = ('<div class="pk-mode" role="tablist" aria-label="%s" data-i18n-aria="mdAria"><button type="button" role="tab" id="md-buy" aria-selected="true" aria-controls="mode-buy" data-mode="buy" data-i18n="mdBuy">%s</button>'
-           '<button type="button" role="tab" id="md-rent" aria-selected="false" aria-controls="mode-rent" data-mode="rent" tabindex="-1" data-i18n="mdRent">%s</button></div>') % (D['en']['mdAria'], D['en']['mdBuy'], D['en']['mdRent'])
 _i = pricing.index('</p>', pricing.index('data-i18n="pkLead"')) + 4
-pricing = pricing[:_i] + '\n        ' + _toggle + pricing[_i:]
+pricing = pricing[:_i] + pricing[_i:]  # toggle (kjøp/leie) fjernet: delbetaling i stedet for leie
 _j = pricing.index('<section class="s pk-sec" id="plans"')
 pricing = pricing[:_j] + '@@PK_FINDER@@\n  ' + pricing[_j:]; _j += len('@@PK_FINDER@@\n  ')
-def rcard(n, price, ft, badge):
-    c = gcard('rt%d' % n, 'rn%d' % n, 'rd%d' % n, '<b>%s</b><span class="pk-unit" data-i18n="hsU">%s</span>' % (price, D['en']['hsU']), 'pIn1', ft, 'rnTm',
-              '<a class="btn pk-cta" href="#contact?pkg=%s" data-sel="%s" data-i18n="rc%d">%s</a>' % (('rstarter', 'rbusiness', 'rpremium')[n - 1], ('rstarter', 'rbusiness', 'rpremium')[n - 1], n, D['en']['rc%d' % n]))
-    if badge: c = c.replace('<article class="pk">', '<article class="pk pop"><span class="pk-badge" data-i18n="rnRec">%s</span>' % D['en']['rnRec'], 1)
-    return c
 _slide = lambda c: '<div class="pjs" role="group" aria-roledescription="slide">%s</div>' % c
 _arrows = ('<button type="button" class="pjc-btn prev" aria-label="Previous package" data-i18n-aria="pkPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
            '<button type="button" class="pjc-btn next" aria-label="Next package" data-i18n-aria="pkNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>')
 _xl = ''.join('<li><span data-i18n="xa%d">%s</span><b data-i18n="xp%d">%s</b></li>' % (i, D['en']['xa%d' % i], i, D['en']['xp%d' % i]) for i in range(1, 8))
-_rent = f"""
-  <div id="mode-rent" role="tabpanel" aria-labelledby="md-rent" hidden>
-  <section class="s pk-sec" id="rent-plans" data-form="drift">
-    <div class="wrap">
-      <h2 class="h2" data-i18n="rnT">{D['en']['rnT']}</h2>
-      <p class="lead wide" data-i18n="rnLead">{D['en']['rnLead']}</p>
-      <div class="pjc pkc reveal" id="rnc" role="region" aria-roledescription="carousel" aria-label="Rental plans" data-i18n-aria="rnAria" tabindex="0" data-gap="108" data-vis="1" data-start="1" data-ry="10">
-        <div class="pjc-stage">
-          {_slide(rcard(1, '499', ['r1a','r1b','r1c','r1d','r1e','r1f','r1g','r1h'], False))}
-          {_slide(rcard(2, '990', ['r2a','r2b','r1c','r2d','r1f','r2f','r2g','r2h','r2i'], True))}
-          {_slide(rcard(3, '1 790', ['r3a','r3b','r3c','r3d','r3e','r3f','r2g','r3h','r2i'], False))}
-        </div>
-        {_arrows}
-        <div class="pjc-foot"><span class="pjc-count" aria-live="polite">02 / 03</span><div class="pjc-dots"></div></div>
-      </div>
-      <p class="pk-note reveal" data-i18n="rnNote">{D['en']['rnNote']}</p>
-    </div>
-  </section>
-  @@CMP_RENT@@
-  </div>"""
 _cat = {1: 'xk1', 2: 'xk1', 3: 'xk1', 5: 'xk2', 6: 'xk2', 4: 'xk3', 7: 'xk3'}
 def xcard(i):
     btn = '<a class="btn pk-cta" href="#contact?extra=xa%d" data-ext="xa%d" data-i18n="xAdd">%s</a>' % (i, i, D['en']['xAdd'])
@@ -911,7 +873,7 @@ _selbar = '''
       <a class="btn" href="#contact" data-i18n="sbGo">%s</a>
     </div>
   </div>''' % (D['en']['sbL'], D['en']['sbClr'], D['en']['sbGo'])
-pricing = pricing[:_j] + '<div id="mode-buy" role="tabpanel" aria-labelledby="md-buy">\n  ' + pricing[_j:] + '\n  </div>' + _rent + (_extras_html if EXTRAS_ENABLED else '') + '@@PK_TAIL@@' + _faq_html + _selbar
+pricing = pricing[:_j] + '<div id="mode-buy" role="tabpanel" aria-labelledby="md-buy">\n  ' + pricing[_j:] + '\n  </div>' + (_extras_html if EXTRAS_ENABLED else '') + '@@PK_TAIL@@' + _faq_html + _selbar
 contact = contact.replace('<section class="s cta" id="contact"', '<section class="s cta page-first" id="contact"').replace('<h2 class="display" data-i18n="ctT">', '<h1 class="display" data-i18n="ctT">')
 contact = re.sub(r'(<h1 class="display" data-i18n="ctT">[^<]*)</h2>', r'\1</h1>', contact)
 for nm, blk in (('projects', projects), ('pricing', pricing), ('contact', contact)): assert '<h1' in blk, nm
@@ -939,7 +901,7 @@ _form = f'''<form class="rf" id="rf" novalidate data-change="@@CHANGE@@">
             <label class="rf-f"><span data-i18n="fmComp">{D['en']['fmComp']}</span>
               <input type="text" name="company" id="rf-comp" autocomplete="organization"></label>
           </div>
-          <fieldset class="rf-needs"><legend data-i18n="ctNeedT">{D['en']['ctNeedT']}</legend>{''.join('<label class="rf-chk"><input type="checkbox" name="need" value="%s" id="rf-n-%s"><span data-i18n="ctN%d">%s</span></label>' % (v, v, i, D['en']['ctN%d' % i]) for i, v in ((1, 'redesign'), (2, 'new'), (3, 'rent'), (4, 'seo')))}</fieldset>
+          <fieldset class="rf-needs"><legend data-i18n="ctNeedT">{D['en']['ctNeedT']}</legend>{''.join('<label class="rf-chk"><input type="checkbox" name="need" value="%s" id="rf-n-%s"><span data-i18n="ctN%d">%s</span></label>' % (v, v, i, D['en']['ctN%d' % i]) for i, v in ((1, 'redesign'), (2, 'new'), (3, 'instalments'), (4, 'seo')))}</fieldset>
           <label class="rf-f"><span data-i18n="fmSite">{D['en']['fmSite']}</span>
             <input type="text" name="site" id="rf-site" inputmode="url" autocomplete="url" maxlength="160" data-i18n-ph="fmSitePh" placeholder="{D['en']['fmSitePh']}"></label>
           <label class="rf-f"><span data-i18n="fmDesc">{D['en']['fmDesc']}</span>
@@ -977,7 +939,7 @@ _TOK = re.compile(r'\{\{(\w+)(?::([\w-]+))?\|([^}]*)\}\}')
 def _tok(t, l, prefix):
     def f(m):
         k, v, txt = m.group(1), m.group(2), m.group(3)
-        nm = {'leie': 'leieavtale-%s.pdf' % TERMS_VER, 'dpa': 'databehandleravtale-%s.pdf' % TERMS_VER, 'tv': ('vilkar-%s.pdf' if l == 'no' else 'terms-%s.pdf') % v}[k]
+        nm = {'dpa': 'databehandleravtale-%s.pdf' % TERMS_VER, 'tv': ('vilkar-%s.pdf' if l == 'no' else 'terms-%s.pdf') % v}[k]
         return '<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (prefix, nm, txt) if prefix is not None else txt
     return _TOK.sub(f, t)
 def legal_page(pg):
@@ -1044,7 +1006,7 @@ def alts(h, l):
     return h
 
 def jsonld(l, page):
-    org = {"@type": ["Organization", "ProfessionalService", "LocalBusiness"], "@id": SITE + "/#org", "image": SITE + "/assets/og-image.jpg", "priceRange": "499–34 900 NOK", "identifier": {"@type": "PropertyValue", "propertyID": "Organisasjonsnummer", "value": "938905347"}, "geo": {"@type": "GeoCoordinates", "latitude": 58.7343, "longitude": 5.6517}, "name": "Filigrana Digital", "url": SITE + "/", "logo": SITE + "/assets/logo.png",
+    org = {"@type": ["Organization", "ProfessionalService", "LocalBusiness"], "@id": SITE + "/#org", "image": SITE + "/assets/og-image.jpg", "priceRange": "14 900–34 900 NOK", "identifier": {"@type": "PropertyValue", "propertyID": "Organisasjonsnummer", "value": "938905347"}, "geo": {"@type": "GeoCoordinates", "latitude": 58.7343, "longitude": 5.6517}, "name": "Filigrana Digital", "url": SITE + "/", "logo": SITE + "/assets/logo.png",
            "description": META[l]['home'][1], "areaServed": {"@type": "Country", "name": "Norway"}, "address": {"@type": "PostalAddress", "postalCode": "4344", "addressLocality": "Bryne", "addressRegion": "Rogaland", "addressCountry": "NO"}, "email": "post@filigranadigital.no", "sameAs": ["https://www.instagram.com/filigrana_digital/", "https://www.facebook.com/profile.php?id=61596969951692"], "telephone": "+4746369563", "knowsLanguage": ["nb", "en"],
            "telephone": "+4746369563", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "post@filigranadigital.no", "telephone": "+4746369563", "areaServed": "NO", "availableLanguage": ["Norwegian", "English"]}}
     if page == 'about' and REVIEWS:
@@ -1070,7 +1032,7 @@ def jsonld(l, page):
         _pk = url(l, 'packages'); _svs = []
         for _i, _anc, _typ, _spec in ((1, 'buy', 'Website development', {"@type": "PriceSpecification", "minPrice": 14900, "priceCurrency": "NOK", "valueAddedTaxIncluded": False}),
                                       (2, 'redesign', 'Website redesign', {"@type": "PriceSpecification", "minPrice": 14900, "priceCurrency": "NOK", "valueAddedTaxIncluded": False}),
-                                      (3, 'rent', 'Website rental', {"@type": "UnitPriceSpecification", "price": 499, "priceCurrency": "NOK", "unitCode": "MON", "billingDuration": 1, "valueAddedTaxIncluded": False})):
+                                      (3, 'instalments', 'Website development, 12 monthly payments', {"@type": "UnitPriceSpecification", "price": 1242, "priceCurrency": "NOK", "unitCode": "MON", "billingDuration": 12, "billingIncrement": 1, "valueAddedTaxIncluded": False})):
             _svs.append({"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/#svc-" + _anc, "name": D[l]['rc%d' % _i], "serviceType": _typ, "description": D[l]['rc%dt' % _i],
                          "provider": {"@id": SITE + "/#org"}, "areaServed": {"@type": "Country", "name": "Norway"}, "inLanguage": HL[l], "url": _pk,
                          "offers": {"@type": "Offer", "url": _pk, "priceCurrency": "NOK", "priceSpecification": _spec}})
@@ -1084,14 +1046,11 @@ def jsonld(l, page):
         for nm_k, dk, price in (('rds1', 'rdd', 14900), ('rds2', 'rdd2', 24900), ('sh1', 'xd3', 34900)):
             offers.append({"@type": "Offer", "name": D[l][nm_k], "description": D[l][dk], "priceCurrency": "NOK", "url": url(l, 'packages'),
                            "priceSpecification": {"@type": "PriceSpecification", "minPrice": price, "priceCurrency": "NOK", "valueAddedTaxIncluded": False}})
-        for nm_k, price in (('rn1', 499), ('rn2', 990), ('rn3', 1790)):
-            offers.append({"@type": "Offer", "name": D[l]['rnPre'] + ' ' + D[l][nm_k], "description": D[l]['rd' + nm_k[-1]], "priceCurrency": "NOK", "url": url(l, 'packages') + '#rent-plans',
-                           "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "NOK", "unitCode": "MON", "billingDuration": 1, "valueAddedTaxIncluded": False}})
         for i, price in ((1, 490), (2, 1490), (3, 3490)):
             offers.append({"@type": "Offer", "name": D[l]['spPre'] + ' ' + D[l]['sn%d' % i], "description": D[l]['sd%d' % i], "priceCurrency": "NOK", "url": url(l, 'packages'),
                            "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "NOK", "unitCode": "MON", "billingDuration": 1, "valueAddedTaxIncluded": False}})
         g.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": HL[l], "mainEntity": [{"@type": "Question", "name": D[l]['pf%d' % i], "acceptedAnswer": {"@type": "Answer", "text": D[l]['pa%d' % i]}} for i in range(1, 7)]})
-        g.append({"@context": "https://schema.org", "@type": "Service", "@id": url(l, 'packages') + "#service", "isRelatedTo": [{"@id": SITE + "/#svc-buy"}, {"@id": SITE + "/#svc-redesign"}, {"@id": SITE + "/#svc-rent"}], "url": url(l, 'packages'), "name": META[l]['packages'][0].split(' | ')[0], "provider": {"@id": SITE + "/#org"}, "areaServed": "NO", "inLanguage": HL[l], "offers": offers})
+        g.append({"@context": "https://schema.org", "@type": "Service", "@id": url(l, 'packages') + "#service", "isRelatedTo": [{"@id": SITE + "/#svc-buy"}, {"@id": SITE + "/#svc-redesign"}, {"@id": SITE + "/#svc-instalments"}], "url": url(l, 'packages'), "name": META[l]['packages'][0].split(' | ')[0], "provider": {"@id": SITE + "/#org"}, "areaServed": "NO", "inLanguage": HL[l], "offers": offers})
     return ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') for x in g)
 
 import shutil as _sh
@@ -1262,6 +1221,8 @@ RewriteRule ^\.well-known/ - [L]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\.filigranadigital\.no$ [NC]
 RewriteRule ^ https://www.filigranadigital.no%{REQUEST_URI} [R=301,L]
+RewriteRule ^no/kjope-eller-leie-nettside\.html$ /no/betale-samlet-eller-i-12-deler.html [R=301,L]
+RewriteRule ^en/buy-or-rent-a-website\.html$ /en/pay-in-full-or-in-12-instalments.html [R=301,L]
 # 2) Forsiden: velg språk etter nettleseren. Norsk er standard (også når språk ikke er oppgitt).
 RewriteCond %{HTTP:Accept-Language} !^$
 RewriteCond %{HTTP:Accept-Language} !^(nb|no|nn) [NC]
