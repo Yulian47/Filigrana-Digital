@@ -32,13 +32,13 @@ OVR = {
  'cWeb': ("Website", "Nettside"), 'cApp': ("Online store", "Nettbutikk"), 'cMob': ("Visual identity & logo", "Visuell profil og logo"),
  'cUx': ("Ads (Meta)", "Annonser (Meta)"), 'cCloud': ("SEO & AI search", "SEO og AI-søk"), 'cAuto': ("Copywriting", "Tekster"),
  'cInt': ("Booking & integrations", "Booking og integrasjoner"), 'cSup': ("Hosting & support", "Hosting og drift"),
- 'oPkg1': ("Start – 14 900 NOK", "Start – 14 900 kr"), 'oPkg2': ("Growth – 21 900 NOK", "Vekst – 21 900 kr"),
- 'oPkg3': ("Complete – 29 900 NOK", "Komplett – 29 900 kr"), 'oPkg4': ("Online store (quote)", "Nettbutikk (tilbud)"),
+ 'oPkg1': ("Start – 14 900 NOK", "Start – 14 900 kr"), 'oPkg2': ("Business – 21 900 NOK", "Business – 21 900 kr"),
+ 'oPkg3': ("Premium – 29 900 NOK", "Premium – 29 900 kr"), 'oPkg4': ("Online store (quote)", "Nettbutikk (tilbud)"),
  # сторінка пакетів
  'pkT': ("Three packages. Fixed prices.", "Tre pakker. Faste priser."),
  'pkLead': ("All prices exclude VAT. Half is paid at signing and the rest at launch. No hidden costs.", "Alle priser er eksklusive mva. Halvparten betales ved signering og resten ved lansering. Ingen skjulte kostnader."),
  'tag1': ("Be seen", "Bli synlig"), 'tag2': ("Be clear", "Bli tydelig"), 'tag3': ("Be noticed", "Bli lagt merke til"),
- 'pn1': ("Start", "Start"), 'pn2': ("Growth", "Vekst"), 'pn3': ("Complete", "Komplett"),
+ 'pn1': ("Start", "Start"), 'pn2': ("Business", "Business"), 'pn3': ("Premium", "Premium"),
  'pd1': ("A professional website that makes your business visible and easy to contact.", "En profesjonell nettside som gjør bedriften synlig og enkel å kontakte."),
  'pd2': ("A website with sharp messaging that shows why customers should choose you.", "En nettside med tydelige budskap som viser hvorfor kundene bør velge deg."),
  'pd3': ("Brand, website and ads that help you reach new customers.", "Profil, nettside og annonser som hjelper deg å nå nye kunder."),
@@ -75,7 +75,7 @@ OVR = {
  'sumQuote': ("Quote on request", "Tilbud etter forespørsel"), 'sumPerMo': ("/ month", "/ mnd"),
  'sumUnsure': ("Choose a package above, or tell us what you need and we will suggest one.", "Velg en pakke over, eller fortell hva du trenger, så foreslår vi en."),
  'pIn1': ("Includes:", "Inneholder:"),
- 'pIn2': ("Everything in Start, and:", "Alt i Start, og:"), 'pIn3': ("Everything in Growth, and:", "Alt i Vekst, og:"),
+ 'pIn2': ("Everything in Start, and:", "Alt i Start, og:"), 'pIn3': ("Everything in Business, and:", "Alt i Business, og:"),
  'p1a': ("Website for computer, tablet and mobile", "Nettside tilpasset PC, nettbrett og mobil"),
  'p1b': ("Fast, and built to be found in search", "Rask og bygget for å bli funnet i søk"),
  'p1c': ("Colours and fonts from your description", "Farger og fonter etter din beskrivelse"),
@@ -97,7 +97,7 @@ OVR = {
  'p3f': ("Conversion tracking and a login to visitor statistics", "Sporing av henvendelser og innlogging til besøksstatistikk"),
  'p3g': ("First month followed up with a report", "Første måned fulgt opp med rapport"),
  'pTime': ("Delivery in 2–4 weeks", "Leveranse på 2–4 uker"),
- 'pc1': ("Choose Start", "Velg Start"), 'pc2': ("Choose Growth", "Velg Vekst"), 'pc3': ("Choose Complete", "Velg Komplett"),
+ 'pc1': ("Choose Start", "Velg Start"), 'pc2': ("Choose Business", "Velg Business"), 'pc3': ("Choose Premium", "Velg Premium"),
  'exT': ("After launch, and online stores.", "Etter lansering, og nettbutikk."),
  'exL': ("Extras", "Tillegg"),
  'hs1': ("Hosting", "Hosting"),
@@ -119,11 +119,11 @@ FAQ = [
   "Send a request through the form or write to us. We agree on scope and package, and after signing you fill in an online brief and we get started.",
   "Send en forespørsel i skjemaet eller skriv til oss. Vi blir enige om omfang og pakke, og etter signering fyller du ut en brief på nett, så setter vi i gang."),
  ("What does a website cost?", "Hva koster en nettside?",
-  "Start is 14 900 NOK, Growth 21 900 NOK and Complete 29 900 NOK, all excluding VAT and at a fixed price. Online stores are priced on request.",
-  "Start koster 14 900 kr, Vekst 21 900 kr og Komplett 29 900 kr, alle eksklusive mva. og til fastpris. Nettbutikk prises etter forespørsel."),
+  "Start is 14 900 NOK, Business 21 900 NOK and Premium 29 900 NOK, all excluding VAT and at a fixed price. Online stores are priced on request.",
+  "Start koster 14 900 kr, Business 21 900 kr og Premium 29 900 kr, alle eksklusive mva. og til fastpris. Nettbutikk prises etter forespørsel."),
  ("How long does it take?", "Hvor lang tid tar det?",
-  "Start usually takes 2–3 weeks and Growth and Complete 2–4 weeks from the day we receive your brief, as long as you give feedback within three working days at each approval: the SEO plan, the design and the finished site.",
-  "Start tar vanligvis 2–3 uker, og Vekst og Komplett 2–4 uker fra vi har mottatt briefen, forutsatt at du gir tilbakemelding innen tre virkedager ved hvert godkjenningspunkt: SEO-planen, designet og den ferdige siden."),
+  "Start usually takes 2–3 weeks and Business and Premium 2–4 weeks from the day we receive your brief, as long as you give feedback within three working days at each approval: the SEO plan, the design and the finished site.",
+  "Start tar vanligvis 2–3 uker, og Business og Premium 2–4 uker fra vi har mottatt briefen, forutsatt at du gir tilbakemelding innen tre virkedager ved hvert godkjenningspunkt: SEO-planen, designet og den ferdige siden."),
  ("Who owns the website?", "Hvem eier nettsiden?",
   "You do, once the project is paid. Code, design, content and the domain, which is registered in your name from day one.",
   "Det gjør du, når prosjektet er betalt. Kode, design, innhold og domene, som registreres i ditt navn fra dag én."),
@@ -318,7 +318,7 @@ OVR.update({
  'sv1': ("Website redesign", "Redesign av nettside"),
  'sv1p': ("A fresh look and better performance for your existing site, keeping what works and your search rankings.", "Ny drakt og bedre ytelse for dagens nettside, der vi beholder det som fungerer og søkeplasseringene dine."),
  'sv2': ("New website", "Ny nettside"),
- 'sv2p': ("Choose one of three fixed-price packages: Start, Growth or Complete.", "Velg en av tre pakker til fast pris: Start, Vekst eller Komplett."),
+ 'sv2p': ("Choose one of three fixed-price packages: Start, Business or Premium.", "Velg en av tre pakker til fast pris: Start, Business eller Premium."),
  'sv3': ("Website rental", "Nettside i leie"),
  'sv3p': ("A website for a monthly fee from 499 NOK. Free creation, hosting and support included. Signed contract, minimum 12 months.", "En nettside for en månedlig avgift fra 499 kr. Gratis opprettelse, hosting og støtte inkludert. Skriftlig avtale, minimum 12 måneder."),
  'sv4': ("Extra services", "Tilleggstjenester"),
@@ -369,8 +369,8 @@ OVR.update({
  'pa2': ("Yes, there is no setup fee. Each plan includes a set number of pages, services and monthly changes. Work beyond that is billed separately, for example an extra page from 500 NOK or an extra hour for 800 NOK.", "Ja, det er ingen oppstartsavgift. Hver plan inneholder et bestemt antall sider, tjenester og endringer per måned. Arbeid utover dette faktureres separat, for eksempel en ekstra side fra 500 kr eller en ekstra time for 800 kr."),
 })
 FAQ[1] = ("What does a website cost?", "Hva koster en nettside?",
-  "Start is 14 900 NOK, Growth 21 900 NOK and Complete 29 900 NOK, all excluding VAT and at a fixed price. Redesign starts at 14 900 NOK and online stores at 29 900 NOK. Prefer a monthly fee? Rental plans start at 499 NOK a month with free creation.",
-  "Start koster 14 900 kr, Vekst 21 900 kr og Komplett 29 900 kr, alle eksklusive mva. og til fastpris. Redesign starter på 14 900 kr og nettbutikk på 29 900 kr. Foretrekker du månedlig avgift? Leieplanene starter på 499 kr i måneden med gratis opprettelse.")
+  "Start is 14 900 NOK, Business 21 900 NOK and Premium 29 900 NOK, all excluding VAT and at a fixed price. Redesign starts at 14 900 NOK and online stores at 29 900 NOK. Prefer a monthly fee? Rental plans start at 499 NOK a month with free creation.",
+  "Start koster 14 900 kr, Business 21 900 kr og Premium 29 900 kr, alle eksklusive mva. og til fastpris. Redesign starter på 14 900 kr og nettbutikk på 29 900 kr. Foretrekker du månedlig avgift? Leieplanene starter på 499 kr i måneden med gratis opprettelse.")
 FAQ[4] = ("What does it cost after launch?", "Hva koster det etter lansering?",
   "After launch you can choose a support plan: Basic 490, Standard 1 490 or Premium 3 290 NOK a month, with no binding. Rental plans already include hosting and support.",
   "Etter lansering kan du velge en driftspakke: Basis 490, Standard 1 490 eller Premium 3 290 kr i måneden, uten binding. Leieplanene inkluderer allerede hosting og støtte.")
@@ -452,14 +452,14 @@ if not globals().get('EXTRAS_ENABLED', True):
 # ───────── FAQ: 6 популярних питань (за зразком конкурента, з нашими цінами) ─────────
 FAQ[:] = [
  ("How long does it take to make a website for a business?", "Hvor lang tid tar det å lage nettside for bedrift?",
-  "Start usually takes 2–3 weeks, and Growth and Complete 2–4 weeks, from the day we receive your brief. The time depends on how quickly you send texts and images, how many pages you need, and feedback within three working days at each approval: the SEO plan, the design and the finished site.",
-  "Start tar vanligvis 2–3 uker, og Vekst og Komplett 2–4 uker, fra vi har mottatt briefen. Tiden avhenger av hvor raskt du sender tekster og bilder, hvor mange sider du trenger, og tilbakemelding innen tre virkedager ved hvert godkjenningspunkt: SEO-planen, designet og den ferdige siden."),
+  "Start usually takes 2–3 weeks, and Business and Premium 2–4 weeks, from the day we receive your brief. The time depends on how quickly you send texts and images, how many pages you need, and feedback within three working days at each approval: the SEO plan, the design and the finished site.",
+  "Start tar vanligvis 2–3 uker, og Business og Premium 2–4 uker, fra vi har mottatt briefen. Tiden avhenger av hvor raskt du sender tekster og bilder, hvor mange sider du trenger, og tilbakemelding innen tre virkedager ved hvert godkjenningspunkt: SEO-planen, designet og den ferdige siden."),
  ("What does a website for a business cost?", "Hva koster det å lage nettside for bedrift?",
-  "We have fixed prices, with no hourly rates or surprises: Start 14 900 NOK, Growth 21 900 NOK and Complete 29 900 NOK, all excluding VAT. Redesign starts at 14 900 NOK and online stores at 29 900 NOK. Prefer a monthly fee? Rental plans start at 499 NOK a month with free creation, hosting and support, minimum 12 months.",
-  "Vi har faste priser, uten timepriser eller overraskelser: Start 14 900 kr, Vekst 21 900 kr og Komplett 29 900 kr, alle eksklusive mva. Redesign starter på 14 900 kr og nettbutikk på 29 900 kr. Foretrekker du månedlig avgift? Leieplanene starter på 499 kr i måneden med gratis opprettelse, hosting og støtte, minimum 12 måneder."),
+  "We have fixed prices, with no hourly rates or surprises: Start 14 900 NOK, Business 21 900 NOK and Premium 29 900 NOK, all excluding VAT. Redesign starts at 14 900 NOK and online stores at 29 900 NOK. Prefer a monthly fee? Rental plans start at 499 NOK a month with free creation, hosting and support, minimum 12 months.",
+  "Vi har faste priser, uten timepriser eller overraskelser: Start 14 900 kr, Business 21 900 kr og Premium 29 900 kr, alle eksklusive mva. Redesign starter på 14 900 kr og nettbutikk på 29 900 kr. Foretrekker du månedlig avgift? Leieplanene starter på 499 kr i måneden med gratis opprettelse, hosting og støtte, minimum 12 måneder."),
  ("Is SEO included in the price?", "Er SEO inkludert i prisen?",
-  "Yes, the foundation is. Every website is fast and built to be found in search. In Growth and Complete we also make a plan for being found on Google and in AI search before the design, and set up Google Search Console. Good results usually need continuous work, which we can agree on separately.",
-  "Ja, grunnlaget er inkludert. Alle nettsider er raske og bygget for å bli funnet i søk. I Vekst og Komplett lager vi i tillegg en plan for å bli funnet på Google og i AI-søk før designet, og setter opp Google Search Console. Gode resultater krever ofte løpende arbeid, som vi kan avtale separat."),
+  "Yes, the foundation is. Every website is fast and built to be found in search. In Business and Premium we also make a plan for being found on Google and in AI search before the design, and set up Google Search Console. Good results usually need continuous work, which we can agree on separately.",
+  "Ja, grunnlaget er inkludert. Alle nettsider er raske og bygget for å bli funnet i søk. I Business og Premium lager vi i tillegg en plan for å bli funnet på Google og i AI-søk før designet, og setter opp Google Search Console. Gode resultater krever ofte løpende arbeid, som vi kan avtale separat."),
  ("Can I update the website myself after launch?", "Kan jeg oppdatere nettsiden selv etter lansering?",
   "Yes. You get a simple CMS and training, so you can edit texts and images without any coding skills. Prefer us to do it? Support and rental plans include time for changes.",
   "Ja. Du får et enkelt publiseringssystem og opplæring, så du kan endre tekster og bilder uten kodekunnskaper. Vil du heller at vi gjør det? Drifts- og leiepakkene inkluderer tid til endringer."),
@@ -635,7 +635,7 @@ _para_after(LEGAL['no']['privacy'], 'Hva vi behandler', 'Utkast til brief', "På
 _para_after(LEGAL['en']['privacy'], 'What we process', 'Brief draft', "Reminder. After you send the contact form we store your name, email address, language, selected package and reference code on the server for up to 45 days. If you have not filled in the brief after three days, we send one reminder. Legal basis: Article 6(1)(b) and (f) (following up your enquiry).")
 OVR.update({'nBlog': ("Blog", "Blogg")})
 
-# ═════════ Priser v2 (grudden 2026): Vekst 24 900, Komplett 34 900, Nettbutikk fra 34 900, Redesign Mini/Pluss, Business 990, Premium 1 790, Proff 3 490, Starter-binding, tillegg ═════════
+# ═════════ Priser v2 (grudden 2026): Business 24 900, Premium 34 900, Nettbutikk fra 34 900, Redesign Mini/Pluss, Business 990, Premium 1 790, Proff 3 490, Starter-binding, tillegg ═════════
 TERMS_VER = '2026-12-02.2'
 TERMS_OLD = ['2026-11-18', '2026-12-02']
 def _v2(t):
@@ -652,7 +652,7 @@ OVR.update({
  'rdd': ("A fresh look and better performance for your existing website (up to 5 pages), keeping what works and your search rankings.", "Ny drakt og bedre ytelse for dagens nettside (opptil 5 sider), der vi beholder det som fungerer og søkeplasseringene dine."),
  'rdd2': ("A bigger redesign: up to 10 pages, texts rewritten for you and an SEO plan, keeping what works and your search rankings.", "Et større redesign: opptil 10 sider, tekster skrevet om for deg og SEO-plan, der vi beholder det som fungerer og søkeplasseringene dine."),
  'rdq1': ("Up to 10 pages", "Opptil 10 sider"), 'rdq2': ("Texts rewritten for you", "Tekster skrevet om for deg"), 'rdq3': ("SEO plan: keywords, structure and priorities", "SEO-plan: søkeord, struktur og prioriteringer"),
- # Komplett uten logo/profil
+ # Premium uten logo/profil
  'pd3': ("Website and ads that help you reach new customers. A logo and brand manual can be added from 7 900 NOK.", "Nettside og annonser som hjelper deg å nå nye kunder. Logo og profilmanual kan legges til fra 7 900 kr."),
  # Nettbutikk
  'x3a': ("Shopify store with your own design, up to 30 products", "Nettbutikk i Shopify med eget design, opptil 30 produkter"),
@@ -693,7 +693,7 @@ OVR['pkT'] = ("Pick a website package. Fixed prices.", "Velg nettsidepakke. Fast
 # ═════════ Pakker-siden: variant A ═════════
 OVR.update({
  'pvLead': ("All prices exclude VAT. Half is paid at signing and the rest at launch. No hidden costs.", "Alle priser er eksklusive mva. Halvparten betales ved signering og resten ved lansering. Ingen skjulte kostnader."),
- 'pvAll1': ("Everything in Start", "Alt i Start"), 'pvAll2': ("Everything in Growth", "Alt i Vekst"),
+ 'pvAll1': ("Everything in Start", "Alt i Start"), 'pvAll2': ("Everything in Business", "Alt i Business"),
  'pvOth': ("Other needs", "Andre behov"),
  'pvO1p': ("from 14 900 NOK", "fra 14 900 kr"), 'pvO1d': ("A fresh look for your current website, up to 5 pages, with redirects and an SEO check.", "Ny drakt for dagens nettside, opptil 5 sider, med omdirigeringer og SEO-sjekk."),
  'pvO2p': ("from 24 900 NOK", "fra 24 900 kr"), 'pvO2d': ("Up to 10 pages, texts rewritten for you and an SEO plan.", "Opptil 10 sider, tekster skrevet om og SEO-plan."),
@@ -727,7 +727,7 @@ OVR.update({
  'rcLead': ("We work fully online, so it does not matter where in Norway your business is based. You fill in a brief, approve the plan, the design and the finished site, and we handle the rest, with fixed prices and a reply within one business day.",
             "Vi jobber helt digitalt, så det spiller ingen rolle hvor i landet bedriften din holder til. Du fyller ut en brief på nett, godkjenner planen, designet og den ferdige siden, og vi tar oss av resten, med faste priser og svar innen én virkedag."),
  'rc1': ("Buy a website", "Kjøp nettside"), 'rc1p': ("from 14 900 NOK", "fra 14 900 kr"),
- 'rc1t': ("Start, Growth or Complete at a fixed price, excluding VAT. Built for search from day one.", "Start, Vekst eller Komplett til fast pris, eksklusive mva. Bygget for søk fra første dag."),
+ 'rc1t': ("Start, Business or Premium at a fixed price, excluding VAT. Built for search from day one.", "Start, Business eller Premium til fast pris, eksklusive mva. Bygget for søk fra første dag."),
  'rc2': ("Redesign", "Redesign"), 'rc2p': ("from 14 900 NOK", "fra 14 900 kr"),
  'rc2t': ("A fresh look for your current website without losing your Google rankings.", "Ny drakt på dagens nettside uten å miste plasseringene dine på Google."),
  'rc3': ("Rent a website", "Leie nettside"), 'rc3p': ("from 499 NOK/month", "fra 499 kr/mnd"),
@@ -744,7 +744,7 @@ _para_after(LEGAL['no']['cookies'], 'Hva vi bruker', 'fg-brief-draft', "fg-ai �
 _para_after(LEGAL['en']['cookies'], 'What we use', 'fg-brief-draft', "fg-ai — your conversation with the AI assistant, kept in the browser's sessionStorage while the tab is open so the conversation continues when you change page. It is not sent to us for storage and is deleted when you close the tab or press \"New chat\".")
 
 # ═════════ Delbetaling (desember 2026): leie fases ut; kjøp samlet eller i 12 like månedlige betalinger, rentefritt ═════════
-# Månedlig beløp (eks. mva.): Start 14 900 → 1 242, Vekst 24 900 → 2 075, Komplett 34 900 → 2 908.
+# Månedlig beløp (eks. mva.): Start 14 900 → 1 242, Business 24 900 → 2 075, Premium 34 900 → 2 908.
 OVR_LATE = {
  'hLabel': ("Websites, redesign and instalment plans for businesses", "Nettside, redesign og delbetaling for bedrifter"),
  'hLead': ("We redesign existing websites and build new ones at a fixed price. Pay in full or in 12 equal monthly payments, with no interest.",
@@ -768,8 +768,8 @@ OVR_LATE = {
  'spLead': ("For websites you own. Choose how much time we spend keeping your site secure, fast and improving.", "For nettsider du eier. Velg hvor mye tid vi bruker på å holde siden trygg, rask og i utvikling."),
  'pfL': ("Questions about payment", "Spørsmål om betaling"), 'pfT': ("Pay in full or in 12 parts — common questions.", "Betale samlet eller i 12 deler – vanlige spørsmål."),
  'pf1': ("Can I pay in instalments?", "Kan jeg betale i deler?"),
- 'pa1': ("Yes. You can pay the full price, or split it into 12 equal monthly payments with no interest and no fees. Start is 14 900 NOK or 12 × 1 242 NOK, Growth 24 900 NOK or 12 × 2 075 NOK, and Complete 34 900 NOK or 12 × 2 908 NOK, all excluding VAT.",
-         "Ja. Du kan betale hele prisen samlet, eller dele den i 12 like månedlige betalinger uten renter og gebyrer. Start koster 14 900 kr eller 12 × 1 242 kr, Vekst 24 900 kr eller 12 × 2 075 kr og Komplett 34 900 kr eller 12 × 2 908 kr, alle eksklusive mva."),
+ 'pa1': ("Yes. You can pay the full price, or split it into 12 equal monthly payments with no interest and no fees. Start is 14 900 NOK or 12 × 1 242 NOK, Business 24 900 NOK or 12 × 2 075 NOK, and Premium 34 900 NOK or 12 × 2 908 NOK, all excluding VAT.",
+         "Ja. Du kan betale hele prisen samlet, eller dele den i 12 like månedlige betalinger uten renter og gebyrer. Start koster 14 900 kr eller 12 × 1 242 kr, Business 24 900 kr eller 12 × 2 075 kr og Premium 34 900 kr eller 12 × 2 908 kr, alle eksklusive mva."),
  'pf2': ("How does it work, step by step?", "Hvordan fungerer det, steg for steg?"),
  'pa2': ("You fill in a brief and get a free demo of your front page within 3 days. If you like it, you accept the offer and pay: 50 % if you pay in full, or the first of the 12 payments if you split. Then we build the rest of the site. If the demo is not for you, you owe nothing.",
          "Du fyller ut en brief og får en gratis demo av forsiden din innen 3 dager. Liker du den, aksepterer du tilbudet og betaler: 50 % hvis du betaler samlet, eller den første av 12 betalinger hvis du deler opp. Deretter bygger vi resten av nettsiden. Er ikke demoen noe for deg, skylder du ingenting."),
@@ -788,8 +788,8 @@ OVR_LATE = {
  'rc3': ("Pay in 12 parts", "Betal i 12 deler"), 'rc3p': ("from 1 242 NOK/month", "fra 1 242 kr/mnd"),
  'rc3t': ("Any package split into 12 equal monthly payments. No interest, no fees.", "Alle pakker delt i 12 like månedlige betalinger. Uten renter og gebyrer."),
  'rcC': ("Buy outright or pay in 12 parts?", "Kjøpe samlet eller betale i 12 deler?"),
- 'a2': ("We have fixed prices, with no hourly rates or surprises: Start 14 900 NOK, Growth 24 900 NOK and Complete 34 900 NOK, all excluding VAT. Redesign starts at 14 900 NOK and online stores at 34 900 NOK. You can pay in full or split the price into 12 equal monthly payments, with no interest and no fees.",
-        "Vi har faste priser, uten timepriser eller overraskelser: Start 14 900 kr, Vekst 24 900 kr og Komplett 34 900 kr, alle eksklusive mva. Redesign starter på 14 900 kr og nettbutikk på 34 900 kr. Du kan betale samlet eller dele prisen i 12 like månedlige betalinger, uten renter og gebyrer."),
+ 'a2': ("We have fixed prices, with no hourly rates or surprises: Start 14 900 NOK, Business 24 900 NOK and Premium 34 900 NOK, all excluding VAT. Redesign starts at 14 900 NOK and online stores at 34 900 NOK. You can pay in full or split the price into 12 equal monthly payments, with no interest and no fees.",
+        "Vi har faste priser, uten timepriser eller overraskelser: Start 14 900 kr, Business 24 900 kr og Premium 34 900 kr, alle eksklusive mva. Redesign starter på 14 900 kr og nettbutikk på 34 900 kr. Du kan betale samlet eller dele prisen i 12 like månedlige betalinger, uten renter og gebyrer."),
  'a4': ("Yes. You get a simple CMS and training, so you can edit texts and images without any coding skills. Prefer us to do it? Support plans include time for changes.",
         "Ja. Du får et enkelt publiseringssystem og opplæring, så du kan endre tekster og bilder uten kodekunnskaper. Vil du heller at vi gjør det? Driftspakkene inkluderer tid til endringer."),
  'a5': ("When you buy a website package, you get free support for the first 30 days after launch. After that you can choose a support plan with no binding: Secure 490, Active 1 490 or Pro 3 490 NOK a month, with time for maintenance and improvements. You can always contact us.",
@@ -841,8 +841,8 @@ for _l in ('no', 'en'):
 # Om oss
 _sec_replace(LEGAL['no']['about'], 'Hvem vi er', ("Hvem vi er", ["Filigrana Digital er et norsk IT-selskap i Bryne, Rogaland (org.nr. 938 905 347). Vi hjelper bedrifter i Bryne, på Jæren, i Stavanger-regionen og i resten av Norge. Vi redesigner eksisterende nettsider og bygger nye til fast pris, som kan betales samlet eller i 12 like månedlige betalinger, med støtte og løpende forbedringer."]))
 _sec_replace(LEGAL['en']['about'], 'Who we are', ("Who we are", ["Filigrana Digital is a Norwegian IT company based in Bryne, Rogaland (org. no. 938 905 347). We help businesses in Bryne, on Jæren, in the Stavanger region and across Norway. We redesign existing websites and build new ones at a fixed price, payable in full or in 12 equal monthly payments, with support and ongoing improvements."]))
-_sec_replace(LEGAL['no']['about'], 'Hva vi tilbyr', ("Hva vi tilbyr", ["Redesign av eksisterende nettsider, nye nettsider i tre pakker (Start, Vekst og Komplett) og nettbutikk, med mulighet for å betale samlet eller i 12 like månedlige betalinger uten renter, gratis demo av forsiden først, SEO-oppsett og driftspakker. Se pakker og priser."]))
-_sec_replace(LEGAL['en']['about'], 'What we offer', ("What we offer", ["Redesign of existing websites, new websites in three packages (Start, Growth and Complete) and online stores, with the option to pay in full or in 12 equal monthly payments with no interest, a free demo of your front page first, SEO setup and support plans. See packages and prices."]))
+_sec_replace(LEGAL['no']['about'], 'Hva vi tilbyr', ("Hva vi tilbyr", ["Redesign av eksisterende nettsider, nye nettsider i tre pakker (Start, Business og Premium) og nettbutikk, med mulighet for å betale samlet eller i 12 like månedlige betalinger uten renter, gratis demo av forsiden først, SEO-oppsett og driftspakker. Se pakker og priser."]))
+_sec_replace(LEGAL['en']['about'], 'What we offer', ("What we offer", ["Redesign of existing websites, new websites in three packages (Start, Business and Premium) and online stores, with the option to pay in full or in 12 equal monthly payments with no interest, a free demo of your front page first, SEO setup and support plans. See packages and prices."]))
 # Versjonshistorikk
 _vh = lambda l: [t for t, _ in LEGAL[l]['terms']].index('Versjon og endringshistorikk' if l == 'no' else 'Version and change history')
 LEGAL['no']['terms'][_vh('no')] = ("Versjon og endringshistorikk", [
