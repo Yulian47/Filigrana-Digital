@@ -179,6 +179,9 @@ def about_page_k():
                   e(a['ctL']), e(a['ctT']), e(a['ctP']), e(a['ctB']), facts)
     return out
 
+HOLO_ALT = {'no': 'Yulian, grunnlegger av Filigrana Digital, som 3D-hologram', 'en': 'Yulian, founder of Filigrana Digital, as a 3D hologram'}
+_HOLO_LOAD = '<script>(function(){var c=document.getElementById("fg-holo");if(!c)return;var done=0;function ld(){if(done)return;done=1;var s=document.createElement("script");s.src="../assets/holo.js";s.async=true;document.body.appendChild(s)}if("IntersectionObserver"in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();ld()}},{rootMargin:"200px"}).observe(c)}else ld()})();</script>'
+
 def about_page_p():
     out = {}
     for l, a in ABOUT.items():
@@ -187,7 +190,8 @@ def about_page_p():
         soc = ''.join('<li><a href="%s" target="_blank" rel="noopener me">%s</a></li>' % (u, n) for n, u in (('LinkedIn', P['linkedin']), ('Facebook', P['facebook']), ('Instagram', P['instagram'])) if u)
         av = ('<img class="oz-mono" style="object-fit:cover" src="../assets/img/%s" alt="%s" width="72" height="72">' % (P['photo'], P['name'])) if P['photo'] else '<span class="oz-mono" aria-hidden="true">%s</span>' % P['name'][:1]
         bio = ''.join('<p>%s</p>' % e(t) for t in a['peBio'])
-        person = '<div class="op-person"><div class="op-top">%s<div><b>%s</b><span>%s</span></div></div>%s<ul class="op-soc">%s</ul></div>' % (av, P['name'], e(a['peRole']), bio, soc)
+        holo = ('<figure class="op-holo"><canvas id="fg-holo" width="960" height="1059" role="img" aria-label="%s"></canvas></figure>' % e(HOLO_ALT[l]))
+        person = '<div class="op-side">' + holo + '<div class="op-person"><div class="op-top">%s<div><b>%s</b><span>%s</span></div></div>%s<ul class="op-soc">%s</ul></div></div>' % (av, P['name'], e(a['peRole']), bio, soc)
         prs = [(t, p) for _, t, p in a['pr']]
         card = lambda t, inner, cls='': '<article class="pv-card%s"><h3>%s</h3>%s</article>' % ((' ' + cls) if cls else '', e(t), inner)
         bullets = lambda lst: '<ul>%s</ul>' % ''.join('<li><span><b>%s</b><br>%s</span></li>' % (e(t), e(p)) for t, p in lst)
@@ -206,5 +210,5 @@ def about_page_p():
                   '<div class="pv-acc">%s%s%s%s</div>%s</div></section>') % (
                   e(a['label']), e(a['h1a']), e(a['h1b']), e(a['h1c']), e(a['lead']), btns, person, stats,
                   e(a['prT']), ''.join(card(t, '<p>%s</p>' % e(p), 'alt' if k % 2 else '') for k, (t, p) in enumerate(prs)), card(a['flT'], steps, 'pop'), rv,
-                  acc(a['vaT'], bullets(a['va'])), acc(a['teT'], tags(a['te'])), acc(a['arT'], '<p>%s</p>%s' % (e(a['arP']), tags(a['ar']))), acc(a['ctL'], '<dl class="pv-rows">%s</dl>' % det), cta)
+                  acc(a['vaT'], bullets(a['va'])), acc(a['teT'], tags(a['te'])), acc(a['arT'], '<p>%s</p>%s' % (e(a['arP']), tags(a['ar']))), acc(a['ctL'], '<dl class="pv-rows">%s</dl>' % det), cta) + _HOLO_LOAD
     return out
