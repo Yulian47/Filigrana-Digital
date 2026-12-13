@@ -8,8 +8,8 @@ _ICO = {
 }
 ABOUT = {
  'no': {
-  'label': 'Om Filigrana Digital', 'h1a': 'Nettsider med ', 'h1b': 'presisjon', 'h1c': ', bygget i Bryne.',
-  'lead': 'Filigrana Digital er et norsk IT-selskap i Bryne. Vi redesigner nettsider, bygger nye til fast pris, som du kan betale samlet eller i 12 like månedlige betalinger – slik at du kan konsentrere deg om bedriften, mens vi tar oss av resten.',
+  'label': 'Om Filigrana Digital', 'h1a': 'Nettsider med ', 'h1b': 'presisjon', 'h1c': ', for hele Norge og utover.',
+  'lead': 'Filigrana Digital er et norsk IT-selskap som jobber med bedrifter over hele Norge og utover. Vi redesigner nettsider, bygger nye til fast pris, som du kan betale samlet eller i 12 like månedlige betalinger – slik at du kan konsentrere deg om bedriften, mens vi tar oss av resten.',
   'chips': ['Bryne, Rogaland', 'Org.nr. 938 905 347', 'Norsk og engelsk'], 'cta1': 'Diskuter prosjektet', 'cta2': 'Se pakker',
   'stats': [('2–4', '', 'uker fra brief til lansering'), ('12', '', 'like månedlige betalinger, uten renter'), ('0', 'kr', 'i gebyrer for delbetaling'), ('30', '', 'dager gratis støtte etter lansering')],
   'prL': 'Våre prinsipper', 'prT': 'Slik jobber vi.',
@@ -20,13 +20,13 @@ ABOUT = {
   'flL': 'Prosessen', 'flT': 'Fra første henvendelse til lansering.',
   'fl': [('Brief på nett', 'En kort brief på nett om bedriften og kundene dine.'), ('SEO-plan', 'Søkeord, struktur og plan for å bli funnet.'), ('Design', 'Skisser og design du godkjenner underveis.'), ('Lansering', 'Nettsiden går live, med 30 dagers gratis støtte.')],
   'arL': 'Hvor vi hjelper', 'arT': 'Nettsider for bedrifter i hele Norge.',
-  'arP': 'Vi har base i Bryne, men jobber med bedrifter over hele Norge. Alt foregår på nett, fra brief til lansering, så det spiller ingen rolle hvor du holder til.',
+  'arP': 'Vi har base i Bryne, men jobber med bedrifter over hele Norge og i utlandet. Alt foregår på nett, fra brief til lansering, så det spiller ingen rolle hvor du holder til.',
   'ar': ['Hele Norge', 'Alt på nett', 'Norsk og engelsk', 'Fast pris'],
   'ctL': 'Kontakt', 'ctT': 'La oss komme i gang.', 'ctP': 'Fortell oss om prosjektet ditt, så svarer vi innen én virkedag.',
   'det': [('Sted', '4344 Bryne, Rogaland'), ('E-post', 'post@filigranadigital.no'), ('Telefon', '+47 46 36 95 63'), ('Org.nr.', '938 905 347')], 'ctB': 'Send en forespørsel'},
  'en': {
-  'label': 'About Filigrana Digital', 'h1a': 'Websites with ', 'h1b': 'precision', 'h1c': ', built in Bryne.',
-  'lead': 'Filigrana Digital is a Norwegian IT company in Bryne. We redesign websites, build new ones at a fixed price, which you can pay in full or in 12 equal monthly payments, so you can focus on your business while we take care of the rest.',
+  'label': 'About Filigrana Digital', 'h1a': 'Websites with ', 'h1b': 'precision', 'h1c': ', for all of Norway and beyond.',
+  'lead': 'Filigrana Digital is a Norwegian IT company working with businesses across Norway and beyond. We redesign websites, build new ones at a fixed price, which you can pay in full or in 12 equal monthly payments, so you can focus on your business while we take care of the rest.',
   'chips': ['Bryne, Rogaland', 'Org. no. 938 905 347', 'Norwegian and English'], 'cta1': 'Discuss your project', 'cta2': 'See packages',
   'stats': [('2–4', '', 'weeks from brief to launch'), ('12', '', 'equal monthly payments, no interest'), ('0', 'NOK', 'in fees for paying in instalments'), ('30', '', 'days of free support after launch')],
   'prL': 'Our principles', 'prT': 'How we work.',
@@ -37,7 +37,7 @@ ABOUT = {
   'flL': 'The process', 'flT': 'From first enquiry to launch.',
   'fl': [('Online brief', 'A short online brief about your business and customers.'), ('SEO plan', 'Keywords, structure and a plan for being found.'), ('Design', 'Sketches and designs you approve along the way.'), ('Launch', 'The site goes live, with 30 days of free support.')],
   'arL': 'Where we help', 'arT': 'Websites for businesses across Norway.',
-  'arP': 'We are based in Bryne but work with businesses across Norway. Everything is done online, from brief to launch, so it does not matter where you are.',
+  'arP': 'We are based in Bryne but work with businesses across Norway and abroad. Everything is done online, from brief to launch, so it does not matter where you are.',
   'ar': ['All of Norway', 'Everything online', 'Norwegian and English', 'Fixed price'],
   'ctL': 'Contact', 'ctT': "Let's get started.", 'ctP': 'Tell us about your project and we reply within one business day.',
   'det': [('Location', '4344 Bryne, Rogaland'), ('Email', 'post@filigranadigital.no'), ('Phone', '+47 46 36 95 63'), ('Org. no.', '938 905 347')], 'ctB': 'Send a request'},
@@ -193,6 +193,7 @@ def about_page_p():
         av = ('<img class="oz-mono" style="object-fit:cover" src="../assets/img/%s" alt="%s" width="72" height="72">' % (P['photo'], P['name'])) if P['photo'] else '<span class="oz-mono" aria-hidden="true">%s</span>' % P['name'][:1]
         bio = ''.join('<p>%s</p>' % e(t) for t in a['peBio'])
         holo = ('<figure class="op-holo"><canvas id="fg-holo" width="960" height="1059" role="img" aria-label="%s"></canvas></figure>' % e(HOLO_ALT[l]))
+        av = av if P['photo'] else ''
         person = '<div class="op-side">' + holo + '<div class="op-person"><div class="op-top">%s<div><b>%s</b><span>%s</span></div></div>%s<ul class="op-soc">%s</ul></div></div>' % (av, P['name'], e(a['peRole']), bio, soc)
         prs = [(t, p) for _, t, p in a['pr']]
         card = lambda t, inner, cls='': '<article class="pv-card%s"><h3>%s</h3>%s</article>' % ((' ' + cls) if cls else '', e(t), inner)

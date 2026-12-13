@@ -26,3 +26,14 @@
 @media(max-width:900px){.op-holo{width:min(100%,300px)}}
 .pv-hero:has(.op-side){align-items:start}.op-side{display:flex;flex-direction:column;gap:6px}.op-holo{width:min(100%,290px)!important;margin:-14px auto 0!important}
 @media(max-width:900px){.op-holo{width:min(100%,260px)!important;margin:0 auto!important}}
+
+.pv-hero .op-person{gap:0;padding:6px 0 0;background:none;border:0;box-shadow:none}
+.pv-hero .op-top{display:block;text-align:center;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid rgba(98,204,215,.16)}
+.pv-hero .op-top b{font-size:28px;font-weight:600;line-height:1.15}
+.pv-hero .op-top div span{display:block;margin-top:6px;font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.pv-hero .op-person p{font-size:15px;line-height:1.6;margin:0 0 10px}
+.pv-hero .op-person p:last-of-type{margin-bottom:0}
+.pv-hero .op-soc{justify-content:center;flex-wrap:wrap;margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(98,204,215,.16)}
+.pv-hero .op-soc a{padding:7px 15px;font-size:13px;border-color:rgba(98,204,215,.4);transition:background .2s,border-color .2s}
+.pv-hero .op-soc a:hover{background:rgba(98,204,215,.12);border-color:#62CCD7}
+@media(max-width:600px){.pv-hero .op-person{padding:4px 0 0}.pv-hero .op-top b{font-size:24px}}
