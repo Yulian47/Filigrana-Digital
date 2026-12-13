@@ -180,7 +180,9 @@ def about_page_k():
     return out
 
 HOLO_ALT = {'no': 'Yulian, grunnlegger av Filigrana Digital, som 3D-hologram', 'en': 'Yulian, founder of Filigrana Digital, as a 3D hologram'}
-_HOLO_LOAD = '<script>(function(){var c=document.getElementById("fg-holo");if(!c)return;var done=0;function ld(){if(done)return;done=1;var s=document.createElement("script");s.src="../assets/holo.js";s.async=true;document.body.appendChild(s)}if("IntersectionObserver"in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();ld()}},{rootMargin:"200px"}).observe(c)}else ld()})();</script>'
+import hashlib as _hl
+_HV = _hl.md5(open('/home/user/scratch/tools/static_assets/holo.js','rb').read()).hexdigest()[:8]
+_HOLO_LOAD = ('<script>(function(){var c=document.getElementById("fg-holo");if(!c)return;var done=0;function ld(){if(done)return;done=1;var s=document.createElement("script");s.src="../assets/holo.js?v=__HV__";s.async=true;document.body.appendChild(s)}if("IntersectionObserver"in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();ld()}},{rootMargin:"200px"}).observe(c)}else ld()})();</script>').replace('__HV__', _HV)
 
 def about_page_p():
     out = {}
