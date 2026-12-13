@@ -15,7 +15,7 @@ for(var i=0;i<N;i++){var an=rnd(i+3)*6.283,rd=SW*(.55+rnd(i+5)*.9);SX[i]=WX[i]+M
   var dx=WX[i]/SW,dy=WY[i]/SH;DL[i]=rnd(i+9)*.9+Math.hypot(dx,dy)*.5}
 var DUR=1.5,TOT=2.9;
 function ez(x){x=x<0?0:x>1?1:x;return 1-Math.pow(1-x,3)}
-var TEAL=[98,204,215],DEEP=[27,106,123],LIGHT=[205,241,244],AMB=[242,170,66];
+var BLU=[52,124,196],TEAL=[98,204,215],DEEP=[27,106,123],LIGHT=[205,241,244],AMB=[242,170,66];
 function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
 function rgba(c,a){return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')'}
 function frame(now){
@@ -38,7 +38,7 @@ function frame(now){
   for(var i=0;i<N;i++){
     var tn=PT[i]/255,p=PDs[i],sz=PS[i]/8*.78*(.18+1.0*Math.pow(tn,.9))*SC*(.35+.65*p);
     var ph=rnd(i+7)*6.283,a1=ph+rnd(i)*2.1,tw=settled?(.88+.12*Math.sin(t*1.1+ph*3)):1;
-    var base=PA[i]?AMB:mix(DEEP,TEAL,Math.min(1,tn*1.25));if(tn>.8&&!PA[i])base=mix(TEAL,LIGHT,(tn-.8)*3);
+    var base=PA[i]?AMB:mix(mix(DEEP,BLU,.55*(1-tn)*rnd(i+13)),TEAL,Math.min(1,tn*1.25));if(tn>.8&&!PA[i])base=mix(TEAL,LIGHT,(tn-.8)*3);
     var al=(.12+.88*Math.pow(tn,.85))*tw*Math.min(1,p*1.6);
     cx.fillStyle=rgba(base,al);cx.beginPath();
     for(var k=0;k<3;k++){var ang=a1+k*2.094;cx.lineTo(PXs[i]+Math.cos(ang)*sz,PYs[i]+Math.sin(ang)*sz*.92)}

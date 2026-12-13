@@ -24,10 +24,22 @@ for ex,ey in EYES: eyeg+=np.exp(-(((xx-ex)/44)**2+((yy-ey)/26)**2))
 brow=np.zeros((H0,W0))
 for ex,ey in [(350,292),(520,292)]: brow+=np.exp(-(((xx-ex)/70)**2+((yy-ey)/16)**2))
 eyeg=np.clip(eyeg,0,1);brow=np.clip(brow,0,1)
-imp=np.clip(imp+0.5*eyeg+0.25*brow,0,1)
-T=np.clip(T*(1-eyeg)+eyeg*np.clip(2.0*(T-0.10)+0.75*E,0,1),0,1)
+imp=np.clip(imp+0.2*eyeg+0.15*brow,0,1)
+def eyesyn(ex,ey):
+    global T
+    dx=(xx-ex);dy=(yy-ey)
+    op=np.clip(1-np.sqrt((dx/38.)**2+(dy/11.5)**2),0,1);op=np.clip(op*3.2,0,1)   # eye opening (feathered)
+    r=np.hypot(dx,dy)
+    syn=np.full_like(T,0.50)                       # sclera
+    syn=np.where(r<11.5,0.50,syn)                  # limbus ring
+    syn=np.where(r<10.0,0.22,syn)                  # iris
+    syn=np.where(r<5.0,0.08,syn)                   # pupil
+    syn=np.where(np.hypot(dx+4.5,dy+4.5)<2.2,0.80,syn)  # catchlight
+    syn=np.where(np.abs(dy)>(11.0*np.sqrt(np.clip(1-(dx/38.)**2,0,1))),0.12,syn)  # lid edge
+    T=np.clip(T*(1-0.5*op)+syn*0.5*op,0,1)
+for ex,ey in EYES: eyesyn(ex,ey)
 T=np.clip(T+0.35*brow*E,0,1)
-RR=np.clip(9.4-5.8*imp,3.0,10)*(1-0.42*eyeg)*(1-0.15*brow)
+RR=np.clip(9.4-5.8*imp,3.0,10)*(1-0.18*eyeg)*(1-0.08*brow)
 RR=np.clip(RR,2.8,10)
 CS=3.0;gw=int(W0/CS)+2;gh=int(H0/CS)+2
 grid=[[] for _ in range(gw*gh)]
@@ -51,7 +63,7 @@ X=np.round(P[:,0]*10).astype('<u2');Y=np.round(P[:,1]*10).astype('<u2')
 xi=P[:,0].astype(int);yi=P[:,1].astype(int)
 Z=np.clip(depth[yi,xi]*255,0,255).astype(np.uint8);TN=(T[yi,xi]*255).astype(np.uint8)
 SZ=np.clip(R*8,0,255).astype(np.uint8)   # spacing*8
-am=((warm[yi,xi]>0.35)&(T[yi,xi]>0.45)&(np.random.rand(n)<0.11))|(np.random.rand(n)<0.02)
+am=((warm[yi,xi]>0.35)&(T[yi,xi]>0.45)&(np.random.rand(n)<0.15))|(np.random.rand(n)<0.02)
 AMk=eyeg[yi,xi]<0.3
 am=am&AMk
 AM=am.astype(np.uint8)
