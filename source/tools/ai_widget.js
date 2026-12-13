@@ -60,7 +60,8 @@
 
   /* ── 3D-kule av partikler (viser at assistenten er klar; spinner raskere mens den «tenker») ── */
   var cvs = btn.firstChild, cg = cvs.getContext && cvs.getContext('2d'), RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var OP = [], ON = 74, sd = 11, pulse = 0, asm = RM ? 1 : 0, ot = 0, orbT = 0;
+  var LOW = Math.min(innerWidth, screen.width || innerWidth) < 760 || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  var OP = [], ON = LOW ? 44 : 74, sd = 11, pulse = 0, asm = RM ? 1 : 0, ot = 0, orbT = 0;
   function rn() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
   for (var oi = 0; oi < ON; oi++) {
     var ou = Math.acos(1 - 2 * (oi + .5) / ON), op = Math.PI * (1 + Math.sqrt(5)) * oi, oa = rn() * 6.283, orr = 34 + rn() * 40;
@@ -99,8 +100,11 @@
   }
   var last = 0, raf = 0;
   function loop(now) {
-    raf = 0; if (document.hidden) return; var dt = Math.min(.05, (now - last) / 1000 || .016); last = now; orbFrame(dt);
+    raf = 0; if (document.hidden) return;
     if (!RM || asm < 1) raf = requestAnimationFrame(loop);
+    var gap = busy ? 33 : (LOW ? 56 : 40);   /* begrenset bildefrekvens: ~30 fps, ~18 fps på mobil i hvile */
+    if (now - last < gap) return;
+    var dt = Math.min(.1, (now - last) / 1000 || .016); last = now; orbFrame(dt);
   }
   function startOrb() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   if (RM) { orbFrame(.016); } else { startOrb(); document.addEventListener('visibilitychange', function () { if (!document.hidden) startOrb(); }); }

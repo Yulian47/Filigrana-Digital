@@ -3,6 +3,9 @@ function dec(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;
 var u16=function(s){return new Uint16Array(dec(s).buffer)};
 var PX=u16(DX),PY=u16(DY),PZ=dec(DZ),PT=dec(DT),PS=dec(DS),PA=dec(DA),ED=u16(DE);
 var cv=document.getElementById('fg-holo');if(!cv)return;
+var MOB=Math.min(innerWidth,screen.width||innerWidth)<760||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+if(MOB){var h0=Math.round(cv.height*560/cv.width);cv.width=560;cv.height=h0}
+var NM=MOB?Math.round(N*.62):N;
 var cx=cv.getContext('2d'),CW=cv.width,CH=cv.height,vis=false,tab=!document.hidden,O=window.__holoOpts||{};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var ZM=190,SC=CW/SW*0.92,OX=CW/2,OY=CH*0.5;
@@ -22,7 +25,7 @@ function frame(now){
   var t=(now-t0)/1000,ts=started?t-tS:-5;if(O.still)ts=O.ts!==undefined?O.ts:TOT+5;if(reduce)ts=TOT+5;
   cx.globalCompositeOperation='source-over';cx.clearRect(0,0,CW,CH);
   var o=[0,0,0,0],K=SC;
-  for(var i=0;i<N;i++){var p=ez((ts-DL[i])/DUR),sw=(1-p)*Math.sin(p*3.14)*.35;
+  for(var i=0;i<NM;i++){var p=ez((ts-DL[i])/DUR),sw=(1-p)*Math.sin(p*3.14)*.35;
     var x=SX[i]+(WX[i]-SX[i])*p,y=SY[i]+(WY[i]-SY[i])*p;
     PXs[i]=OX+(x+(WY[i]-y)*sw)*K;PYs[i]=OY+(y-(WX[i]-x)*sw)*K;PDs[i]=p}
   var settled=ts>TOT;
@@ -32,12 +35,12 @@ function frame(now){
   cx.lineWidth=Math.max(.8,SC*.8);cx.globalAlpha=ge;
   var EB=[[0,70,'rgba(98,204,215,.07)'],[70,130,'rgba(98,204,215,.22)'],[130,190,'rgba(150,226,236,.42)'],[190,256,'rgba(215,246,250,.6)']];
   for(var bi=0;bi<EB.length;bi++){cx.strokeStyle=EB[bi][2];cx.beginPath();
-    for(var e=0;e<NE;e++){var a=ED[e*2],b=ED[e*2+1],m=(PT[a]+PT[b])>>1;if(m>=EB[bi][0]&&m<EB[bi][1]){cx.moveTo(PXs[a],PYs[a]);cx.lineTo(PXs[b],PYs[b])}}cx.stroke()}
+    for(var e=0;e<NE;e++){var a=ED[e*2],b=ED[e*2+1],m=(PT[a]+PT[b])>>1;if(a<NM&&b<NM&&m>=EB[bi][0]&&m<EB[bi][1]){cx.moveTo(PXs[a],PYs[a]);cx.lineTo(PXs[b],PYs[b])}}cx.stroke()}
   cx.globalAlpha=1;
   // triangles
-  for(var i=0;i<N;i++){
+  for(var i=0;i<NM;i++){
     var tn=PT[i]/255,p=PDs[i],sz=PS[i]/8*.78*(.18+1.0*Math.pow(tn,.9))*SC*(.35+.65*p);
-    var ph=rnd(i+7)*6.283,a1=ph+rnd(i)*2.1,tw=settled?(.88+.12*Math.sin(t*1.1+ph*3)):1;
+    var ph=rnd(i+7)*6.283,a1=ph+rnd(i)*2.1,tw=1;
     var base=PA[i]?AMB:mix(mix(DEEP,BLU,.55*(1-tn)*rnd(i+13)),TEAL,Math.min(1,tn*1.25));if(tn>.8&&!PA[i])base=mix(TEAL,LIGHT,(tn-.8)*3);
     var al=(.12+.88*Math.pow(tn,.85))*tw*Math.min(1,p*1.6);
     cx.fillStyle=rgba(base,al);cx.beginPath();
@@ -45,8 +48,8 @@ function frame(now){
     cx.closePath();cx.fill();
     if(tn>.45){cx.strokeStyle=rgba(base,al*.7);cx.lineWidth=Math.max(.6,SC*.6);cx.stroke()}}
   // glow
-  cx.globalAlpha=.45;cx.filter='blur('+(CW*.006)+'px)';cx.drawImage(cv,0,0);cx.filter='none';cx.globalAlpha=1;
-  if(!reduce&&!O.still&&vis&&tab)requestAnimationFrame(frame)}
+  if(!MOB){cx.globalAlpha=.45;cx.filter='blur('+(CW*.006)+'px)';cx.drawImage(cv,0,0);cx.filter='none';cx.globalAlpha=1}
+  if(!reduce&&!O.still&&vis&&tab&&ts<TOT+.3)requestAnimationFrame(frame)}
 var running=false;function go(){if(!running){running=true;requestAnimationFrame(function(n){running=false;frame(n)})}}
 if(O.still){frame(performance.now())}else{
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){if(!started){started=true;tS=(performance.now()-t0)/1000}go()}},{threshold:.05}).observe(cv)}else{vis=true}
