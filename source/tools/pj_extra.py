@@ -80,16 +80,15 @@ PJT = {
 MB = {
  'no': dict(label='Konseptprosjekt', h1='MyBiKE', desc='Landingsside for en sykkelbutikk med elsykler, bygget fra et Figma-design: sammenligning av modeller, detaljer, kontaktskjema og meny, responsivt på PC, nettbrett og mobil.',
    facts=['Sammenligning av tre modeller med priser', 'Fra Figma til ferdig HTML, CSS og JavaScript', 'Responsiv: 1260, 744 og 320 px', 'Rask: ingen rammeverk, bilder i WebP'],
-   altD='MyBiKE på skrivebord', altM='MyBiKE på mobil', lbl='Teknologi', demo='Se demo', gh='GitHub'),
+   altD='MyBiKE på skrivebord', altM='MyBiKE på mobil', lbl='Teknologi', demo='Se demo'),
  'en': dict(label='Concept project', h1='MyBiKE', desc='A landing page for an e-bike shop, built from a Figma design: model comparison, details, contact form and menu, responsive on desktop, tablet and mobile.',
    facts=['Comparison of three models with prices', 'From Figma to finished HTML, CSS and JavaScript', 'Responsive: 1260, 744 and 320 px', 'Fast: no framework, images in WebP'],
-   altD='MyBiKE on desktop', altM='MyBiKE on mobile', lbl='Technology', demo='View demo', gh='GitHub')}
+   altD='MyBiKE on desktop', altM='MyBiKE on mobile', lbl='Technology', demo='View demo')}
 def mybike_block(l):
     t = MB[l]
     usp = '<ul class="pv-usp">%s</ul>' % ''.join('<li>%s</li>' % f for f in t['facts'])
     btn = ('<a class="btn" href="../demo/mybike/" target="_blank" rel="noopener">%s <span aria-hidden="true">↗</span></a>'
-           '<a class="ghost" href="https://github.com/Yulian47/mybike-site" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a>'
-           '<a class="ghost" href="%s"><span>%s</span></a>') % (t['demo'], t['gh'], {'no': 'kontakt.html', 'en': 'contact.html'}[l], PJT[l]['ctaB'])
+                      '<a class="ghost" href="%s"><span>%s</span></a>') % (t['demo'], {'no': 'kontakt.html', 'en': 'contact.html'}[l], PJT[l]['ctaB'])
     return ('<div class="pv-hero pj-hero" id="case-mybike" style="margin-top:36px"><div><p class="label">%s</p><h2 class="h2">%s</h2><p class="lead wide">%s</p>%s<div class="op-btns">%s</div></div>'
             '<div class="pj-frame"><div class="vB-dev"><div class="d"><img src="../assets/img/mybike-desktop.webp" alt="%s" width="1440" height="900" loading="lazy"></div><div class="m"><img src="../assets/img/mybike-mobile.webp" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>') % (
             t['label'], t['h1'], t['desc'], usp, btn, t['altD'], t['altM'])
