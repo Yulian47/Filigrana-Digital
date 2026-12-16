@@ -78,11 +78,11 @@ PJT = {
    mH='Selected projects.', mLead='Websites we have built for businesses in Norway.', mType='Website', mDesc='Beauty studio in Stavanger: prices, booking, specialists and blog in Norwegian and English.', mMore='Read the case →', mNewL='Your project', mNewH='Start with a brief', altD='Filigrana Studio on desktop', altM='Filigrana Studio on mobile'),
 }
 MB = {
- 'no': dict(label='Konseptprosjekt', h1='MyBiKE', desc='Landingsside for en sykkelbutikk med elsykler, bygget fra et Figma-design: sammenligning av modeller, detaljer, kontaktskjema og meny, responsivt på PC, nettbrett og mobil.',
-   facts=['Sammenligning av tre modeller med priser', 'Fra Figma til ferdig HTML, CSS og JavaScript', 'Responsiv: 1260, 744 og 320 px', 'Rask: ingen rammeverk, bilder i WebP'],
+ 'no': dict(label='Konseptprosjekt', h1='MyBiKE', desc='Nettside for en sykkelbutikk med elsykler. Besøkende ser modellene med pris og rekkevidde, bestiller prøvekjøring og tar kontakt, enkelt og tydelig på både mobil og PC. Et eksempel på hva du får i Start-pakken.',
+   facts=['Tre modeller sammenlignet med pris og rekkevidde', 'Bestill prøvekjøring og ta kontakt med noen få klikk', 'Tydelig servicedel og svar på vanlige spørsmål', 'Ser bra ut og laster raskt på mobil, nettbrett og PC'],
    altD='MyBiKE på skrivebord', altM='MyBiKE på mobil', lbl='Teknologi', demo='Se demo'),
- 'en': dict(label='Concept project', h1='MyBiKE', desc='A landing page for an e-bike shop, built from a Figma design: model comparison, details, contact form and menu, responsive on desktop, tablet and mobile.',
-   facts=['Comparison of three models with prices', 'From Figma to finished HTML, CSS and JavaScript', 'Responsive: 1260, 744 and 320 px', 'Fast: no framework, images in WebP'],
+ 'en': dict(label='Concept project', h1='MyBiKE', desc='A website for an e-bike shop. Visitors see the models with price and range, book a test ride and get in touch, clearly and easily on both phone and desktop. An example of what you get in the Start package.',
+   facts=['Three models compared by price and range', 'Book a test ride and get in touch in a few clicks', 'A clear service section and answers to common questions', 'Looks great and loads fast on phone, tablet and desktop'],
    altD='MyBiKE on desktop', altM='MyBiKE on mobile', lbl='Technology', demo='View demo')}
 def mybike_block(l):
     t = MB[l]
