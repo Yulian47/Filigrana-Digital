@@ -88,7 +88,7 @@ def mybike_block(l):
     t = MB[l]
     usp = '<ul class="pv-usp">%s</ul>' % ''.join('<li>%s</li>' % f for f in t['facts'])
     btn = ('<a class="btn" href="%s">%s</a>'
-           '<a class="ghost" href="../demo/mybike/" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a>') % ({'no': 'kontakt.html', 'en': 'contact.html'}[l], PJT[l]['ctaB'], t['demo'])
+           '<a class="ghost" href="https://yulian47.github.io/mybike-site/" target="_blank" rel="noopener"><span>%s</span> <span aria-hidden="true">↗</span></a>') % ({'no': 'kontakt.html', 'en': 'contact.html'}[l], PJT[l]['ctaB'], t['demo'])
     return ('<div class="pv-hero pj-hero" id="case-mybike" style="margin-top:36px"><div><p class="label">%s</p><h2 class="h2">%s</h2><p class="lead wide">%s</p>%s<div class="op-btns">%s</div></div>'
             '<div class="pj-frame"><div class="vB-dev"><div class="d"><img src="../assets/img/mybike-desktop.webp" alt="%s" width="1440" height="900" loading="lazy"></div><div class="m"><img src="../assets/img/mybike-mobile.webp" alt="%s" width="780" height="1688" loading="lazy"></div></div></div></div>') % (
             t['label'], t['h1'], t['desc'], usp, btn, t['altD'], t['altM'])
