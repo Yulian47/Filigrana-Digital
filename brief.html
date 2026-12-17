@@ -113,6 +113,15 @@ input:focus,select:focus,textarea:focus{border-color:#62CCD7;box-shadow:0 0 0 3p
 button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
 .lg{border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 @media(max-width:620px){fieldset,.ok{border-radius:26px}}
+
+#prog{display:none}
+.more{margin-top:8px}
+.more>summary{list-style:none;cursor:pointer;display:inline-block;padding:12px 22px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent);font-weight:600;font-size:15px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:before{content:"+ ";font-weight:700}
+.more[open]>summary:before{content:"– "}
+.more[open]>summary{margin-bottom:18px}
+.more>fieldset{margin-top:18px}
 </style>
 </head>
 <body>
@@ -124,30 +133,13 @@ button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
 <p class="eyebrow" id="eb"></p><h1 id="t"></h1><p class="lead" id="lead"></p><span class="ref" id="refb" hidden></span>
 <div class="prog" id="prog" aria-live="polite"><div class="prog-t"><b id="prog-n"></b><span id="prog-l"></span></div><div class="prog-bar" aria-hidden="true"><i id="prog-i"></i></div></div>
 <p class="draft" id="draft" hidden><span id="draft-t"></span> <button type="button" id="draft-x"></button></p>
-<form id="bf" novalidate>
-<fieldset><legend id="g1"></legend>
- <div class="g2"><label class="f"><span id="l-comp"></span><input type="text" name="company" id="company" autocomplete="organization" required></label>
- <label class="f"><span id="l-name"></span><input type="text" name="name" id="name" autocomplete="name" required></label></div>
- <div class="g2"><label class="f"><span id="l-email"></span><input type="email" name="email" id="email" autocomplete="email" required></label>
- <label class="f"><span id="l-phone"></span><input type="tel" name="phone" id="phone" autocomplete="tel"></label></div>
- <div class="g2"><label class="f"><span id="l-site"></span><input type="text" name="site" id="site" inputmode="url" placeholder="https://"></label>
- <label class="f"><span id="l-domain"></span><select name="domain" id="domain"></select></label></div>
-</fieldset>
-<fieldset><legend id="g2"></legend>
- <label class="f"><span id="l-what"></span><textarea name="what" id="what" required></textarea></label>
- <label class="f"><span id="l-usp"></span><textarea name="usp" id="usp"></textarea><small id="s-usp"></small></label>
- <label class="f"><span id="l-aud"></span><textarea name="aud" id="aud"></textarea></label>
- <label class="f"><span id="l-geo"></span><input type="text" name="geo" id="geo"><small id="s-geo"></small></label>
- <label class="f"><span id="l-comps"></span><textarea name="comps" id="comps"></textarea><small id="s-comps"></small></label>
-</fieldset>
-<fieldset><legend id="g3"></legend>
+<form id="bf" novalidate><fieldset><legend id="g1"></legend><div class="g2"><label class="f"><span id="l-comp"></span><input type="text" name="company" id="company" autocomplete="organization" required></label><label class="f"><span id="l-name"></span><input type="text" name="name" id="name" autocomplete="name" required></label></div><div class="g2"><label class="f"><span id="l-email"></span><input type="email" name="email" id="email" autocomplete="email" required></label><label class="f"><span id="l-phone"></span><input type="tel" name="phone" id="phone" autocomplete="tel"></label></div><label class="f"><span id="l-site"></span><input type="text" name="site" id="site" inputmode="url" placeholder="https://"></label></fieldset> <fieldset><legend id="gv"></legend><label class="f"><span id="l-what"></span><textarea name="what" id="what" required></textarea></label><label class="f"><span id="l-ref"></span><textarea name="refs" id="refs"></textarea><small id="s-ref"></small></label></fieldset> <details class="more" id="more-d"><summary id="more-s"></summary><fieldset><legend id="g2"></legend><label class="f"><span id="l-domain"></span><select name="domain" id="domain"></select></label><label class="f"><span id="l-usp"></span><textarea name="usp" id="usp"></textarea><small id="s-usp"></small></label><label class="f"><span id="l-aud"></span><textarea name="aud" id="aud"></textarea></label><label class="f"><span id="l-geo"></span><input type="text" name="geo" id="geo"><small id="s-geo"></small></label><label class="f"><span id="l-comps"></span><textarea name="comps" id="comps"></textarea><small id="s-comps"></small></label></fieldset> <fieldset><legend id="g3"></legend>
  <label class="f"><span id="l-goal"></span><select name="goal" id="goal"></select></label>
  <div class="f"><span id="l-pages"></span><div class="chk" id="pages"></div></div>
  <label class="f"><span id="l-langs"></span><select name="langs" id="langs"></select></label>
- <label class="f"><span id="l-ref"></span><textarea name="refs" id="refs"></textarea><small id="s-ref"></small></label>
+ 
  <label class="f"><span id="l-style"></span><textarea name="style" id="style"></textarea><small id="s-style"></small></label>
-</fieldset>
-<fieldset><legend id="g4"></legend>
+</fieldset> <fieldset><legend id="g4"></legend>
  <p class="hint" id="h4"></p>
  <label class="f"><span id="l-kw"></span><textarea name="kw" id="kw"></textarea><small id="s-kw"></small></label>
  <label class="f"><span id="l-svc"></span><textarea name="svc" id="svc"></textarea><small id="s-svc"></small></label>
@@ -158,12 +150,11 @@ button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
  <label class="f"><span id="l-rev"></span><select name="rev" id="rev"></select></label>
  <label class="f"><span id="l-cont"></span><select name="cont" id="cont"></select></label>
  <label class="f"><span id="l-qa"></span><textarea name="qa" id="qa"></textarea><small id="s-qa"></small></label>
-</fieldset>
-<fieldset><legend id="g5"></legend>
+</fieldset> <fieldset><legend id="g5"></legend>
  <div class="g2"><label class="f"><span id="l-dead"></span><input type="text" name="dead" id="dead"></label>
  <label class="f"><span id="l-assets"></span><input type="text" name="assets" id="assets" inputmode="url" placeholder="https://"><small id="s-assets"></small></label></div>
  <label class="f"><span id="l-more"></span><textarea name="more" id="more"></textarea></label>
-</fieldset>
+</fieldset></details>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
 <label class="cons"><input type="checkbox" id="cons"><span><span id="c-t"></span> <a id="c-a" href="no/personvern.html"></a></span></label>
 <p class="err" id="e-all" role="alert"></p>
@@ -181,41 +172,41 @@ if(L!=='no'&&L!=='en'){try{L=localStorage.getItem('fg-lang')}catch(e){}}
 if(L!=='no'&&L!=='en'){var n=(navigator.language||'').toLowerCase();L=/^(nb|no|nn)/.test(n)?'no':'en'}
 var REF=(Q.get('ref')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12).toUpperCase(),PKG=(Q.get('pkg')||'').slice(0,80);
 var T={
-no:{t:'Fortell oss om virksomheten din',lead:'Dette hjelper oss å lage en nettside som gir deg flere kunder – og som finnes på Google. Det tar ca. 10 minutter. Hopp over det du ikke vet; vi hjelper deg.',ref:'Referanse',
-g1:'1. Om deg og virksomheten',comp:'Virksomhetens navn *',name:'Kontaktperson *',email:'E-post *',phone:'Telefon',site:'Dagens nettside (hvis du har en)',domain:'Domene og hosting',
+no:{t:'Få en gratis demo av forsiden din',lead:'Fortell kort om bedriften din, så lager vi en demo av forsiden innen 3 dager. Det tar ca. 2 minutter, koster ingenting og forplikter deg til ingenting.',ref:'Referanse',
+g1:'Om deg og virksomheten',gv:'Om nettsiden',ms:'Mer informasjon (valgfritt, kan også gjøres etter demoen)',comp:'Virksomhetens navn *',name:'Kontaktperson *',email:'E-post *',phone:'Telefon',site:'Dagens nettside (hvis du har en)',domain:'Domene og hosting',
 dom:['Velg …','Jeg har ikke domene','Jeg har domene (skriv det i «Mer info» nedenfor)','Jeg vet ikke'],
-g2:'2. Om tilbudet ditt',what:'Hva gjør virksomheten din? *',usp:'Hva gjør dere bedre enn andre?',su:'Pris, kvalitet, erfaring, lokal tilstedeværelse, spesialområde …',aud:'Hvem er kundene dine?',geo:'Hvor holder dere til og hvilket område dekker dere?',sg:'F.eks. Bryne, Jæren, Stavanger, hele Norge.',comps:'Tre konkurrenter eller nettsider du ser opp til',sc:'Lim inn adresser (URL). Vi bruker dem til konkurranseanalyse.',
-g3:'3. Mål og innhold',goal:'Hva er viktigst at nettsiden gjør?',gl:['Velg …','Få telefon- og e-posthenvendelser','Få bestillinger / timebestilling','Selge produkter på nett','Vise frem arbeid / portefølje','Gi informasjon og skape tillit'],
+g2:'Om tilbudet ditt',what:'Hva gjør virksomheten din? *',usp:'Hva gjør dere bedre enn andre?',su:'Pris, kvalitet, erfaring, lokal tilstedeværelse, spesialområde …',aud:'Hvem er kundene dine?',geo:'Hvor holder dere til og hvilket område dekker dere?',sg:'F.eks. Bryne, Jæren, Stavanger, hele Norge.',comps:'Tre konkurrenter eller nettsider du ser opp til',sc:'Lim inn adresser (URL). Vi bruker dem til konkurranseanalyse.',
+g3:'Mål og innhold',goal:'Hva er viktigst at nettsiden gjør?',gl:['Velg …','Få telefon- og e-posthenvendelser','Få bestillinger / timebestilling','Selge produkter på nett','Vise frem arbeid / portefølje','Gi informasjon og skape tillit'],
 pages:'Hvilke sider trenger du?',pl:['Forside','Om oss','Tjenester','Priser','Kontakt','Blogg / nyheter','Ofte stilte spørsmål','Galleri / prosjekter','Nettbutikk','Booking'],
 langs:'Språk på nettsiden',ll:['Kun norsk','Norsk og engelsk','Norsk, engelsk og ukrainsk','Annet (skriv under)'],
 refs:'Nettsider du liker (og hva du liker)',sr:'Lim inn adresser og skriv kort hvorfor.',style:'Logo, farger og stil',ss:'Har du logo og profilfarger? Beskriv stilen: moderne, lun, eksklusiv, leken …',
-g4:'4. SEO – slik blir du funnet på Google',h4:'Dette er det viktigste for synlighet. Svar så godt du kan – selv korte stikkord hjelper.',
+g4:'SEO – slik blir du funnet på Google',h4:'Dette er det viktigste for synlighet. Svar så godt du kan – selv korte stikkord hjelper.',
 kw:'Hva ville kundene dine søkt etter på Google?',sk:'Skriv 5–10 søkefraser, én per linje. F.eks. «frisør Bryne», «elektriker Jæren».',
 svc:'Hovedtjenester / produkter du vil bli funnet på',ss4:'Rangert etter viktighet: nr. 1 er det som gir mest inntekt.',loc:'Byer og steder du vil bli funnet i',sl:'Lokal SEO: kommune, by og nærområder.',
 gbp:'Google Bedriftsprofil (Google Maps)',gl2:['Velg …','Ja, jeg har en','Nei, ikke ennå','Vet ikke'],gsc:'Google Analytics / Search Console',gsl:['Velg …','Ja, jeg har tilgang','Nei','Vet ikke'],
 soc:'Sosiale medier og oppføringer',ssoc:'Lenker til Facebook, Instagram, LinkedIn, Finn.no, Gulesider, Proff …',rev:'Kundeomtaler',rl:['Velg …','Ja, jeg har omtaler vi kan bruke','Ja, på Google/Facebook','Nei, ikke ennå'],
 cont:'Tekst og bilder',cl:['Velg …','Jeg leverer tekst og bilder','Dere skriver teksten, jeg leverer bilder','Dere skriver tekst og finner bilder','Vet ikke ennå'],
 qa:'Vanlige spørsmål fra kunder',sq:'Skriv 3–5 spørsmål du får ofte. Perfekt til FAQ-seksjonen og til Google.',
-g5:'5. Praktisk',dead:'Ønsket lanseringsdato',assets:'Lenke til filer (logo, bilder)',sa:'Google Drive, Dropbox eller WeTransfer.',more:'Noe mer vi bør vite?',
-cons:'Jeg godtar at Filigrana Digital lagrer opplysningene mine for å lage tilbud og nettside.',cp:'Personvernerklæring',send:'Send brief',sending:'Sender …',
+g5:'Praktisk',dead:'Ønsket lanseringsdato',assets:'Lenke til filer (logo, bilder)',sa:'Google Drive, Dropbox eller WeTransfer.',more:'Noe mer vi bør vite?',
+cons:'Jeg godtar at Filigrana Digital lagrer opplysningene mine for å lage tilbud og nettside.',cp:'Personvernerklæring',send:'Få gratis demo',sending:'Sender …',
 req:'Fyll ut feltene som er merket med * og godta personvern.',err:'Noe gikk galt. Prøv igjen, eller send oss en e-post.',okt:'Takk! Vi har mottatt briefen',okp:'Du får en gratis demo av forsiden din innen 3 dager. Du får også en bekreftelse på e-post.',okh:'Til forsiden',sub:'Brief fra '},
-en:{t:'Tell us about your business',lead:'This helps us build a website that brings you more customers – and that can be found on Google. It takes about 10 minutes. Skip what you don’t know; we’ll help.',ref:'Reference',
-g1:'1. About you and your business',comp:'Business name *',name:'Contact person *',email:'Email *',phone:'Phone',site:'Current website (if any)',domain:'Domain and hosting',
+en:{t:'Get a free demo of your front page',lead:'Tell us briefly about your business and we will make a demo of your front page within 3 days. It takes about 2 minutes, costs nothing and commits you to nothing.',ref:'Reference',
+g1:'About you and your business',gv:'About the website',ms:'More information (optional, can also be done after the demo)',comp:'Business name *',name:'Contact person *',email:'Email *',phone:'Phone',site:'Current website (if any)',domain:'Domain and hosting',
 dom:['Select …','I don’t have a domain','I have a domain (add it under “More info” below)','I don’t know'],
-g2:'2. About your offer',what:'What does your business do? *',usp:'What makes you better than others?',su:'Price, quality, experience, local presence, specialty …',aud:'Who are your customers?',geo:'Where are you based and what area do you serve?',sg:'E.g. Bryne, Jæren, Stavanger, all of Norway.',comps:'Three competitors or websites you admire',sc:'Paste addresses (URLs). We use them for competitor analysis.',
-g3:'3. Goals and content',goal:'What matters most that the website does?',gl:['Select …','Bring phone and email enquiries','Bring bookings / appointments','Sell products online','Show work / portfolio','Provide information and build trust'],
+g2:'About your offer',what:'What does your business do? *',usp:'What makes you better than others?',su:'Price, quality, experience, local presence, specialty …',aud:'Who are your customers?',geo:'Where are you based and what area do you serve?',sg:'E.g. Bryne, Jæren, Stavanger, all of Norway.',comps:'Three competitors or websites you admire',sc:'Paste addresses (URLs). We use them for competitor analysis.',
+g3:'Goals and content',goal:'What matters most that the website does?',gl:['Select …','Bring phone and email enquiries','Bring bookings / appointments','Sell products online','Show work / portfolio','Provide information and build trust'],
 pages:'Which pages do you need?',pl:['Home','About us','Services','Prices','Contact','Blog / news','FAQ','Gallery / projects','Web shop','Booking'],
 langs:'Website languages',ll:['Norwegian only','Norwegian and English','Norwegian, English and Ukrainian','Other (write below)'],
 refs:'Websites you like (and what you like)',sr:'Paste addresses and briefly say why.',style:'Logo, colours and style',ss:'Do you have a logo and brand colours? Describe the style: modern, warm, exclusive, playful …',
-g4:'4. SEO – how you get found on Google',h4:'This matters most for visibility. Answer as best you can – even short keywords help.',
+g4:'SEO – how you get found on Google',h4:'This matters most for visibility. Answer as best you can – even short keywords help.',
 kw:'What would your customers search for on Google?',sk:'Write 5–10 search phrases, one per line. E.g. “hairdresser Bryne”, “electrician Jæren”.',
 svc:'Main services / products you want to be found for',ss4:'Ranked by importance: no. 1 is what brings the most income.',loc:'Cities and places you want to be found in',sl:'Local SEO: municipality, city and nearby areas.',
 gbp:'Google Business Profile (Google Maps)',gl2:['Select …','Yes, I have one','No, not yet','Don’t know'],gsc:'Google Analytics / Search Console',gsl:['Select …','Yes, I have access','No','Don’t know'],
 soc:'Social media and listings',ssoc:'Links to Facebook, Instagram, LinkedIn, Finn.no, Gulesider, Proff …',rev:'Customer reviews',rl:['Select …','Yes, I have testimonials we can use','Yes, on Google/Facebook','No, not yet'],
 cont:'Text and images',cl:['Select …','I provide text and images','You write the text, I provide images','You write text and find images','Don’t know yet'],
 qa:'Common customer questions',sq:'Write 3–5 questions you get often. Perfect for the FAQ section and for Google.',
-g5:'5. Practical',dead:'Preferred launch date',assets:'Link to files (logo, images)',sa:'Google Drive, Dropbox or WeTransfer.',more:'Anything else we should know?',
-cons:'I agree that Filigrana Digital may store my details to prepare a quote and website.',cp:'Privacy policy',send:'Send brief',sending:'Sending …',
+g5:'Practical',dead:'Preferred launch date',assets:'Link to files (logo, images)',sa:'Google Drive, Dropbox or WeTransfer.',more:'Anything else we should know?',
+cons:'I agree that Filigrana Digital may store my details to prepare a quote and website.',cp:'Privacy policy',send:'Get free demo',sending:'Sending …',
 req:'Fill in the fields marked * and accept the privacy terms.',err:'Something went wrong. Please try again or email us.',okt:'Thank you! We have received your brief',okp:'You will get a free demo of your front page within 3 days. You will also get a confirmation by email.',okh:'Back to home',sub:'Brief from '}};
 var t=T[L],$=function(i){return document.getElementById(i)};
 document.documentElement.lang=L==='no'?'nb':'en';document.title=(L==='no'?'Brief':'Brief')+' | Filigrana Digital';
@@ -223,7 +214,7 @@ var home=L==='no'?'no/':'en/';$('home').href=home;$('ok-h').href=home;$('c-a').h
 $('l-no').href='?l=no'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');$('l-en').href='?l=en'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
 $('l-'+L).setAttribute('aria-current','true');
 function tx(id,v){var e=$(id);if(e)e.textContent=v}
-tx('eb',L==='no'?(location.pathname.indexOf('aksept')>-1?'Avtale':'Brief'):(location.pathname.indexOf('aksept')>-1?'Agreement':'Brief'));tx('alt',L==='no'?'Spørsmål? post@filigranadigital.no':'Questions? post@filigranadigital.no');tx('t',t.t);tx('lead',t.lead);tx('g1',t.g1);tx('g2',t.g2);tx('g3',t.g3);tx('g4',t.g4);tx('g5',t.g5);tx('h4',t.h4);
+tx('eb',L==='no'?(location.pathname.indexOf('aksept')>-1?'Avtale':'Gratis demo'):(location.pathname.indexOf('aksept')>-1?'Agreement':'Free demo'));tx('alt',L==='no'?'Spørsmål? post@filigranadigital.no':'Questions? post@filigranadigital.no');tx('t',t.t);tx('lead',t.lead);tx('g1',t.g1);tx('gv',t.gv);tx('more-s',t.ms);tx('g2',t.g2);tx('g3',t.g3);tx('g4',t.g4);tx('g5',t.g5);tx('h4',t.h4);
 var lab={comp:'comp',name:'name',email:'email',phone:'phone',site:'site',domain:'domain',what:'what',usp:'usp',aud:'aud',geo:'geo',comps:'comps',goal:'goal',pages:'pages',langs:'langs',ref:'refs',style:'style',kw:'kw',svc:'svc',loc:'loc',gbp:'gbp',gsc:'gsc',soc:'soc',rev:'rev',cont:'cont',qa:'qa',dead:'dead',assets:'assets',more:'more'};
 for(var k in lab)tx('l-'+k,t[lab[k]]);
 tx('s-usp',t.su);tx('s-geo',t.sg);tx('s-comps',t.sc);tx('s-ref',t.sr);tx('s-style',t.ss);tx('s-kw',t.sk);tx('s-svc',t.ss4);tx('s-loc',t.sl);tx('s-soc',t.ssoc);tx('s-qa',t.sq);tx('s-assets',t.sa);

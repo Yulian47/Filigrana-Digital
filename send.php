@@ -103,11 +103,11 @@ function lead_mark(string $ref, array $set): void { leads_update(function (array
 function reminder_mail(string $lang, string $first, string $ref, string $pkg): array {
   $url = SITE . '/brief.html?l=' . $lang . '&ref=' . $ref . ($pkg !== '' ? '&pkg=' . $pkg : '');
   if ($lang === 'en') {
-    $sub = 'Do you need help with the brief?'; $paras = ['A few days ago you contacted us, and we are ready to start as soon as we have your short brief. It takes up to 10 minutes, and you can skip anything you are unsure of. Your draft is saved in your browser, so you can continue where you stopped.', 'If something is unclear, just reply to this email and we will help. This is the only reminder we send.'];
-    $btn = [['Fill in the brief', $url, 'primary', 'takes up to 10 minutes']]; $th = 'Warm regards,';
+    $sub = 'Do you need help with the brief?'; $paras = ['A few days ago you contacted us, and we are ready to start as soon as we have your short brief. It takes about 2 minutes, and you can skip anything you are unsure of. Your draft is saved in your browser, so you can continue where you stopped.', 'If something is unclear, just reply to this email and we will help. This is the only reminder we send.'];
+    $btn = [['Fill in the brief', $url, 'primary', 'takes about 2 minutes']]; $th = 'Warm regards,';
   } else {
-    $sub = 'Trenger du hjelp med briefen?'; $paras = ['For noen dager siden tok du kontakt med oss, og vi er klare til å starte så snart vi har den korte briefen din. Den tar inntil 10 minutter, og du kan hoppe over det du er usikker på. Utkastet ditt lagres i nettleseren, så du kan fortsette der du slapp.', 'Er noe uklart, svar bare på denne e-posten, så hjelper vi deg. Dette er den eneste påminnelsen vi sender.'];
-    $btn = [['Fyll ut briefen', $url, 'primary', 'tar inntil 10 minutter']]; $th = 'Vennlig hilsen';
+    $sub = 'Trenger du hjelp med briefen?'; $paras = ['For noen dager siden tok du kontakt med oss, og vi er klare til å starte så snart vi har den korte briefen din. Den tar ca. 2 minutter, og du kan hoppe over det du er usikker på. Utkastet ditt lagres i nettleseren, så du kan fortsette der du slapp.', 'Er noe uklart, svar bare på denne e-posten, så hjelper vi deg. Dette er den eneste påminnelsen vi sender.'];
+    $btn = [['Fyll ut briefen', $url, 'primary', 'tar ca. 2 minutter']]; $th = 'Vennlig hilsen';
   }
   $html = mail_html($lang, $first, $paras, $btn, $ref, '', '', $th, 'Filigrana Digital');
   $txt = ($lang === 'en' ? "Hi $first,\n\n" : "Hei $first,\n\n") . implode("\n\n", $paras) . "\n\n" . $btn[0][0] . ":\n$url\n\n" . ($lang === 'en' ? 'Your reference' : 'Din referanse') . ": $ref\n\n$th\nFiligrana Digital\npost@filigranadigital.no";
@@ -214,7 +214,7 @@ if ($type === 'contact') {
   if ($lang === 'en') {
     $cs = 'Welcome to Filigrana Digital, ' . $first . ' – one quick step to get started';
     $cb = "Hi $first,\n\nWelcome – and thank you for getting in touch! You are now in good hands at Filigrana Digital. We have received your enquiry and will reply personally within one business day.\n\n"
-        . "So that we can prepare properly and understand you and your business from the very start, we would like to ask you for one small favour: a short brief. It takes up to 10 minutes of your time, and your answers help us shape a website that fits your business, wins you customers and is found on Google. Skip anything you are unsure of – we will go through it together.\n\n"
+        . "So that we can prepare properly and understand you and your business from the very start, we would like to ask you for one small favour: a short brief. It takes about 2 minutes of your time, and your answers help us shape a website that fits your business, wins you customers and is found on Google. Skip anything you are unsure of – we will go through it together.\n\n"
         . "Fill in the brief here:\n$briefUrl\n\n"
         . "Your reference: $ref (please keep it in any correspondence)\n\n"
         . "---\nA copy of what you sent us:\n\n$body\n\n---\n\n"
@@ -222,7 +222,7 @@ if ($type === 'contact') {
   } else {
     $cs = 'Velkommen til Filigrana Digital, ' . $first . ' – ett raskt steg for å komme i gang';
     $cb = "Hei $first,\n\nVelkommen – og takk for at du tok kontakt! Du er nå i gode hender hos Filigrana Digital. Vi har mottatt henvendelsen din og svarer deg personlig innen én virkedag.\n\n"
-        . "For at vi skal være godt forberedt, og forstå deg og virksomheten din fra første stund, har vi en liten bønn: en kort brief. Den tar inntil 10 minutter av tiden din, og svarene hjelper oss å lage en nettside som passer virksomheten din, gir deg kunder og blir funnet på Google. Hopp over det du er usikker på – vi går gjennom det sammen.\n\n"
+        . "For at vi skal være godt forberedt, og forstå deg og virksomheten din fra første stund, har vi en liten bønn: en kort brief. Den tar ca. 2 minutter av tiden din, og svarene hjelper oss å lage en nettside som passer virksomheten din, gir deg kunder og blir funnet på Google. Hopp over det du er usikker på – vi går gjennom det sammen.\n\n"
         . "Fyll ut briefen her:\n$briefUrl\n\n"
         . "Din referanse: $ref (oppgi den gjerne i videre korrespondanse)\n\n"
         . "---\nEn kopi av det du sendte oss:\n\n$body\n\n---\n\n"
@@ -231,13 +231,13 @@ if ($type === 'contact') {
   if ($lang === 'en') {
     $html = mail_html('en', $first, [
       'Welcome – and thank you for getting in touch! You are now in good hands at Filigrana Digital. We have received your enquiry and will reply personally within <b>one business day</b>.',
-      'So that we can prepare properly and understand you and your business from the very start, we would like to ask you for one small favour: a <b>short brief</b>. It takes up to 10 minutes, and your answers help us shape a website that fits your business, wins you customers and is found on Google. Skip anything you are unsure of – we will go through it together.',
-    ], [['Fill in the brief', $briefUrl, 'primary', 'takes up to 10 minutes']], $ref, 'A copy of what you sent us', $body, 'Warm regards,', 'Filigrana Digital');
+      'So that we can prepare properly and understand you and your business from the very start, we would like to ask you for one small favour: a <b>short brief</b>. It takes about 2 minutes, and your answers help us shape a website that fits your business, wins you customers and is found on Google. Skip anything you are unsure of – we will go through it together.',
+    ], [['Fill in the brief', $briefUrl, 'primary', 'takes about 2 minutes']], $ref, 'A copy of what you sent us', $body, 'Warm regards,', 'Filigrana Digital');
   } else {
     $html = mail_html('no', $first, [
       'Velkommen – og takk for at du tok kontakt! Du er nå i gode hender hos Filigrana Digital. Vi har mottatt henvendelsen din og svarer deg personlig innen <b>én virkedag</b>.',
-      'For at vi skal være godt forberedt, og forstå deg og virksomheten din fra første stund, har vi en liten bønn: en <b>kort brief</b>. Den tar inntil 10 minutter, og svarene hjelper oss å lage en nettside som passer virksomheten din, gir deg kunder og blir funnet på Google. Hopp over det du er usikker på – vi går gjennom det sammen.',
-    ], [['Fyll ut briefen', $briefUrl, 'primary', 'tar inntil 10 minutter']], $ref, 'En kopi av det du sendte oss', $body, 'Vennlig hilsen', 'Filigrana Digital');
+      'For at vi skal være godt forberedt, og forstå deg og virksomheten din fra første stund, har vi en liten bønn: en <b>kort brief</b>. Den tar ca. 2 minutter, og svarene hjelper oss å lage en nettside som passer virksomheten din, gir deg kunder og blir funnet på Google. Hopp over det du er usikker på – vi går gjennom det sammen.',
+    ], [['Fyll ut briefen', $briefUrl, 'primary', 'tar ca. 2 minutter']], $ref, 'En kopi av det du sendte oss', $body, 'Vennlig hilsen', 'Filigrana Digital');
   }
 } elseif ($type === 'accept') {
   $cut = strpos($body, "\n=== ", 5); $copyTxt = $cut !== false ? trim(substr($body, 0, $cut)) : $body;
