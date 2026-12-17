@@ -746,15 +746,15 @@ _para_after(LEGAL['en']['cookies'], 'What we use', 'fg-brief-draft', "fg-ai — 
 # ═════════ Delbetaling (desember 2026): leie fases ut; kjøp samlet eller i 12 like månedlige betalinger, rentefritt ═════════
 # Månedlig beløp (eks. mva.): Start 14 900 → 1 242, Business 24 900 → 2 075, Premium 34 900 → 2 908.
 OVR_LATE = {
- 'hLabel': ("Websites, redesign and instalment plans for businesses", "Nettside, redesign og delbetaling for bedrifter"),
- 'hLead': ("We redesign existing websites and build new ones at a fixed price. Pay in full or in 12 equal monthly payments, with no interest.",
-           "Vi redesigner eksisterende nettsider og bygger nye til fast pris. Betal samlet eller i 12 like månedlige betalinger, uten renter."),
+ 'hLabel': ("Websites at a fixed price", "Nettsider til fast pris"),
+ 'hLead': ("We redesign existing websites and build new ones, from brief to launch. You get a free demo of your front page within 3 days.",
+           "Vi redesigner eksisterende nettsider og bygger nye, fra brief til lansering. Du får en gratis demo av forsiden innen 3 dager."),
  'svLead': ("Four ways to get a website that works for your business — from a fresh look to a complete site you can pay for in 12 parts.",
             "Fire måter å få en nettside som fungerer for bedriften din – fra ny drakt til en komplett nettside du kan betale i 12 deler."),
  'sv3': ("Pay in 12 instalments", "Betal i 12 deler"),
  'sv3p': ("Any package split into 12 equal monthly payments. No interest, no fees. You see a free demo of your front page first.",
           "Alle pakker kan deles i 12 like månedlige betalinger. Uten renter og gebyrer. Du ser først en gratis demo av forsiden din."),
- 'hPrice': ("Website from 14 900 NOK, or 12 payments from 1 242 NOK/month", "Nettside fra 14 900 kr, eller 12 betalinger fra 1 242 kr/mnd"),
+ 'hPrice': ("From 14 900 NOK excl. VAT · pay in full or in 12 instalments with no interest, from 1 242 NOK/month", "Fra 14 900 kr eks. mva · betal samlet eller i 12 deler uten renter, fra 1 242 kr/mnd"),
  'pvU2': ("Free demo first, then pay in full or in 12 parts", "Gratis demo først, så betal samlet eller i 12 deler"),
  'pkLead': ("Choose a package and add a support plan if you like. Pay in full or in 12 equal monthly payments, with no interest. All prices exclude VAT.",
             "Velg en pakke og legg til driftspakke om du vil. Betal samlet eller i 12 like månedlige betalinger, uten renter. Alle priser er eksklusive mva."),
