@@ -22,7 +22,7 @@ RewriteRule ^$ /no/ [R=302,L]
 </IfModule>
 
 # Skjul interne filer
-<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|ai-config(\.sample)?\.php|ai-kb\.json|.*\.jsonl)$">
+<FilesMatch "^(README\.txt|_headers|_redirects|mail-config(\.sample)?\.php|ai-config(\.sample)?\.php|tg-config(\.sample)?\.php|tg\.php|ai-kb\.json|.*\.jsonl)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "^\.">

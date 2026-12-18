@@ -261,8 +261,10 @@ if ($type === 'brief') { $html = mail_html($lang, $first, $lang === 'en' ? ['Tha
 @send($email, $cs, $cb, ['Reply-To: Filigrana Digital <' . TO . '>', 'Auto-Submitted: auto-replied'], $html);
 // svar først, deretter (hvis PHP-FPM) kjør ev. påminnelser i bakgrunnen, maks én gang i timen
 http_response_code(200); echo json_encode(['ok' => true, 'ref' => $ref]);
+if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+// varsel til Telegram-boten (kun type, pakke og språk, uten kontaktopplysninger)
+try { if (is_file(__DIR__ . '/tg.php')) { require_once __DIR__ . '/tg.php'; tg_send(($type === 'brief' ? '📝 Ny brief (gratis demo)' : ($type === 'accept' ? '✅ Akseptert tilbud' : '🔔 Ny henvendelse')) . " · ref $ref" . ($pkg !== '' ? " · pakke: $pkg" : '') . " · språk: $lang"); } } catch (Throwable $e) { error_log('FG-TG: ' . $e->getMessage()); }
 if (function_exists('fastcgi_finish_request')) {
-  fastcgi_finish_request();
   $lf = sys_get_temp_dir() . '/fg_rem_' . sha1(__DIR__);
   if (!is_file($lf) || time() - filemtime($lf) > 3600) { @touch($lf); try { run_reminders(); } catch (Throwable $e) { error_log('FG-MAIL reminders: ' . $e->getMessage()); } }
 }

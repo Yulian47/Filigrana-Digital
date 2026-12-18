@@ -39,6 +39,18 @@ function call_claude(array $c, string $system, array $messages): array {
   $t = ''; foreach (($j['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') $t .= $b['text'];
   return ['ok' => true, 'text' => trim($t)];
 }
+/** Lagrer spørsmålet anonymt (uten IP) for analyse. E-post og telefonnummer fjernes. Beholdes i 90 dager. */
+function log_question(string $lang, string $q, bool $ok): void {
+  $q = preg_replace('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/iu', '[e-post]', $q);
+  $q = preg_replace('/\+?\d[\d\s().\-]{6,}\d/u', '[tall]', (string)$q);
+  $page = (string)(parse_url((string)($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH) ?: '');
+  $f = data_dir() . '/ai-log.jsonl'; $now = time();
+  @file_put_contents($f, json_encode(['t' => $now, 'l' => $lang, 'p' => mb_substr($page, 0, 80), 'q' => mb_substr((string)$q, 0, 300), 'ok' => $ok], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+  if (random_int(1, 60) === 1) { // rydd: behold siste 90 dager
+    $keep = []; foreach (@file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $ln) { $j = json_decode($ln, true); if (is_array($j) && ($j['t'] ?? 0) > $now - 90 * 86400) $keep[] = $ln; }
+    @file_put_contents($f, $keep ? implode("\n", $keep) . "\n" : '', LOCK_EX);
+  }
+}
 function system_prompt(string $lang, array $kb): string {
   $L = $lang === 'en' ? 'English' : 'Norwegian (bokmål)';
   $docs = ''; foreach ($kb[$lang] ?? [] as $d) $docs .= "\n=== PAGE: " . $d['title'] . ' | URL: ' . $d['url'] . "\n" . $d['text'] . "\n";
@@ -97,5 +109,6 @@ if ($over) out(429, false, ['err' => 'cap']);
 
 $kb = json_decode((string)@file_get_contents(__DIR__ . '/ai-kb.json'), true); if (!is_array($kb)) out(500, false, ['err' => 'kb']);
 $r = call_claude($c, system_prompt($lang, $kb), $msgs);
+try { log_question($lang, (string)$msgs[count($msgs) - 1]['content'], (bool)$r['ok']); } catch (Throwable $e) { error_log('FG-AI: logg feilet'); }
 if (!$r['ok']) { error_log('FG-AI: Claude API feilet (' . ($r['status'] ?? '?') . '): ' . substr((string)($r['error'] ?? ''), 0, 200)); out(502, false, ['err' => 'upstream']); }
 out(200, true, ['reply' => mb_substr($r['text'], 0, 2000)]);
