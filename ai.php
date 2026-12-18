@@ -2,6 +2,8 @@
 // Filigrana Digital: KI-assistent for nettsiden. Tar imot spørsmål fra chat-widgeten, legger på kunnskapsbasen
 // (ai-kb.json, generert fra selve nettsiden) og kaller Claude API. API-nøkkelen ligger i ai-config.php (ikke i GitHub).
 declare(strict_types=1);
+// Ikke skriv PHP-advarsler/varsler til svaret (ødelegger JSON). Feil logges i stedet.
+ini_set('display_errors', '0'); error_reporting(E_ALL & ~E_DEPRECATED);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -30,7 +32,7 @@ function call_claude(array $c, string $system, array $messages): array {
   curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_CONNECTTIMEOUT => 8,
     CURLOPT_HTTPHEADER => ['content-type: application/json', 'x-api-key: ' . $c['key'], 'anthropic-version: 2023-06-01'],
     CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE)]);
-  $r = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
+  $r = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch);
   if ($r === false) return ['ok' => false, 'status' => 0, 'error' => $err];
   $j = json_decode($r, true);
   if ($code !== 200 || !is_array($j)) return ['ok' => false, 'status' => $code, 'error' => is_array($j) ? (string)($j['error']['message'] ?? '') : 'bad response'];
