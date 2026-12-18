@@ -1,6 +1,6 @@
 <?php
 // Filigrana Digital: live chat med et menneske. Besøkende skriver på nettsiden, meldingen går til Telegram-boten,
-// og svaret (Reply i Telegram) vises i chat-vinduet via tg-hook.php. Samtaler lagres anonymt i fg-data/chat i 7 dager.
+// og svaret (Reply i Telegram) vises i chat-vinduet via chat-reply.php (boten sender svaret videre). Samtaler lagres anonymt i fg-data/chat i 7 dager.
 declare(strict_types=1);
 ini_set('display_errors', '0'); error_reporting(E_ALL & ~E_DEPRECATED);
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex');
