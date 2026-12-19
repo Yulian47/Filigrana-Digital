@@ -118,7 +118,7 @@ function run_reminders(): int {
   $due = []; $now = time();
   leads_update(function (array $a) use (&$due, $now) {
     foreach ($a as $ref => $v) {
-      if (!empty($v['brief']) || !empty($v['acc']) || !empty($v['rem']) || empty($v['email'])) continue;
+      if (!empty($v['brief']) || !empty($v['acc']) || !empty($v['rem']) || !empty($v['chk']) || empty($v['email'])) continue;
       $age = $now - ($v['t'] ?? $now); if ($age < 3 * 86400 || $age > 14 * 86400) continue;
       $a[$ref]['rem'] = $now; $due[$ref] = $v;
     }
@@ -177,6 +177,9 @@ if (is_file($f) && time() - filemtime($f) < 20) out(429, false, ['err' => 'rate'
 $ref = preg_replace('/[^A-Za-z0-9]/', '', (string)($d['ref'] ?? ''));
 $ref = $ref !== '' ? strtoupper(substr($ref, 0, 12)) : strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
 $pkg = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($d['package'] ?? ''));
+// gratis sjekk av synlighet (Google og AI-søk): eget svar, ingen brief-påminnelse
+$check = $type === 'contact' && !empty($d['check']);
+$site = line(clean((string)($d['site'] ?? ''), 200));
 
 // aksept: legg til serverside bevis og logg
 if ($type === 'accept') {
@@ -192,10 +195,10 @@ if ($type === 'accept') {
 }
 
 // 1) til oss
-$ownSubject = $type === 'contact' ? '[' . $ref . '] ' . $subject : $subject;
+$ownSubject = $type === 'contact' ? '[' . $ref . '] ' . ($check ? 'Gratis sjekk av nettside — ' . $name : $subject) : $subject;
 $ownBody = ($type === 'contact' ? "Ref: $ref\n" : '') . $body;
 $pkg = $pkg !== '' ? $pkg : preg_replace('/[^A-Za-z0-9_-]/', '', (string)(($d['meta']['pkg'] ?? '')));
-if ($type === 'contact') lead_mark($ref, ['t' => time(), 'name' => $name, 'email' => $email, 'lang' => $lang, 'pkg' => $pkg]);
+if ($type === 'contact') lead_mark($ref, ['t' => time(), 'name' => $name, 'email' => $email, 'lang' => $lang, 'pkg' => $pkg] + ($check ? ['chk' => 1] : []));
 elseif ($type === 'brief') lead_mark($ref, ['brief' => time()]);
 elseif ($type === 'accept') lead_mark($ref, ['acc' => time()]);
 if ($type === 'brief') $ownBody .= "\n\n---\nDemo innen 3 dager. Etter godkjent demo, send kunden avtalelenken:\n" . SITE . '/aksept.html?l=' . $lang . '&ref=' . $ref . ($pkg !== '' ? '&pkg=' . $pkg : '') . "\n";
@@ -210,7 +213,26 @@ if ($first === '') $first = $lang === 'en' ? 'there' : 'der';
 $acceptUrl = SITE . '/aksept.html?l=' . $lang . '&ref=' . $ref . ($pkg !== '' ? '&pkg=' . $pkg : '');
 $briefUrl = SITE . '/brief.html?l=' . $lang . '&ref=' . $ref . ($pkg !== '' ? '&pkg=' . $pkg : '');
 $html = null;
-if ($type === 'contact') {
+if ($check) {
+  $sx = $site !== '' ? ($lang === 'en' ? 'your website (' . $site . ')' : 'nettsiden din (' . $site . ')') : ($lang === 'en' ? 'your website' : 'nettsiden din');
+  if ($lang === 'en') {
+    $cs = 'We have received your free check, ' . $first . ' – report within 3 days';
+    $P = ['Thank you for your request! We have taken ' . esc($sx) . ' in for a <b>free check</b>.',
+          'We look at how your business is found on Google and in AI search such as ChatGPT: speed, structure, texts, Google Business Profile and technical SEO.',
+          'Within <b>3 days</b> you will receive a short report by email, with what works, what can be improved and our recommendations.',
+          'The check is free and without obligation. If you would like us to fix the findings afterwards, it costs from <b>3 900 NOK</b> excl. VAT, and you decide.'];
+    $cb = "Hi $first,\n\n" . html_entity_decode(strip_tags(implode("\n\n", $P)), ENT_QUOTES, 'UTF-8') . "\n\nYour reference: $ref\n\n---\nA copy of what you sent us:\n\n$body\n\n---\n\nKind regards,\nFiligrana Digital\npost@filigranadigital.no\n" . SITE . "/en/\n\nThis is an automatic message, but you are welcome to reply to it directly.";
+    $html = mail_html('en', $first, $P, [], $ref, 'A copy of what you sent us', $body, 'Kind regards,', 'Filigrana Digital');
+  } else {
+    $cs = 'Vi har mottatt din gratis sjekk, ' . $first . ' – rapport innen 3 dager';
+    $P = ['Takk for forespørselen! Vi har tatt ' . esc($sx) . ' inn til en <b>gratis sjekk</b>.',
+          'Vi ser på hvordan bedriften din blir funnet på Google og i AI-søk som ChatGPT: hastighet, struktur, tekster, Google Business Profile og teknisk SEO.',
+          'Innen <b>3 dager</b> får du en kort rapport på e-post, med hva som fungerer, hva som kan bli bedre og våre anbefalinger.',
+          'Sjekken er gratis og uforpliktende. Vil du at vi retter funnene etterpå, koster det fra <b>3 900 kr</b> eks. mva., og det er du som bestemmer.'];
+    $cb = "Hei $first,\n\n" . html_entity_decode(strip_tags(implode("\n\n", $P)), ENT_QUOTES, 'UTF-8') . "\n\nDin referanse: $ref\n\n---\nEn kopi av det du sendte oss:\n\n$body\n\n---\n\nVennlig hilsen\nFiligrana Digital\npost@filigranadigital.no\n" . SITE . "/no/\n\nDette er en automatisk melding, men du kan gjerne svare direkte på den.";
+    $html = mail_html('no', $first, $P, [], $ref, 'En kopi av det du sendte oss', $body, 'Vennlig hilsen', 'Filigrana Digital');
+  }
+} elseif ($type === 'contact') {
   if ($lang === 'en') {
     $cs = 'Welcome to Filigrana Digital, ' . $first . ' – one quick step to get started';
     $cb = "Hi $first,\n\nWelcome – and thank you for getting in touch! You are now in good hands at Filigrana Digital. We have received your enquiry and will reply personally within one business day.\n\n"
@@ -263,7 +285,7 @@ if ($type === 'brief') { $html = mail_html($lang, $first, $lang === 'en' ? ['Tha
 http_response_code(200); echo json_encode(['ok' => true, 'ref' => $ref]);
 if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
 // varsel til Telegram-boten (kun type, pakke og språk, uten kontaktopplysninger)
-try { if (is_file(__DIR__ . '/tg.php')) { require_once __DIR__ . '/tg.php'; tg_send(($type === 'brief' ? '📝 Ny brief (gratis demo)' : ($type === 'accept' ? '✅ Akseptert tilbud' : '🔔 Ny henvendelse')) . " · ref $ref" . ($pkg !== '' ? " · pakke: $pkg" : '') . " · språk: $lang"); } } catch (Throwable $e) { error_log('FG-TG: ' . $e->getMessage()); }
+try { if (is_file(__DIR__ . '/tg.php')) { require_once __DIR__ . '/tg.php'; tg_send(($type === 'brief' ? '📝 Ny brief (gratis demo)' : ($type === 'accept' ? '✅ Akseptert tilbud' : ($check ? '🔎 Gratis sjekk av nettside' : '🔔 Ny henvendelse'))) . " · ref $ref" . ($pkg !== '' ? " · pakke: $pkg" : '') . " · språk: $lang"); } } catch (Throwable $e) { error_log('FG-TG: ' . $e->getMessage()); }
 if (function_exists('fastcgi_finish_request')) {
   $lf = sys_get_temp_dir() . '/fg_rem_' . sha1(__DIR__);
   if (!is_file($lf) || time() - filemtime($lf) > 3600) { @touch($lf); try { run_reminders(); } catch (Throwable $e) { error_log('FG-MAIL reminders: ' . $e->getMessage()); } }
