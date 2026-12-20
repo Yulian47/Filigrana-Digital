@@ -122,7 +122,7 @@ button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
 .more[open]>summary:before{content:"– "}
 .more[open]>summary{margin-bottom:18px}
 .more>fieldset{margin-top:18px}
-</style>
+[hidden]{display:none!important}.nx{text-align:left}.nx h3{text-align:center;margin-bottom:16px}.nx-s{list-style:none;margin:0 0 14px;padding:0;counter-reset:s;display:grid;gap:14px}.nx-s li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;color:var(--fg,#F5FAFC);line-height:1.5}.nx-s li:before{content:counter(s);width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid #F2AA42;color:#F2AA42;display:grid;place-items:center;font-weight:700;font-size:14px}.nx .nx-n{margin:4px 0 0;text-align:center;font-size:14px;color:var(--muted)}.ok-b{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}.ok-b a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;box-sizing:border-box;padding:0 30px;border-radius:99px;font:700 14px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.ok-b .go{background:#F2AA42;color:#0E222D}.ok .ok-b .ok-hb{background:#62CCD7;color:#04202a;box-shadow:0 10px 30px -10px rgba(98,204,215,.7)}.ok-b .ok-hb:hover{filter:brightness(1.07);transform:translateY(-1px)}@media(max-width:520px){.ok-b a{width:100%}.ok{padding:56px 18px}}</style>
 </head>
 <body>
 <div class="w">
@@ -160,7 +160,7 @@ button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
 <p class="err" id="e-all" role="alert"></p>
 <div class="actions"><button class="go" type="submit" id="send"></button><a class="alt" href="mailto:post@filigranadigital.no" id="alt"></a></div>
 </form></div>
-<div class="ok" id="ok" role="status"><div class="ic" aria-hidden="true">✓</div><h2 id="ok-t"></h2><p id="ok-p"></p><div class="nx"><h3 id="nx-t"></h3><p id="nx-p"></p><a class="go" id="nx-a" href="aksept.html"></a></div><p><a id="ok-h" href="no/"></a></p></div>
+<div class="ok" id="ok" role="status"><div class="ic" aria-hidden="true">✓</div><h2 id="ok-t"></h2><p id="ok-p"></p><div class="nx"><h3 id="nx-t"></h3><ol class="nx-s" id="nx-s"></ol><p class="nx-n" id="nx-p"></p></div><div class="ok-b"><a class="go" id="nx-a" href="no/prosjekter.html"></a><a class="ok-hb" id="ok-h" href="no/"></a></div></div>
 </main>
 <footer>© 2026 Filigrana Digital</footer>
 </div>
@@ -224,8 +224,8 @@ opts('domain',t.dom);opts('goal',t.gl);opts('langs',[L==='no'?'Velg …':'Select
 t.pl.forEach(function(p,i){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=p;l.appendChild(c);l.appendChild(document.createTextNode(p));$('pages').appendChild(l)});
 if(REF){$('refb').hidden=false;$('refb').textContent=t.ref+': '+REF}
 var f=$('bf'),btn=$('send');
-var X={no:{step:'Steg %n av 5',saved:'Utkastet lagres automatisk i denne nettleseren.',rest:'Vi gjenopprettet utkastet ditt fra forrige besøk.',clr:'Slett utkast',nxT:'Slik går det videre',nxP:'1) Du får demoen innen 3 dager. 2) Liker du den, sender vi avtalen (tilbud og vilkår), og du velger å betale samlet eller i 12 like månedlige betalinger uten renter. 3) Vi bygger resten av nettsiden. Er ikke demoen noe for deg, skylder du ingenting.',nxB:''},
- en:{step:'Step %n of 5',saved:'Your draft is saved automatically in this browser.',rest:'We restored your draft from your last visit.',clr:'Delete draft',nxT:'What happens next',nxP:'1) You get the demo within 3 days. 2) If you like it, we send the agreement (offer and terms) and you choose to pay in full or in 12 equal monthly payments with no interest. 3) We build the rest of the website. If the demo is not for you, you owe nothing.',nxB:''}}[L];
+var X={no:{step:'Steg %n av 5',saved:'Utkastet lagres automatisk i denne nettleseren.',rest:'Vi gjenopprettet utkastet ditt fra forrige besøk.',clr:'Slett utkast',nxT:'Slik går det videre',nxP:'Er ikke demoen noe for deg, skylder du ingenting.',nxS:['Du får en gratis demo av forsiden innen 3 dager.','Liker du den, sender vi avtalen. Du betaler samlet med 10 % rabatt, eller i 12 like månedlige betalinger uten renter.','Vi bygger resten av nettsiden på 2–4 uker.'],nxB:'Se prosjektene våre'},
+ en:{step:'Step %n of 5',saved:'Your draft is saved automatically in this browser.',rest:'We restored your draft from your last visit.',clr:'Delete draft',nxT:'What happens next',nxP:'If the demo is not for you, you owe nothing.',nxS:['You get a free demo of your front page within 3 days.','If you like it, we send the agreement. Pay in full with a 10% discount, or in 12 equal monthly payments with no interest.','We build the rest of the website in 2–4 weeks.'],nxB:'See our projects'}}[L];
 var DIDS=['company','name','email','phone','site','domain','what','usp','aud','geo','comps','goal','langs','refs','style','kw','svc','loc','gbp','gsc','soc','rev','cont','qa','dead','assets','more'],DK='fg-brief-draft'+(REF?':'+REF:''),dt=0;
 var dDone=0;function dSave(){if(dDone)return;try{var o={v:{},p:[].slice.call(document.querySelectorAll('#pages input:checked')).map(function(x){return x.value})},any=o.p.length>0;DIDS.forEach(function(i){var v=$(i).value;if(v&&v.trim()){o.v[i]=v;any=true}});if(any)localStorage.setItem(DK,JSON.stringify(o));else localStorage.removeItem(DK);$('draft').hidden=!any;if(any&&!$('draft').dataset.r)tx('draft-t',X.saved)}catch(e){}}
 function dQueue(){clearTimeout(dt);dt=setTimeout(dSave,400)}
@@ -235,7 +235,7 @@ f.addEventListener('input',dQueue);f.addEventListener('change',dQueue);
 var FS=[].slice.call(f.querySelectorAll('fieldset')),pt=0;
 function prog(){var n=1,y=window.innerHeight*.45;FS.forEach(function(s,i){if(s.getBoundingClientRect().top<y)n=i+1});tx('prog-n',X.step.replace('%n',n));tx('prog-l',' · '+FS[n-1].querySelector('legend').textContent.replace(/^\d+\.\s*/,''));$('prog-i').style.width=(n/FS.length*100)+'%'}
 window.addEventListener('scroll',function(){if(!pt){pt=1;requestAnimationFrame(function(){pt=0;prog()})}},{passive:true});window.addEventListener('resize',prog);prog();
-tx('nx-t',X.nxT);tx('nx-p',X.nxP);tx('nx-a',X.nxB);$('nx-a').hidden=true;$('nx-a').href='aksept.html?l='+L+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
+tx('nx-t',X.nxT);tx('nx-p',X.nxP);tx('nx-a',X.nxB);$('nx-a').href=L==='no'?'no/prosjekter.html':'en/projects.html';var S=$('nx-s');if(S){S.innerHTML='';X.nxS.forEach(function(v){var li=document.createElement('li');li.textContent=v;S.appendChild(li)})}
 f.addEventListener('submit',function(e){
  e.preventDefault();if($('hp').value)return;$('e-all').textContent='';
  if(!$('company').value.trim()||!$('name').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())||!$('what').value.trim()||!$('cons').checked){$('e-all').textContent=t.req;return}
