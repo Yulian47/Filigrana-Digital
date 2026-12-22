@@ -211,7 +211,7 @@ cons:'I agree that Filigrana Digital may store my details to prepare a quote and
 req:'Fill in the fields marked * and accept the privacy terms.',err:'Something went wrong. Please try again or email us.',okt:'Thank you! We have received your brief',okp:'You will get a free demo of your front page within 3 days. You will also get a confirmation by email.',okh:'Back to home',sub:'Brief from '}};
 var t=T[L],$=function(i){return document.getElementById(i)};
 document.documentElement.lang=L==='no'?'nb':'en';document.title=(L==='no'?'Brief':'Brief')+' | Filigrana Digital';
-var home=L==='no'?'no/':'en/';$('home').href=home;var bk=$('back');bk.textContent=L==='no'?'← Tilbake til nettsiden':'← Back to the website';try{var rf=document.referrer;bk.href=(rf&&new URL(rf).origin===location.origin&&!/brief\.html/.test(rf))?rf:home}catch(e){bk.href=home}$('ok-h').href=home;$('c-a').href=(L==='no'?'no/personvern.html':'en/privacy.html');
+var home=L==='no'?'no/':'en/';$('home').href=home;var bk=$('back');bk.textContent=L==='no'?'Tilbake til nettsiden':'Back to the website';try{var rf=document.referrer;bk.href=(rf&&new URL(rf).origin===location.origin&&!/brief\.html/.test(rf))?rf:home}catch(e){bk.href=home}$('ok-h').href=home;$('c-a').href=(L==='no'?'no/personvern.html':'en/privacy.html');
 $('l-no').href='?l=no'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');$('l-en').href='?l=en'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
 $('l-'+L).setAttribute('aria-current','true');
 function tx(id,v){var e=$(id);if(e)e.textContent=v}
