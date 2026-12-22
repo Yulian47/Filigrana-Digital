@@ -122,7 +122,7 @@ button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
 .more[open]>summary:before{content:"– "}
 .more[open]>summary{margin-bottom:18px}
 .more>fieldset{margin-top:18px}
-[hidden]{display:none!important}.nx{text-align:left}.nx h3{text-align:center;margin-bottom:16px}.nx-s{list-style:none;margin:0 0 14px;padding:0;counter-reset:s;display:grid;gap:14px}.nx-s li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;color:var(--fg,#F5FAFC);line-height:1.5}.nx-s li:before{content:counter(s);width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid #F2AA42;color:#F2AA42;display:grid;place-items:center;font-weight:700;font-size:14px}.nx .nx-n{margin:4px 0 0;text-align:center;font-size:14px;color:var(--muted)}.ok-b{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}.ok-b a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;box-sizing:border-box;padding:0 30px;border-radius:99px;font:700 14px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.ok-b .go{background:#F2AA42;color:#0E222D}.ok .ok-b .ok-hb{background:#62CCD7;color:#04202a;box-shadow:0 10px 30px -10px rgba(98,204,215,.7)}.ok-b .ok-hb:hover{filter:brightness(1.07);transform:translateY(-1px)}@media(max-width:520px){.ok-b a{width:100%}.ok{padding:56px 18px}}</style>
+[hidden]{display:none!important}.back{display:inline-flex;align-items:center;gap:6px;margin:-14px 0 18px;padding:8px 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);color:var(--fg);text-decoration:none;font-size:14px;font-weight:600}.back:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}.nx{text-align:left}.nx h3{text-align:center;margin-bottom:16px}.nx-s{list-style:none;margin:0 0 14px;padding:0;counter-reset:s;display:grid;gap:14px}.nx-s li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;color:var(--fg,#F5FAFC);line-height:1.5}.nx-s li:before{content:counter(s);width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid #F2AA42;color:#F2AA42;display:grid;place-items:center;font-weight:700;font-size:14px}.nx .nx-n{margin:4px 0 0;text-align:center;font-size:14px;color:var(--muted)}.ok-b{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}.ok-b a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;box-sizing:border-box;padding:0 30px;border-radius:99px;font:700 14px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.ok-b .go{background:#F2AA42;color:#0E222D}.ok .ok-b .ok-hb{background:#62CCD7;color:#04202a;box-shadow:0 10px 30px -10px rgba(98,204,215,.7)}.ok-b .ok-hb:hover{filter:brightness(1.07);transform:translateY(-1px)}@media(max-width:520px){.ok-b a{width:100%}.ok{padding:56px 18px}}</style>
 </head>
 <body>
 <div class="w">
@@ -130,6 +130,7 @@ button.go{box-shadow:0 10px 30px -10px rgba(242,170,66,.7)}
 <nav class="lg" aria-label="Language" translate="no"><a href="?l=no" id="l-no">NO</a> <a href="?l=en" id="l-en">EN</a></nav></header>
 <main id="main">
 <div id="form-wrap">
+<a class="back" id="back" href="no/"></a>
 <p class="eyebrow" id="eb"></p><h1 id="t"></h1><p class="lead" id="lead"></p><span class="ref" id="refb" hidden></span>
 <div class="prog" id="prog" aria-live="polite"><div class="prog-t"><b id="prog-n"></b><span id="prog-l"></span></div><div class="prog-bar" aria-hidden="true"><i id="prog-i"></i></div></div>
 <p class="draft" id="draft" hidden><span id="draft-t"></span> <button type="button" id="draft-x"></button></p>
@@ -210,7 +211,7 @@ cons:'I agree that Filigrana Digital may store my details to prepare a quote and
 req:'Fill in the fields marked * and accept the privacy terms.',err:'Something went wrong. Please try again or email us.',okt:'Thank you! We have received your brief',okp:'You will get a free demo of your front page within 3 days. You will also get a confirmation by email.',okh:'Back to home',sub:'Brief from '}};
 var t=T[L],$=function(i){return document.getElementById(i)};
 document.documentElement.lang=L==='no'?'nb':'en';document.title=(L==='no'?'Brief':'Brief')+' | Filigrana Digital';
-var home=L==='no'?'no/':'en/';$('home').href=home;$('ok-h').href=home;$('c-a').href=(L==='no'?'no/personvern.html':'en/privacy.html');
+var home=L==='no'?'no/':'en/';$('home').href=home;var bk=$('back');bk.textContent=L==='no'?'← Tilbake til nettsiden':'← Back to the website';try{var rf=document.referrer;bk.href=(rf&&new URL(rf).origin===location.origin&&!/brief\.html/.test(rf))?rf:home}catch(e){bk.href=home}$('ok-h').href=home;$('c-a').href=(L==='no'?'no/personvern.html':'en/privacy.html');
 $('l-no').href='?l=no'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');$('l-en').href='?l=en'+(REF?'&ref='+REF:'')+(PKG?'&pkg='+encodeURIComponent(PKG):'');
 $('l-'+L).setAttribute('aria-current','true');
 function tx(id,v){var e=$(id);if(e)e.textContent=v}
